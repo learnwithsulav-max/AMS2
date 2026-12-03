@@ -5,7 +5,9 @@ import { cx } from './ui';
 import { LangToggle, useI18n } from '@/lib/i18n';
 import { BRAND, siteUrl, type SiteKey } from '@/lib/brand';
 import { adToBs, formatNepaliRealtimeClock, getTodayGreeting, getTodayPanchanga } from '@/lib/nepali-date';
+import { getTodayThought } from '@/lib/thought-of-the-day';
 import { TodayDetailsModal } from './TodayDetailsModal';
+import { ThoughtOfTheDayModal } from './ThoughtOfTheDayModal';
 
 const TITLES: Record<SiteKey, string> = {
   root: BRAND.name,
@@ -24,6 +26,7 @@ export function Shell({ site, right, children }: { site: SiteKey; right?: ReactN
   const { lang, t } = useI18n();
   const [showNotification, setShowNotification] = useState(true);
   const [showTodayModal, setShowTodayModal] = useState(false);
+  const [showThoughtModal, setShowThoughtModal] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [bsDate, setBsDate] = useState<any>(null);
   const [greeting, setGreeting] = useState<any>(null);
@@ -41,6 +44,20 @@ export function Shell({ site, right, children }: { site: SiteKey; right?: ReactN
       setLiveClock(formatNepaliRealtimeClock(new Date()));
     }, 1000);
     return () => clearInterval(timer);
+  }, [site]);
+
+  useEffect(() => {
+    if (site === 'admin') return;
+    try {
+      const { dateKey } = getTodayThought();
+      const key = `lws:totd:seen:${dateKey}`;
+      if (!localStorage.getItem(key)) {
+        setShowThoughtModal(true);
+        localStorage.setItem(key, '1');
+      }
+    } catch {
+      // Ignore storage restrictions
+    }
   }, [site]);
 
   useEffect(() => {
@@ -94,6 +111,13 @@ export function Shell({ site, right, children }: { site: SiteKey; right?: ReactN
               className="rounded-full bg-white/20 px-2.5 py-0.5 text-[11px] font-bold text-white transition hover:bg-white/30 cursor-pointer"
             >
               {lang === 'ne' ? 'आजको विवरण ▾' : "Today's Details ▾"}
+            </button>
+            <button
+              type="button"
+              onClick={() => setShowThoughtModal(true)}
+              className="rounded-full bg-amber-400/25 px-2.5 py-0.5 text-[11px] font-bold text-amber-100 ring-1 ring-amber-300/40 transition hover:bg-amber-400/35 cursor-pointer"
+            >
+              {lang === 'ne' ? '✨ आजको विचार' : '✨ Thought of the Day'}
             </button>
             <span className="hidden sm:inline text-white/70">|</span>
             <a
@@ -163,6 +187,7 @@ export function Shell({ site, right, children }: { site: SiteKey; right?: ReactN
 
       <main className="flex-1">{children}</main>
       {showTodayModal && <TodayDetailsModal onClose={() => setShowTodayModal(false)} />}
+      {showThoughtModal && <ThoughtOfTheDayModal onClose={() => setShowThoughtModal(false)} />}
 
       <footer className="border-t border-slate-200 bg-white px-4 py-5 text-center text-xs text-slate-600">
         <p>{BRAND.trustBadge}</p>

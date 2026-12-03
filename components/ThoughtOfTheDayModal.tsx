@@ -1,0 +1,313 @@
+'use client';
+
+import { useEffect, useState } from 'react';
+import { getTodayThought } from '@/lib/thought-of-the-day';
+import { adToBs } from '@/lib/nepali-date';
+
+function wrapTextLines(
+  ctx: CanvasRenderingContext2D,
+  text: string,
+  maxWidth: number
+): string[] {
+  const words = text.split(' ');
+  const lines: string[] = [];
+  let line = '';
+  for (const word of words) {
+    const test = line ? `${line} ${word}` : word;
+    if (ctx.measureText(test).width > maxWidth && line) {
+      lines.push(line);
+      line = word;
+    } else {
+      line = test;
+    }
+  }
+  if (line) lines.push(line);
+  return lines;
+}
+
+export function ThoughtOfTheDayModal({ onClose }: { onClose: () => void }) {
+  const { quote } = getTodayThought();
+  const bs = adToBs(new Date());
+  const [downloading, setDownloading] = useState(false);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [onClose]);
+
+  const handleDownloadPng = async () => {
+    setDownloading(true);
+    try {
+      const size = 1080;
+      const canvas = document.createElement('canvas');
+      canvas.width = size;
+      canvas.height = size;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      // Outer deep navy background
+      const bgGrad = ctx.createLinearGradient(0, 0, size, size);
+      bgGrad.addColorStop(0, '#072448');
+      bgGrad.addColorStop(0.5, '#0A3B6E');
+      bgGrad.addColorStop(1, '#061D3B');
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, size, size);
+
+      // Inner card with light-top to navy-bottom gradient
+      const pad = 64;
+      const cardW = size - pad * 2;
+      const cardH = size - pad * 2;
+      const cardGrad = ctx.createLinearGradient(0, pad, 0, pad + cardH);
+      cardGrad.addColorStop(0, '#FFFFFF');
+      cardGrad.addColorStop(0.46, '#F4F7FB');
+      cardGrad.addColorStop(0.62, '#1A4B7F');
+      cardGrad.addColorStop(1, '#06264E');
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.roundRect(pad, pad, cardW, cardH, 28);
+      ctx.fillStyle = cardGrad;
+      ctx.fill();
+      ctx.lineWidth = 4;
+      ctx.strokeStyle = '#D4A037';
+      ctx.stroke();
+      ctx.restore();
+
+      // Load logo
+      try {
+        const img = new Image();
+        img.crossOrigin = 'anonymous';
+        await new Promise<void>((resolve, reject) => {
+          img.onload = () => resolve();
+          img.onerror = () => reject();
+          img.src = '/logo.png';
+        });
+        ctx.drawImage(img, size / 2 - 195, pad + 38, 74, 74);
+      } catch {
+        // Continue cleanly without logo if load fails
+      }
+
+      // Brand header text
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#0A2E5C';
+      ctx.font = '800 38px "Plus Jakarta Sans", Arial, sans-serif';
+      ctx.fillText('LearnWith', size / 2 - 108, pad + 76);
+      const w1 = ctx.measureText('LearnWith').width;
+      ctx.fillStyle = '#C8922B';
+      ctx.fillText('Sulav', size / 2 - 108 + w1, pad + 76);
+      ctx.fillStyle = '#1E293B';
+      ctx.font = '600 22px "Plus Jakarta Sans", Arial, sans-serif';
+      ctx.fillText('LearnWithSulav.com', size / 2 - 70, pad + 108);
+
+      // Heading
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#0A2E5C';
+      ctx.font = '900 46px "Plus Jakarta Sans", Arial, sans-serif';
+      ctx.fillText('THOUGHT OF THE DAY', size / 2, pad + 184);
+
+      // Decorative gold/navy accent line
+      const divGrad = ctx.createLinearGradient(size / 2 - 210, 0, size / 2 + 210, 0);
+      divGrad.addColorStop(0, '#0A4F8A');
+      divGrad.addColorStop(0.5, '#D4A037');
+      divGrad.addColorStop(1, '#0A4F8A');
+      ctx.strokeStyle = divGrad;
+      ctx.lineWidth = 5;
+      ctx.beginPath();
+      ctx.moveTo(size / 2 - 200, pad + 214);
+      ctx.bezierCurveTo(size / 2 - 70, pad + 194, size / 2 + 70, pad + 234, size / 2 + 200, pad + 214);
+      ctx.stroke();
+
+      // English quote
+      ctx.fillStyle = '#0F294A';
+      ctx.font = '700 32px Georgia, "Times New Roman", serif';
+      const enFull = `“${quote.en}” - ${quote.enAuthor}`;
+      const enLines = wrapTextLines(ctx, enFull, cardW - 110);
+      let y = pad + 295;
+      for (const line of enLines) {
+        ctx.fillText(line, size / 2, y);
+        y += 46;
+      }
+
+      // Star divider
+      const starY = pad + 518;
+      ctx.strokeStyle = '#64748B';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(pad + 70, starY);
+      ctx.lineTo(size / 2 - 28, starY);
+      ctx.moveTo(size / 2 + 28, starY);
+      ctx.lineTo(size - pad - 70, starY);
+      ctx.stroke();
+      ctx.fillStyle = '#0A2E5C';
+      ctx.font = '700 28px Arial, sans-serif';
+      ctx.fillText('★', size / 2, starY + 10);
+
+      // Nepali quote
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = '700 34px "Noto Sans Devanagari", Arial, sans-serif';
+      const neFull = `“${quote.ne}” - ${quote.neAuthor}।`;
+      const neLines = wrapTextLines(ctx, neFull, cardW - 110);
+      let ny = starY + 86;
+      for (const line of neLines) {
+        ctx.fillText(line, size / 2, ny);
+        ny += 52;
+      }
+
+      // Footer date
+      ctx.fillStyle = 'rgba(255,255,255,0.72)';
+      ctx.font = '600 20px "Noto Sans Devanagari", Arial, sans-serif';
+      ctx.fillText(bs.formattedBsNe, size / 2, pad + cardH - 30);
+
+      const link = document.createElement('a');
+      link.download = `LearnWithSulav-Thought-${bs.formattedBs}.png`;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    } finally {
+      setDownloading(false);
+    }
+  };
+
+  const whatsappText = encodeURIComponent(
+    `*THOUGHT OF THE DAY · LearnWithSulav*\n\n“${quote.en}” - ${quote.enAuthor}\n\n“${quote.ne}” - ${quote.neAuthor}\n\nhttps://www.sulavs.com.np`
+  );
+
+  return (
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-slate-950/70 p-4 backdrop-blur-sm"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Thought of the Day"
+      onClick={onClose}
+    >
+      <div
+        className="relative w-full max-w-[520px]"
+        onClick={(e) => e.stopPropagation()}
+      >
+        {/* Outer blurred navy/library-inspired square frame */}
+        <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#072448] via-[#0B3C71] to-[#061D3B] p-4 shadow-2xl sm:p-6">
+          {/* Soft warm ambient glow */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -right-12 -top-12 h-44 w-44 rounded-full bg-[#D4A037]/25 blur-3xl"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -bottom-12 -left-12 h-44 w-44 rounded-full bg-[#F15A24]/20 blur-3xl"
+          />
+
+          {/* Close button */}
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close Thought of the Day"
+            className="absolute right-3 top-3 z-20 flex h-8 w-8 items-center justify-center rounded-full bg-white/15 text-lg font-bold text-white transition hover:bg-white/25 cursor-pointer"
+          >
+            ×
+          </button>
+
+          {/* Gold-bordered inner card */}
+          <div
+            className="relative overflow-hidden rounded-2xl border-2 border-[#D4A037]/85 shadow-inner"
+            style={{
+              background:
+                'linear-gradient(180deg, #FFFFFF 0%, #F4F7FB 45%, #1E4D82 63%, #06264E 100%)',
+            }}
+          >
+            {/* Upper Light Section */}
+            <div className="px-6 pt-6 pb-5 text-center sm:px-8">
+              {/* Brand Header */}
+              <div className="flex items-center justify-center gap-2.5">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/logo.png"
+                  alt="LearnWithSulav logo"
+                  className="h-11 w-11 object-contain"
+                />
+                <div className="text-left leading-tight">
+                  <p className="text-xl font-extrabold tracking-tight text-[#0A2E5C]">
+                    LearnWith<span className="text-[#C8922B]">Sulav</span>
+                  </p>
+                  <p className="text-xs font-bold text-slate-700">LearnWithSulav.com</p>
+                </div>
+              </div>
+
+              {/* Heading */}
+              <h2 className="mt-4 text-2xl font-black tracking-wide text-[#0A2E5C] sm:text-[1.7rem]">
+                THOUGHT OF THE DAY
+              </h2>
+
+              {/* Wavy Navy & Gold SVG Divider */}
+              <div className="mx-auto mt-1.5 w-60">
+                <svg viewBox="0 0 260 22" className="h-5 w-full" aria-hidden="true">
+                  <path
+                    d="M6 12 C 65 2, 115 22, 175 10 C 205 4, 235 8, 254 12"
+                    fill="none"
+                    stroke="#0A4F8A"
+                    strokeWidth="3.5"
+                    strokeLinecap="round"
+                  />
+                  <path
+                    d="M20 15 C 85 20, 140 2, 210 14 C 228 17, 242 13, 250 10"
+                    fill="none"
+                    stroke="#D4A037"
+                    strokeWidth="2.8"
+                    strokeLinecap="round"
+                  />
+                </svg>
+              </div>
+
+              {/* English Quote */}
+              <p className="mt-4 font-serif text-base font-bold leading-relaxed text-[#0F294A] sm:text-lg">
+                “{quote.en}”{' '}
+                <span className="font-semibold text-slate-700">- {quote.enAuthor}</span>
+              </p>
+            </div>
+
+            {/* Middle Star Divider */}
+            <div className="relative flex items-center justify-center px-8 py-1">
+              <div className="h-[1.5px] flex-1 bg-gradient-to-r from-transparent via-[#0A2E5C]/50 to-[#0A2E5C]/80" />
+              <span className="mx-3 text-base font-bold text-[#0A2E5C]" aria-hidden="true">
+                ★
+              </span>
+              <div className="h-[1.5px] flex-1 bg-gradient-to-l from-transparent via-[#0A2E5C]/50 to-[#0A2E5C]/80" />
+            </div>
+
+            {/* Lower Rich Navy Section (Nepali Translation) */}
+            <div className="px-6 pt-5 pb-6 text-center text-white sm:px-8">
+              <p className="text-lg font-bold leading-relaxed tracking-wide text-white drop-shadow-xs sm:text-xl">
+                “{quote.ne}”{' '}
+                <span className="font-semibold text-amber-200">- {quote.neAuthor}।</span>
+              </p>
+              <p className="mt-3 text-[11px] font-medium text-blue-200/90">
+                🇳🇵 {bs.formattedBsNe}
+              </p>
+            </div>
+          </div>
+
+          {/* Action Buttons */}
+          <div className="mt-4 flex flex-wrap items-center justify-center gap-2.5">
+            <button
+              type="button"
+              onClick={handleDownloadPng}
+              disabled={downloading}
+              className="rounded-lg bg-[#D4A037] px-4 py-2 text-xs font-extrabold text-slate-950 transition hover:bg-[#e5b349] disabled:opacity-50 cursor-pointer"
+            >
+              {downloading ? 'Preparing PNG...' : '⬇ Download Square PNG'}
+            </button>
+            <a
+              href={`https://wa.me/?text=${whatsappText}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-lg border border-white/25 bg-white/10 px-4 py-2 text-xs font-bold text-white transition hover:bg-white/20"
+            >
+              Share on WhatsApp ↗
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
