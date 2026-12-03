@@ -55,7 +55,7 @@ function CompanyCard({
       title={`${company.name} — ${lang === 'ne' ? 'आधिकारिक वेबसाइट खोल्नुहोस्' : 'Visit official website'}`}
       className="group flex shrink-0 items-center gap-3 rounded-xl border border-slate-200 bg-slate-50/80 px-3.5 py-2.5 transition duration-200 hover:-translate-y-0.5 hover:border-[#0A4F8A]/40 hover:bg-white hover:shadow-md"
     >
-      <div className="flex h-11 w-16 shrink-0 items-center justify-center rounded-lg bg-white p-1.5 ring-1 ring-slate-200/80">
+      <div className="flex h-12 w-24 shrink-0 items-center justify-center rounded-lg bg-white p-1 ring-1 ring-slate-200/80">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={company.logo}
