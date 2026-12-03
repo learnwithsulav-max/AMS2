@@ -72,7 +72,7 @@ export const NEPALI_NON_LIFE_COMPANIES: InsuranceCompany[] = [
   { id: 'igi_prudential', name: 'IGI Prudential Insurance Ltd.', shortName: 'IGI Prudential', type: 'non-life', logo: '/logos/companies/igiprudential.com.svg', website: 'https://igiprudential.com' },
   { id: 'nlg', name: 'NLG Insurance Co. Ltd.', shortName: 'NLG', type: 'non-life', logo: '/logos/companies/nlgi.com.np.png', website: 'https://nlgi.com.np' },
   { id: 'rbcl', name: 'Rastriya Beema Company Ltd. (RBCL)', shortName: 'Rastriya Beema Co', type: 'non-life', logo: '/logos/companies/rbcl.gov.np.png', website: 'https://rbcl.gov.np', isGovt: true },
-  { id: 'nepal_insurance', name: 'Nepal Insurance Co. Ltd.', shortName: 'Nepal Insurance', type: 'non-life', logo: '/logos/companies/en.nepalinsurance.com.png', website: 'https://nepalinsurance.com.np' },
+  { id: 'nepal_insurance', name: 'Nepal Insurance Co. Ltd.', shortName: 'Nepal Insurance', type: 'non-life', logo: '/logos/companies/en.nepalinsurance.com.png', website: 'https://nepalinsurance.com/' },
   { id: 'prabhu_insurance', name: 'Prabhu Insurance Ltd.', shortName: 'Prabhu Insurance', type: 'non-life', logo: '/logos/companies/prabhuinsurance.com.png', website: 'https://prabhuinsurance.com' },
   { id: 'oriental', name: 'The Oriental Insurance Co. Ltd.', shortName: 'Oriental Insurance', type: 'non-life', logo: '/logos/companies/orientalinsurance.com.np.png', website: 'https://orientalinsurance.com.np' },
   { id: 'nic_nepal', name: 'National Insurance Co. Ltd.', shortName: 'National Insurance', type: 'non-life', logo: '/logos/companies/nicnepal.com.np.jpg', website: 'https://nicnepal.com.np' },
