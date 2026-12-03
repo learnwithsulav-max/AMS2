@@ -6,6 +6,7 @@ import { Card, LinkBtn } from '@/components/ui';
 import { useI18n } from '@/lib/i18n';
 import { BRAND, siteUrl } from '@/lib/brand';
 import { ContactForm } from '@/components/ContactForm';
+import { CompanyLogoMarquee } from '@/components/CompanyLogoMarquee';
 import { InsuranceUpdatesSection } from '@/components/InsuranceUpdatesSection';
 import { AGENCY_PACKAGES, EXAM_PACKAGES } from '@/lib/packages';
 
@@ -70,6 +71,8 @@ export default function Landing() {
           </div>
         </div>
       </section>
+
+      <CompanyLogoMarquee />
 
       <InsuranceUpdatesSection />
 

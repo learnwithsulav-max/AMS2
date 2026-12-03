@@ -18,3 +18,18 @@ html { font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', system-ui, sans
 body { @apply bg-paper text-ink antialiased; }
 @media print { header, footer, .no-print { display: none !important; } }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+@keyframes lws-marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-lws-marquee {
+  display: flex;
+  width: max-content;
+  animation: lws-marquee 50s linear infinite;
+}
+
+.animate-lws-marquee:hover {
+  animation-play-state: paused;
+}
