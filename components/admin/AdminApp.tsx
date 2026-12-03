@@ -104,7 +104,9 @@ function Dashboard({ profile, email }: { profile: any; email?: string }) {
     return () => { supabase.removeChannel(ch); };
   }, [load]);
 
-  const P = d.profiles || [], A = d.exam_attempts || [], L = d.leads || [], POL = d.policies || [];
+  const P = useMemo(() => d.profiles || [], [d.profiles]);
+  const A = d.exam_attempts || [], L = d.leads || [];
+  const POL = useMemo(() => d.policies || [], [d.policies]);
   const name = useMemo(() => Object.fromEntries(P.map((p) => [p.id, p.name || p.email])), [P]);
   const done = A.filter((a) => a.submitted_at);
   const passRate = done.length ? Math.round((done.filter((a) => a.passed).length / done.length) * 100) : 0;

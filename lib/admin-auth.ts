@@ -55,8 +55,12 @@ export async function requireAdmin(request: Request) {
     return { user: null, response: NextResponse.json({ error: 'Another admin session is active. Try again after that session signs out or expires.' }, { status: 409 }) };
   }
 
+  const rateSecret = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  if (!rateSecret) {
+    return { user: null, response: NextResponse.json({ error: 'Admin request protection is not configured.' }, { status: 503 }) };
+  }
   const ip = getAdminRequestIp(request) || 'unknown';
-  const keyHash = createHmac('sha256', process.env.SUPABASE_SERVICE_ROLE_KEY || 'lws-admin-rate-limit')
+  const keyHash = createHmac('sha256', rateSecret)
     .update(ip).digest('hex');
   const { data: withinLimit, error: rateError } = await admin.rpc('check_admin_rate_limit', {
     p_key_hash: keyHash, p_limit: 120, p_window_seconds: 60,

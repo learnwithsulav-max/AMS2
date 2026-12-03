@@ -4,7 +4,7 @@ import { Logo } from './Logo';
 import { cx } from './ui';
 import { LangToggle, useI18n } from '@/lib/i18n';
 import { BRAND, siteUrl, type SiteKey } from '@/lib/brand';
-import { adToBs, getTodayGreeting, getTodayPanchanga } from '@/lib/nepali-date';
+import { adToBs, formatNepaliRealtimeClock, getTodayGreeting, getTodayPanchanga } from '@/lib/nepali-date';
 import { TodayDetailsModal } from './TodayDetailsModal';
 
 const TITLES: Record<SiteKey, string> = {
@@ -28,6 +28,7 @@ export function Shell({ site, right, children }: { site: SiteKey; right?: ReactN
   const [bsDate, setBsDate] = useState<any>(null);
   const [greeting, setGreeting] = useState<any>(null);
   const [panchanga, setPanchanga] = useState<any>(null);
+  const [liveClock, setLiveClock] = useState<string>('');
 
   useEffect(() => {
     if (site !== 'root') document.title = `${TITLES[site]} | ${BRAND.name}`;
@@ -35,6 +36,11 @@ export function Shell({ site, right, children }: { site: SiteKey; right?: ReactN
     setBsDate(adToBs(now));
     setGreeting(getTodayGreeting(now));
     setPanchanga(getTodayPanchanga(now));
+    setLiveClock(formatNepaliRealtimeClock(now));
+    const timer = setInterval(() => {
+      setLiveClock(formatNepaliRealtimeClock(new Date()));
+    }, 1000);
+    return () => clearInterval(timer);
   }, [site]);
 
   useEffect(() => {
@@ -66,6 +72,14 @@ export function Shell({ site, right, children }: { site: SiteKey; right?: ReactN
               <span>🇳🇵 {bsDate.formattedBsNe}</span>
               {panchanga?.tithiNe && <span className="hidden sm:inline text-orange-200">· {panchanga.tithiNe}</span>}
             </button>
+            {liveClock && (
+              <span
+                className="inline-flex items-center gap-1 rounded bg-white/15 px-2.5 py-0.5 text-[11px] font-bold tabular-nums"
+                aria-label="Live Nepal Time"
+              >
+                🕒 {liveClock}
+              </span>
+            )}
             <span>
               {greeting.isSpecialDay ? `✨ ${greeting.title} — ${greeting.occasion}` : `📢 ${greeting.title}`}
             </span>

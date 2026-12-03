@@ -525,3 +525,30 @@ export function getTodayPanchanga(inputDate?: Date): TodayPanchanga {
     upcomingEvents,
   };
 }
+
+export function formatNepaliRealtimeClock(inputDate: Date = new Date()): string {
+  const parts = new Intl.DateTimeFormat('en-US', {
+    timeZone: 'Asia/Kathmandu',
+    hour: 'numeric',
+    minute: '2-digit',
+    second: '2-digit',
+    hour12: false,
+  }).formatToParts(inputDate);
+
+  const rawHour = Number(parts.find((p) => p.type === 'hour')?.value ?? '0') % 24;
+  const minute = parts.find((p) => p.type === 'minute')?.value ?? '00';
+  const second = parts.find((p) => p.type === 'second')?.value ?? '00';
+
+  const period =
+    rawHour >= 4 && rawHour < 12
+      ? 'बिहानको'
+      : rawHour >= 12 && rawHour < 17
+      ? 'दिउँसोको'
+      : rawHour >= 17 && rawHour < 20
+      ? 'साँझको'
+      : 'रातिको';
+
+  const hour12 = rawHour % 12 || 12;
+  const timeNe = `${toNepaliNumber(String(hour12).padStart(2, '0'))}:${toNepaliNumber(minute)}:${toNepaliNumber(second)}`;
+  return `${period} ${timeNe} बज्यो`;
+}
