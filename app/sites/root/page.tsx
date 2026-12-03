@@ -6,6 +6,7 @@ import { Card, LinkBtn } from '@/components/ui';
 import { useI18n } from '@/lib/i18n';
 import { BRAND, siteUrl } from '@/lib/brand';
 import { ContactForm } from '@/components/ContactForm';
+import { InsuranceUpdatesSection } from '@/components/InsuranceUpdatesSection';
 import { AGENCY_PACKAGES, EXAM_PACKAGES } from '@/lib/packages';
 
 const agentTools = [
@@ -69,6 +70,8 @@ export default function Landing() {
           </div>
         </div>
       </section>
+
+      <InsuranceUpdatesSection />
 
       <section className="mx-auto max-w-7xl px-4 py-16 sm:py-20">
         <div className="max-w-2xl"><p className="text-sm font-bold uppercase tracking-wide text-[#0A4F8A]">{lang === 'en' ? 'Agency tools' : 'एजेन्सी टुलहरू'}</p><h2 className="mt-2 text-3xl font-extrabold">{lang === 'en' ? 'Spend less time keeping track.' : 'रेकर्ड मिलाउन कम समय खर्च गर्नुहोस्।'}</h2><p className="mt-3 leading-relaxed text-slate-600">{lang === 'en' ? 'A practical workspace for your client and policy workflow, with account-based access.' : 'ग्राहक र पोलिसी कार्यप्रवाहका लागि उपयोगी, खाता-आधारित कार्यक्षेत्र।'}</p></div>

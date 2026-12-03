@@ -297,3 +297,231 @@ export function getTodayGreeting(adDate?: Date): NepalGreeting {
     isSpecialDay: false,
   };
 }
+
+// ============================================================================
+// Hamro Patro-Style Panchanga, Tithi, Sunrise/Sunset, Parva & Muhurat Engine
+// ============================================================================
+
+const TITHI_NAMES_NE = [
+  'प्रतिपदा', 'द्वितीया', 'तृतीया', 'चतुर्थी', 'पञ्चमी',
+  'षष्ठी', 'सप्तमी', 'अष्टमी', 'नवमी', 'दशमी',
+  'एकादशी', 'द्वादशी', 'त्रयोदशी', 'चतुर्दशी', 'पूर्णिमा',
+];
+
+const NAKSHATRA_NAMES_NE = [
+  'अश्विनी', 'भरणी', 'कृत्तिका', 'रोहिणी', 'मृगशिरा', 'आर्द्रा',
+  'पुनर्वसु', 'पुष्य', 'आश्लेषा', 'मघा', 'पूर्वफाल्गुनी', 'उत्तरफाल्गुनी',
+  'हस्त', 'चित्रा', 'स्वाती', 'विशाखा', 'अनुराधा', 'ज्येष्ठा',
+  'मूल', 'पूर्वाषाढा', 'उत्तराषाढा', 'श्रवण', 'धनिष्ठा', 'शतभिषा',
+  'पूर्वभाद्रपदा', 'उत्तरभाद्रपदा', 'रेवती',
+];
+
+const YOGA_NAMES_NE = [
+  'विष्कम्भ', 'प्रीति', 'आयुष्मान्', 'सौभाग्य', 'शोभन', 'अतिगण्ड',
+  'सुकर्मा', 'धृति', 'शूल', 'गण्ड', 'वृद्धि', 'ध्रुव',
+  'व्याघात', 'हर्षण', 'वज्र', 'सिद्धि', 'व्यतीपात', 'वरीयान्',
+  'परिघ', 'शिव', 'सिद्ध', 'साध्य', 'शुभ', 'शुक्ल',
+  'ब्रह्म', 'इन्द्र', 'वैधृति',
+];
+
+const KARANA_NAMES_NE = [
+  'बव', 'बालव', 'कौलव', 'तैतिल', 'गर', 'वणिज', 'विष्टि (भद्रा)',
+];
+
+const AD_MONTH_NAMES_SHORT = [
+  'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
+  'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec',
+];
+
+// Rahu Kaal & Shubha Din Phal by weekday (0 = Sunday .. 6 = Saturday)
+const WEEKDAY_PANCHANGA_INFO: Record<number, { rahuKaal: string; shubhaBela: string; dinPhal: string }> = {
+  0: { rahuKaal: '०४:३० PM – ०६:०० PM', shubhaBela: '०७:३० AM – ११:३० AM', dinPhal: 'लाभ र स्वास्थ्यका लागि उत्तम' },
+  1: { rahuKaal: '०७:३० AM – ०९:०० AM', shubhaBela: '०९:३० AM – ०१:०० PM', dinPhal: 'यात्रा र नयाँ भेटघाटका लागि शुभ' },
+  2: { rahuKaal: '०३:०० PM – ०४:३० PM', shubhaBela: '१०:०० AM – ०१:३० PM', dinPhal: 'साहसिक निर्णय र फलोअपका लागि शुभ' },
+  3: { rahuKaal: '१२:०० PM – ०१:३० PM', shubhaBela: '०८:०० AM – ११:४५ AM', dinPhal: 'व्यापार, हिसाब र सम्झौताका लागि उत्तम' },
+  4: { rahuKaal: '०१:३० PM – ०३:०० PM', shubhaBela: '११:५३ AM – ०१:१२ PM', dinPhal: 'लाभ, अध्ययन र परामर्शका लागि अत्युत्तम' },
+  5: { rahuKaal: '१०:३० AM – १२:०० PM', shubhaBela: '०७:०० AM – १०:१५ AM', dinPhal: 'नयाँ पोलिसी र ग्राहक सम्बन्धका लागि शुभ' },
+  6: { rahuKaal: '०९:०० AM – १०:३० AM', shubhaBela: '१२:१५ PM – ०३:३० PM', dinPhal: 'समीक्षा र दीर्घकालीन योजनाका लागि उपयुक्त' },
+};
+
+const INTERNATIONAL_OBSERVANCES: Record<string, string> = {
+  '01-01': 'अन्तर्राष्ट्रिय नयाँ वर्ष',
+  '02-04': 'विश्व क्यान्सर दिवस',
+  '03-08': 'अन्तर्राष्ट्रिय महिला दिवस',
+  '03-22': 'विश्व जल दिवस',
+  '04-07': 'विश्व स्वास्थ्य दिवस',
+  '05-01': 'अन्तर्राष्ट्रिय श्रमिक दिवस',
+  '06-05': 'विश्व वातावरण दिवस',
+  '06-21': 'अन्तर्राष्ट्रिय योग दिवस',
+  '08-12': 'अन्तर्राष्ट्रिय युवा दिवस',
+  '09-08': 'अन्तर्राष्ट्रिय साक्षरता दिवस',
+  '10-10': 'विश्व मानसिक स्वास्थ्य दिवस',
+  '11-14': 'विश्व मधुमेह दिवस',
+  '12-01': 'विश्व एड्स दिवस',
+  '12-03': 'अन्तर्राष्ट्रिय अपाङ्ग दिवस',
+  '12-10': 'अन्तर्राष्ट्रिय मानव अधिकार दिवस',
+};
+
+const BS_PARVA_EVENTS: Record<string, string> = {
+  '01-01': 'नव वर्ष आरम्भ',
+  '01-11': 'लोकतन्त्र दिवस',
+  '02-15': 'गणतन्त्र दिवस',
+  '06-03': 'संविधान दिवस',
+  '10-01': 'माघे संक्रान्ति / माघी पर्व',
+  '11-07': 'प्रजातन्त्र दिवस',
+};
+
+function normDeg(deg: number): number {
+  const r = deg % 360;
+  return r < 0 ? r + 360 : r;
+}
+
+function getKathmanduSunTimes(adDate: Date): { sunrise: string; sunset: string } {
+  const start = new Date(adDate.getFullYear(), 0, 0);
+  const dayOfYear = Math.floor((adDate.getTime() - start.getTime()) / 86400000);
+  const latRad = (27.7172 * Math.PI) / 180; // Kathmandu latitude
+  const declRad = (23.44 * Math.PI / 180) * Math.sin(((2 * Math.PI) / 365) * (dayOfYear - 81));
+  const cosH = -Math.tan(latRad) * Math.tan(declRad);
+  const clampedCosH = Math.max(-1, Math.min(1, cosH));
+  const halfDayHours = (Math.acos(clampedCosH) * 180 / Math.PI) / 15;
+  // Kathmandu longitude 85.324E vs NST 86.25E -> +3.7 min solar noon offset (~12:04 NST)
+  const solarNoon = 12.06 - 0.12 * Math.sin(((2 * Math.PI) / 365) * (dayOfYear - 81));
+  const fmt = (h: number) => {
+    const totalMin = Math.round(h * 60);
+    const hh = Math.floor(totalMin / 60);
+    const mm = totalMin % 60;
+    const suffix = hh >= 12 ? 'PM' : 'AM';
+    const h12 = hh % 12 || 12;
+    return `${toNepaliNumber(String(h12).padStart(2, '0'))}:${toNepaliNumber(String(mm).padStart(2, '0'))} ${suffix}`;
+  };
+  return {
+    sunrise: fmt(solarNoon - halfDayHours),
+    sunset: fmt(solarNoon + halfDayHours),
+  };
+}
+
+export interface TodayPanchanga {
+  bs: BsDate;
+  adFormatted: string;
+  nepalSambatYear: number;
+  nepalSambatNe: string;
+  pakshaNe: string;
+  tithiNe: string;
+  tithiFullNe: string;
+  nakshatraNe: string;
+  yogaNe: string;
+  karanaNe: string;
+  sunrise: string;
+  sunset: string;
+  rahuKaal: string;
+  shubhaBela: string;
+  dinPhal: string;
+  parvaList: string[];
+  upcomingEvents: { bsDateNe: string; adDate: string; title: string }[];
+}
+
+export function getTodayPanchanga(inputDate?: Date): TodayPanchanga {
+  const ad = inputDate ? new Date(inputDate) : new Date();
+  const bs = adToBs(ad);
+
+  // Julian centuries from J2000.0 at 06:00 UTC (~11:45 NST)
+  const utcNoon = Date.UTC(ad.getFullYear(), ad.getMonth(), ad.getDate(), 6, 0, 0);
+  const jd = utcNoon / 86400000 + 2440587.5;
+  const T = (jd - 2451545.0) / 36525;
+
+  // Mean longitudes & anomalies (Meeus simplified)
+  const D = normDeg(297.8501921 + 445267.1114034 * T); // Moon elongation
+  const M = normDeg(357.5291092 + 35999.0502909 * T);  // Sun mean anomaly
+  const Mp = normDeg(134.9633964 + 477198.8675055 * T); // Moon mean anomaly
+  const Lp = normDeg(218.3164477 + 481267.8812342 * T); // Moon mean longitude
+
+  const toRad = (d: number) => (d * Math.PI) / 180;
+  const sunLon = normDeg(
+    280.46646 + 36000.76983 * T + 1.914602 * Math.sin(toRad(M)) + 0.019993 * Math.sin(toRad(2 * M))
+  );
+  const moonLon = normDeg(
+    Lp +
+      6.288774 * Math.sin(toRad(Mp)) +
+      1.274027 * Math.sin(toRad(2 * D - Mp)) +
+      0.658314 * Math.sin(toRad(2 * D)) +
+      0.213618 * Math.sin(toRad(2 * Mp)) -
+      0.185116 * Math.sin(toRad(M))
+  );
+
+  // Sidereal (Lahiri ayanamsa ~24.2 deg for 2026)
+  const ayanamsa = 23.85 + 0.01397 * (ad.getFullYear() - 2000);
+  const siderealMoon = normDeg(moonLon - ayanamsa);
+  const siderealSun = normDeg(sunLon - ayanamsa);
+
+  const elongation = normDeg(moonLon - sunLon);
+  const tithiIndex = Math.floor(elongation / 12); // 0..29
+  const isShukla = tithiIndex < 15;
+  const pakshaNe = isShukla ? 'शुक्ल पक्ष' : 'कृष्ण पक्ष';
+  const tithiInPaksha = tithiIndex % 15; // 0..14
+  const tithiNe = tithiIndex === 29 ? 'औँसी' : TITHI_NAMES_NE[tithiInPaksha];
+  const tithiFullNe = `${bs.monthNameNe} ${pakshaNe} ${tithiNe}`;
+
+  const nakshatraIndex = Math.floor(siderealMoon / (360 / 27)) % 27;
+  const yogaIndex = Math.floor(normDeg(siderealMoon + siderealSun) / (360 / 27)) % 27;
+  const karanaHalfIndex = Math.floor(elongation / 6); // 0..59
+  const karanaNe =
+    karanaHalfIndex === 0
+      ? 'किंस्तुघ्न'
+      : karanaHalfIndex >= 57
+      ? ['शकुनि', 'चतुष्पद', 'नाग'][karanaHalfIndex - 57]
+      : KARANA_NAMES_NE[(karanaHalfIndex - 1) % 7];
+
+  // Nepal Sambat calculation (switches around Kartik ~15)
+  const nepalSambatYear =
+    bs.month > 7 || (bs.month === 7 && bs.day >= 15) ? bs.year - 936 : bs.year - 937;
+
+  const adMonthDay = `${String(ad.getMonth() + 1).padStart(2, '0')}-${String(ad.getDate()).padStart(2, '0')}`;
+  const bsMonthDay = `${String(bs.month).padStart(2, '0')}-${String(bs.day).padStart(2, '0')}`;
+  const parvaList: string[] = [];
+  if (BS_PARVA_EVENTS[bsMonthDay]) parvaList.push(BS_PARVA_EVENTS[bsMonthDay]);
+  if (INTERNATIONAL_OBSERVANCES[adMonthDay]) parvaList.push(INTERNATIONAL_OBSERVANCES[adMonthDay]);
+  if (tithiInPaksha === 10) parvaList.push('एकादशी व्रत');
+  if (tithiIndex === 14) parvaList.push('पूर्णिमा व्रत');
+  if (tithiIndex === 29) parvaList.push('औँसी');
+
+  // Collect next 5 upcoming events over the next 30 days
+  const upcomingEvents: { bsDateNe: string; adDate: string; title: string }[] = [];
+  for (let offset = 1; offset <= 30 && upcomingEvents.length < 5; offset++) {
+    const nextAd = new Date(ad.getFullYear(), ad.getMonth(), ad.getDate() + offset);
+    const nextBs = adToBs(nextAd);
+    const nextAdKey = `${String(nextAd.getMonth() + 1).padStart(2, '0')}-${String(nextAd.getDate()).padStart(2, '0')}`;
+    const nextBsKey = `${String(nextBs.month).padStart(2, '0')}-${String(nextBs.day).padStart(2, '0')}`;
+    const title = BS_PARVA_EVENTS[nextBsKey] || INTERNATIONAL_OBSERVANCES[nextAdKey];
+    if (title) {
+      upcomingEvents.push({
+        bsDateNe: `${toNepaliNumber(nextBs.day)} ${nextBs.monthNameNe}`,
+        adDate: `${AD_MONTH_NAMES_SHORT[nextAd.getMonth()]} ${nextAd.getDate()}`,
+        title,
+      });
+    }
+  }
+
+  const sunTimes = getKathmanduSunTimes(ad);
+  const weekdayInfo = WEEKDAY_PANCHANGA_INFO[ad.getDay()] || WEEKDAY_PANCHANGA_INFO[0];
+  const adFormatted = `${AD_MONTH_NAMES_SHORT[ad.getMonth()]} ${ad.getDate()}, ${ad.getFullYear()}`;
+
+  return {
+    bs,
+    adFormatted,
+    nepalSambatYear,
+    nepalSambatNe: `नेपाल संवत् ${toNepaliNumber(nepalSambatYear)}`,
+    pakshaNe,
+    tithiNe,
+    tithiFullNe,
+    nakshatraNe: NAKSHATRA_NAMES_NE[nakshatraIndex],
+    yogaNe: YOGA_NAMES_NE[yogaIndex],
+    karanaNe,
+    sunrise: sunTimes.sunrise,
+    sunset: sunTimes.sunset,
+    rahuKaal: weekdayInfo.rahuKaal,
+    shubhaBela: weekdayInfo.shubhaBela,
+    dinPhal: weekdayInfo.dinPhal,
+    parvaList,
+    upcomingEvents,
+  };
+}

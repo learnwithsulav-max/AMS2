@@ -6,6 +6,7 @@ import {
   bsToAd,
   calculateInsuranceAge,
   getTodayGreeting,
+  getTodayPanchanga,
   NEPALI_DAYS_NE,
   NEPALI_MONTHS_EN,
   NEPALI_MONTHS_NE,
@@ -17,6 +18,7 @@ export function NepaliCalendarWidget() {
   const todayAd = new Date();
   const todayBs = adToBs(todayAd);
   const greeting = getTodayGreeting(todayAd);
+  const panchanga = getTodayPanchanga(todayAd);
 
   // Active view: 'calendar' | 'converter' | 'age'
   const [tab, setTab] = useState<'calendar' | 'converter' | 'age'>('calendar');
@@ -94,9 +96,30 @@ export function NepaliCalendarWidget() {
             <p className="text-xs font-medium text-slate-600">
               {todayBs.monthNameNe} {toNepaliNumber(todayBs.year)}
             </p>
-            <p className="text-[11px] text-slate-400 mt-1">
+            <p className="text-[11px] font-semibold text-[#0A4F8A] mt-0.5">
+              {panchanga.tithiFullNe}
+            </p>
+            <p className="text-[11px] text-slate-400 mt-0.5">
               AD: {todayAd.toLocaleDateString('en-GB')}
             </p>
+          </div>
+        </div>
+        <div className="mt-4 grid grid-cols-2 gap-2 border-t border-slate-200/70 pt-3 sm:grid-cols-4 text-xs">
+          <div className="rounded-lg bg-white/80 px-3 py-2">
+            <span className="text-slate-500">नक्षत्र / योग</span>
+            <p className="font-bold text-slate-900">{panchanga.nakshatraNe} · {panchanga.yogaNe}</p>
+          </div>
+          <div className="rounded-lg bg-white/80 px-3 py-2">
+            <span className="text-slate-500">सूर्योदय / सूर्यास्त</span>
+            <p className="font-bold text-slate-900">{panchanga.sunrise} / {panchanga.sunset}</p>
+          </div>
+          <div className="rounded-lg bg-white/80 px-3 py-2">
+            <span className="text-slate-500">शुभ समय</span>
+            <p className="font-bold text-emerald-800">{panchanga.shubhaBela}</p>
+          </div>
+          <div className="rounded-lg bg-white/80 px-3 py-2">
+            <span className="text-slate-500">पर्व / विशेष</span>
+            <p className="font-bold text-[#F15A24]">{panchanga.parvaList[0] || panchanga.dinPhal}</p>
           </div>
         </div>
       </Card>

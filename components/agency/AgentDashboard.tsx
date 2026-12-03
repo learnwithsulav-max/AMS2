@@ -5,6 +5,7 @@ import { supabase } from '@/lib/supabase';
 import { today, npr } from '@/lib/rules';
 import { Badge, Btn, Card } from '../ui';
 import { BarChart, DonutChart, TrendChart } from '../DashboardCharts';
+import { InsuranceUpdatesSection } from '../InsuranceUpdatesSection';
 
 type Props = { profile: any; subscription: any; onNavigate: (tab: string) => void };
 
@@ -110,5 +111,6 @@ export function AgentDashboard({ profile, subscription, onNavigate }: Props) {
       <Card className="min-h-64 bg-slate-50 p-4"><div className="flex items-center justify-between"><h3 className="font-bold">Service desk</h3><Badge tone="slate">Ready</Badge></div><p className="mt-3 text-sm text-slate-600">Keep client service moving with quick access to your core tools.</p><div className="mt-4 grid gap-2"><Btn variant="ghost" onClick={() => onNavigate('calculator')}>Quote calculator</Btn><Btn variant="ghost" onClick={() => onNavigate('profile')}>Portfolio setup</Btn></div></Card>
       <Card className="min-h-64 bg-slate-50 p-4"><div className="flex items-center justify-between"><h3 className="font-bold">Setup progress</h3><Badge tone="green">{tasks.filter((task) => task.done).length}/{tasks.length}</Badge></div><div className="mt-3 grid gap-2">{tasks.map((task) => <div key={task.label} className="flex items-center gap-2 rounded-lg bg-white p-3 text-sm"><span aria-hidden="true" className={task.done ? 'text-emerald-700' : 'text-slate-400'}>{task.done ? '✓' : '○'}</span>{task.label}</div>)}</div>{portfolio?.slug && <p className="mt-3 break-all text-xs text-slate-500">Portfolio: agency.sulavs.com.np/{portfolio.slug}</p>}<Btn variant="ghost" onClick={() => onNavigate('profile')}>Continue setup</Btn></Card>
     </div>
+    <InsuranceUpdatesSection compact />
   </section>;
 }

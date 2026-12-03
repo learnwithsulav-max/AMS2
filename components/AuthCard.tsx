@@ -6,6 +6,7 @@ import { uploadAvatar } from '@/lib/auth';
 import { BRAND } from '@/lib/brand';
 import { Btn, Card, Field } from './ui';
 import { ALL_INSURANCE_COMPANIES, POPULAR_NEPALI_BRANCHES } from '@/lib/nepali-companies';
+import { CompanySelectRow } from './CompanyBadge';
 import { AuthCallbackMessage } from './AuthMethods';
 
 export function AuthCard({ title, allowRegister = true }: { title: string; allowRegister?: boolean }) {
@@ -266,27 +267,29 @@ export function AuthCard({ title, allowRegister = true }: { title: string; allow
                 {/* Full Insurance Companies Selector */}
                 <div className="grid gap-1 text-sm font-medium">
                   <label htmlFor="company-select">Insurance Company (कम्पनी)</label>
-                  <select
-                    id="company-select"
-                    className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:border-[#0A4F8A] focus:outline-none"
-                    value={f.company || ''}
-                    onChange={set('company')}
-                  >
-                    <optgroup label="Life Insurance Companies (जीवन बिमा)">
-                      {ALL_INSURANCE_COMPANIES.filter((c) => c.type === 'life').map((c) => (
-                        <option key={c.id} value={c.name}>
-                          {c.name}
-                        </option>
-                      ))}
-                    </optgroup>
-                    <optgroup label="Non-Life & Micro (निर्जीवन तथा लघु)">
-                      {ALL_INSURANCE_COMPANIES.filter((c) => c.type !== 'life').map((c) => (
-                        <option key={c.id} value={c.name}>
-                          {c.name}
-                        </option>
-                      ))}
-                    </optgroup>
-                  </select>
+                  <CompanySelectRow company={f.company}>
+                    <select
+                      id="company-select"
+                      className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:border-[#0A4F8A] focus:outline-none"
+                      value={f.company || ''}
+                      onChange={set('company')}
+                    >
+                      <optgroup label="Life Insurance Companies (जीवन बिमा)">
+                        {ALL_INSURANCE_COMPANIES.filter((c) => c.type === 'life').map((c) => (
+                          <option key={c.id} value={c.name}>
+                            {c.name}
+                          </option>
+                        ))}
+                      </optgroup>
+                      <optgroup label="Non-Life & Micro (निर्जीवन तथा लघु)">
+                        {ALL_INSURANCE_COMPANIES.filter((c) => c.type !== 'life').map((c) => (
+                          <option key={c.id} value={c.name}>
+                            {c.name}
+                          </option>
+                        ))}
+                      </optgroup>
+                    </select>
+                  </CompanySelectRow>
                 </div>
 
                 {/* Manual Branch Entry with Suggestions */}

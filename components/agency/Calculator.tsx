@@ -5,6 +5,7 @@ import { LAYERS, LAYER_LABEL, LAYER_RATES, calcIncentive, companyRulesToRateMap,
 import { Btn, Card, Field } from '../ui';
 import { jsPDF } from 'jspdf';
 import { ALL_INSURANCE_COMPANIES } from '@/lib/nepali-companies';
+import { CompanySelectRow } from '@/components/CompanyBadge';
 import { BRAND } from '@/lib/brand';
 
 export function Calculator({ uid }: { uid: string }) {
@@ -230,16 +231,18 @@ export function Calculator({ uid }: { uid: string }) {
 
           <div className="grid gap-1 text-sm font-medium">
             <label htmlFor="quote-company">Insurance Company</label>
-            <select
-              id="quote-company"
-              className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:border-[#0A4F8A] focus:outline-none"
-              value={quoteData.company}
-              onChange={(e) => setQuoteData({ ...quoteData, company: e.target.value })}
-            >
-              {ALL_INSURANCE_COMPANIES.filter((c) => c.type === 'life').map((c) => (
-                <option key={c.id} value={c.name}>{c.name}</option>
-              ))}
-            </select>
+            <CompanySelectRow company={quoteData.company}>
+              <select
+                id="quote-company"
+                className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:border-[#0A4F8A] focus:outline-none"
+                value={quoteData.company}
+                onChange={(e) => setQuoteData({ ...quoteData, company: e.target.value })}
+              >
+                {ALL_INSURANCE_COMPANIES.filter((c) => c.type === 'life').map((c) => (
+                  <option key={c.id} value={c.name}>{c.name}</option>
+                ))}
+              </select>
+            </CompanySelectRow>
           </div>
 
           <Field

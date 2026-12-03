@@ -4,7 +4,8 @@ import { Logo } from './Logo';
 import { cx } from './ui';
 import { LangToggle, useI18n } from '@/lib/i18n';
 import { BRAND, siteUrl, type SiteKey } from '@/lib/brand';
-import { adToBs, getTodayGreeting } from '@/lib/nepali-date';
+import { adToBs, getTodayGreeting, getTodayPanchanga } from '@/lib/nepali-date';
+import { TodayDetailsModal } from './TodayDetailsModal';
 
 const TITLES: Record<SiteKey, string> = {
   root: BRAND.name,
@@ -20,16 +21,20 @@ const NAV: [SiteKey, string][] = [
 ];
 
 export function Shell({ site, right, children }: { site: SiteKey; right?: ReactNode; children: ReactNode }) {
-  const { t } = useI18n();
+  const { lang, t } = useI18n();
   const [showNotification, setShowNotification] = useState(true);
+  const [showTodayModal, setShowTodayModal] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [bsDate, setBsDate] = useState<any>(null);
   const [greeting, setGreeting] = useState<any>(null);
+  const [panchanga, setPanchanga] = useState<any>(null);
 
   useEffect(() => {
     if (site !== 'root') document.title = `${TITLES[site]} | ${BRAND.name}`;
-    setBsDate(adToBs(new Date()));
-    setGreeting(getTodayGreeting(new Date()));
+    const now = new Date();
+    setBsDate(adToBs(now));
+    setGreeting(getTodayGreeting(now));
+    setPanchanga(getTodayPanchanga(now));
   }, [site]);
 
   useEffect(() => {
@@ -52,12 +57,30 @@ export function Shell({ site, right, children }: { site: SiteKey; right?: ReactN
           )}
         >
           <div className="mx-auto flex max-w-7xl items-center justify-center gap-2 text-center flex-wrap">
-            <span className="inline-flex items-center rounded bg-black/20 px-2 py-0.5 text-[11px] font-bold">
-              🇳🇵 {bsDate.formattedBsNe}
-            </span>
+            <button
+              type="button"
+              onClick={() => setShowTodayModal(true)}
+              className="inline-flex items-center gap-1.5 rounded bg-black/25 px-2.5 py-0.5 text-[11px] font-bold transition hover:bg-black/35 cursor-pointer"
+              title={lang === 'ne' ? 'आजको पञ्चाङ्ग र विवरण हेर्नुहोस्' : 'View Today Panchanga & Details'}
+            >
+              <span>🇳🇵 {bsDate.formattedBsNe}</span>
+              {panchanga?.tithiNe && <span className="hidden sm:inline text-orange-200">· {panchanga.tithiNe}</span>}
+            </button>
             <span>
               {greeting.isSpecialDay ? `✨ ${greeting.title} — ${greeting.occasion}` : `📢 ${greeting.title}`}
             </span>
+            {panchanga?.parvaList?.[0] && (
+              <span className="hidden md:inline-flex items-center rounded bg-white/15 px-2 py-0.5 text-[11px] font-semibold">
+                🎉 {panchanga.parvaList[0]}
+              </span>
+            )}
+            <button
+              type="button"
+              onClick={() => setShowTodayModal(true)}
+              className="rounded-full bg-white/20 px-2.5 py-0.5 text-[11px] font-bold text-white transition hover:bg-white/30 cursor-pointer"
+            >
+              {lang === 'ne' ? 'आजको विवरण ▾' : "Today's Details ▾"}
+            </button>
             <span className="hidden sm:inline text-white/70">|</span>
             <a
               href={BRAND.links.whatsapp}
@@ -125,6 +148,7 @@ export function Shell({ site, right, children }: { site: SiteKey; right?: ReactN
       </header>
 
       <main className="flex-1">{children}</main>
+      {showTodayModal && <TodayDetailsModal onClose={() => setShowTodayModal(false)} />}
 
       <footer className="border-t border-slate-200 bg-white px-4 py-5 text-center text-xs text-slate-600">
         <p>{BRAND.trustBadge}</p>

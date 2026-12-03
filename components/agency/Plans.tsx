@@ -6,6 +6,7 @@ import { Badge, Btn, Card, Field, Modal } from '../ui';
 import { jsPDF } from 'jspdf';
 import { PolicyDocuments } from './PolicyDocuments';
 import { ContactPhone } from '@/components/ContactPhone';
+import { CompanyBadge, CompanySelectRow } from '@/components/CompanyBadge';
 import { ALL_INSURANCE_COMPANIES } from '@/lib/nepali-companies';
 
 export function Plans({ uid }: { uid: string }) {
@@ -252,7 +253,7 @@ export function Plans({ uid }: { uid: string }) {
                     ) : null}
                     {r.client_address && <div className="text-[11px] text-slate-500">{r.client_address}</div>}
                   </td>
-                  <td className="px-3 py-2">{r.company || '—'}</td>
+                  <td className="px-3 py-2"><CompanyBadge company={r.company} /></td>
                   <td className="px-3 py-2">{planName(r.plan_type)}</td>
                   <td className="px-3 py-2 capitalize">{r.premium_mode} · {r.term_years} yrs</td>
                   <td className="px-3 py-2 font-semibold">{npr(r.premium)}</td>
@@ -340,7 +341,7 @@ export function Plans({ uid }: { uid: string }) {
             <div className="grid grid-cols-2 gap-3 border-t pt-3">
               <div>
                 <span className="text-xs text-slate-500 uppercase font-semibold">Company:</span>
-                <p className="font-semibold">{selectedDetail.company || '—'}</p>
+                <div className="mt-0.5"><CompanyBadge company={selectedDetail.company} size="md" /></div>
               </div>
               <div>
                 <span className="text-xs text-slate-500 uppercase font-semibold">Plan:</span>
@@ -428,24 +429,26 @@ export function Plans({ uid }: { uid: string }) {
             {/* Insurance Company Selector with full Nepali Companies */}
             <div className="grid gap-1 text-sm font-medium sm:col-span-2">
               <label htmlFor="policy-company">Insurance Company (बिमा कम्पनी)</label>
-              <select
-                id="policy-company"
-                className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:border-[#0A4F8A] focus:outline-none"
-                value={form.company || ''}
-                onChange={set('company')}
-              >
-                <option value="">Select Insurance Company</option>
-                <optgroup label="Life Insurance Companies">
-                  {ALL_INSURANCE_COMPANIES.filter((c) => c.type === 'life').map((c) => (
-                    <option key={c.id} value={c.name}>{c.name}</option>
-                  ))}
-                </optgroup>
-                <optgroup label="Non-Life & Micro">
-                  {ALL_INSURANCE_COMPANIES.filter((c) => c.type !== 'life').map((c) => (
-                    <option key={c.id} value={c.name}>{c.name}</option>
-                  ))}
-                </optgroup>
-              </select>
+              <CompanySelectRow company={form.company}>
+                <select
+                  id="policy-company"
+                  className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:border-[#0A4F8A] focus:outline-none"
+                  value={form.company || ''}
+                  onChange={set('company')}
+                >
+                  <option value="">Select Insurance Company</option>
+                  <optgroup label="Life Insurance Companies">
+                    {ALL_INSURANCE_COMPANIES.filter((c) => c.type === 'life').map((c) => (
+                      <option key={c.id} value={c.name}>{c.name}</option>
+                    ))}
+                  </optgroup>
+                  <optgroup label="Non-Life & Micro">
+                    {ALL_INSURANCE_COMPANIES.filter((c) => c.type !== 'life').map((c) => (
+                      <option key={c.id} value={c.name}>{c.name}</option>
+                    ))}
+                  </optgroup>
+                </select>
+              </CompanySelectRow>
             </div>
 
             <Field

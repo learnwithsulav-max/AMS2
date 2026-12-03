@@ -13,6 +13,7 @@ import { Badge, Btn, Card, Field } from '../ui';
 import { DataPager, DataTable } from './DataTable';
 import { QuestionImporter } from './QuestionImporter';
 import { MaskedPhone, maskPhone } from '@/components/MaskedPhone';
+import { CompanyBadge } from '@/components/CompanyBadge';
 import { PortalSidebar, type PortalNavGroup } from '@/components/PortalSidebar';
 import { DonutChart, TrendChart } from '@/components/DashboardCharts';
 import { BRAND } from '@/lib/brand';
@@ -186,7 +187,7 @@ function Dashboard({ profile, email }: { profile: any; email?: string }) {
           onPageChange={(page) => changePage('profiles', page)} onSearch={(search) => searchTable('profiles', search)} cols={[
           { k: 'name', h: 'Name' }, { k: 'phone', h: 'Phone', render: (r) => <MaskedPhone value={r.phone} />, csv: (r) => maskPhone(r.phone) },
           { k: 'pan_number', h: 'PAN No.', render: (r) => <span className="font-mono text-xs font-semibold text-slate-800">{r.pan_number || r.pan || '—'}</span>, csv: (r) => r.pan_number || r.pan || '' },
-          { k: 'company', h: 'Company', render: (r) => <span className="text-xs font-medium text-slate-700">{r.company || '—'}</span>, csv: (r) => r.company || '' },
+          { k: 'company', h: 'Company', render: (r) => <CompanyBadge company={r.company} />, csv: (r) => r.company || '' },
           { k: 'license_no', h: 'License' }, { k: 'branch', h: 'Branch' },
           { k: 'referral_code', h: 'Referral code' }, { k: 'upline', h: 'Upline', render: (r) => name[r.upline_id] || '-', csv: (r) => name[r.upline_id] || '' },
           { k: 'membership', h: 'Membership', render: (r) => <Sel v={r.membership} opts={['free', 'premium']} on={(v) => mutate({ action: 'update_agent', id: r.id, membership: v })} /> },
@@ -487,7 +488,7 @@ function Finance({ P, POL, inRange, name, companies, from, to, setFrom, setTo, m
           { k: 'issue_date', h: 'Issued' }, { k: 'agent', h: 'Agent', render: (r: any) => name[r.agent_id], csv: (r: any) => name[r.agent_id] },
           { k: 'client_name', h: 'Client' },
           { k: 'client_phone', h: 'Phone', render: (r: any) => r.client_phone || '—', csv: (r: any) => r.client_phone || '' },
-          { k: 'company', h: 'Company', render: (r: any) => r.company || '—', csv: (r: any) => r.company || '' },
+          { k: 'company', h: 'Company', render: (r: any) => <CompanyBadge company={r.company} />, csv: (r: any) => r.company || '' },
           { k: 'plan', h: 'Plan', render: (r: any) => planName(r.plan_type), csv: (r: any) => planName(r.plan_type) },
           { k: 'premium_mode', h: 'Mode' }, { k: 'term_years', h: 'Term' },
           { k: 'premium', h: 'Premium', render: (r: any) => npr(r.premium), csv: (r: any) => r.premium },

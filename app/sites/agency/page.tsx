@@ -21,6 +21,7 @@ import { calculateAgentTitle } from '@/lib/rules';
 import { siteUrl } from '@/lib/brand';
 import { AgentDashboard } from '@/components/agency/AgentDashboard';
 import { PortalSidebar, type PortalNavGroup } from '@/components/PortalSidebar';
+import { InsuranceUpdatesSection } from '@/components/InsuranceUpdatesSection';
 
 const TABS = [
   { k: 'overview', l: 'Dashboard' },
@@ -30,6 +31,7 @@ const TABS = [
   { k: 'team', l: 'Team Network & Titles', premium: true },
   { k: 'scheme', l: 'Monthly Schemes', premium: true },
   { k: 'calendar', l: 'नेपाली पात्रो & Converter' },
+  { k: 'news', l: 'Daily Updates & News' },
   { k: 'marketing', l: 'Marketing & Banners' },
   { k: 'profile', l: 'Profile & Cadre' },
   { k: 'portfolio', l: 'Public Portfolio' },
@@ -38,7 +40,7 @@ const TABS = [
 ];
 
 const MENU_GROUPS: PortalNavGroup[] = [
-  { label: 'Workspace', items: [{ id: 'overview', label: 'Dashboard' }] },
+  { label: 'Workspace', items: [{ id: 'overview', label: 'Dashboard' }, { id: 'news', label: 'Daily Updates & News' }] },
   { label: 'Sales & clients', items: [{ id: 'leads', label: 'Leads' }, { id: 'plans', label: 'Plans & Policies' }, { id: 'team', label: 'Team Network & Titles', badge: 'Premium' }] },
   { label: 'Tools', items: [{ id: 'tdi', label: 'TDI & BDI Calculator', badge: 'Premium' }, { id: 'scheme', label: 'Monthly Schemes', badge: 'Premium' }, { id: 'calendar', label: 'Nepali Calendar' }, { id: 'marketing', label: 'Marketing & Banners' }, { id: 'insights', label: 'Insights & Leaderboard' }] },
   { label: 'My profile', items: [{ id: 'profile', label: 'Profile & Cadre' }, { id: 'portfolio', label: 'Public Portfolio' }, { id: 'feedback', label: 'Feedback' }] },
@@ -183,6 +185,8 @@ export default function Agency() {
             <Schemes uid={profile.id} />
           ) : tab === 'calendar' ? (
             <NepaliCalendarWidget />
+          ) : tab === 'news' ? (
+            <InsuranceUpdatesSection compact />
           ) : tab === 'marketing' ? (
             <MarketingKit
               profile={profile}
