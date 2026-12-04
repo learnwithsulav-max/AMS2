@@ -100,7 +100,12 @@ export function ThoughtOfTheDayModal({ onClose }: { onClose: () => void }) {
       ctx.fillText('Sulav', size / 2 - 108 + w1, pad + 76);
       ctx.fillStyle = '#1E293B';
       ctx.font = '600 22px "Plus Jakarta Sans", Arial, sans-serif';
-      ctx.fillText('LearnWithSulav.com', size / 2 - 70, pad + 108);
+      ctx.fillText('Sulavs.com.np', size / 2 - 70, pad + 108);
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#475569';
+      ctx.font = '600 18px "Plus Jakarta Sans", Arial, sans-serif';
+      ctx.fillText('info@sulavs.com.np', size / 2, pad + 137);
+      ctx.fillText('WhatsApp: +977 9857053594  ·  Call: 9847303594', size / 2, pad + 162);
 
       // Heading
       ctx.textAlign = 'center';
@@ -230,7 +235,11 @@ export function ThoughtOfTheDayModal({ onClose }: { onClose: () => void }) {
                   <p className="text-xl font-extrabold tracking-tight text-[#0A2E5C]">
                     LearnWith<span className="text-[#C8922B]">Sulav</span>
                   </p>
-                  <p className="text-xs font-bold text-slate-700">LearnWithSulav.com</p>
+                  <p className="text-xs font-bold text-slate-700">Sulavs.com.np</p>
+                  <p className="mt-1 text-[10px] font-semibold text-slate-600">info@sulavs.com.np</p>
+                  <p className="text-[10px] font-semibold text-slate-600">
+                    WhatsApp: +977 9857053594 <span aria-hidden="true">·</span> Call: 9847303594
+                  </p>
                 </div>
               </div>
 
