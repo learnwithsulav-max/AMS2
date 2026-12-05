@@ -55,7 +55,8 @@ export async function GET(request: Request) {
       body: JSON.stringify(batch),
     });
     if (!response.ok) {
-      console.error('Daily motivation email batch failed:', response.status);
+      const providerError = await response.text();
+      console.error('Daily motivation email batch failed:', response.status, providerError.slice(0, 800));
       failedBatches++;
       continue;
     }
