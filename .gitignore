@@ -2,6 +2,14 @@ node_modules/
 .next/
 .vercel/
 .env*
+!.env.example
+.env
+.env.local
+.env.production
+.env.development
+.env.preview
+.env.*.local
+.env.*.production
 *.tsbuildinfo
 .agents/
 .claude/
