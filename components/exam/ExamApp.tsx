@@ -23,6 +23,7 @@ export default function ExamApp() {
   const { session, profile, loading, signOut } = useAuth();
   const [stage, setStage] = useState<'intro' | 'exam' | 'result'>('intro');
   const [access, setAccess] = useState<any>(null);
+  const [accessChecked, setAccessChecked] = useState(false);
   const [accessError, setAccessError] = useState('');
   const [attempt, setAttempt] = useState<any>(null);
   const [answers, setAnswers] = useState<Record<string, string>>({});
@@ -39,7 +40,7 @@ export default function ExamApp() {
   const submitting = useRef(false);
 
   useEffect(() => {
-    if (!session?.user.id || profile?.portal_type !== 'exam_candidate') return;
+    if (!session?.user.id) return;
     const historyKey = `lsw_exam_history:${session.user.id}`;
     const sessionKey = `lsw_exam_session:${session.user.id}`;
     setHistory(read(historyKey, []));
@@ -63,35 +64,44 @@ export default function ExamApp() {
     const s = read(sessionKey, null);
     if (s && new Date(s.attempt.endsAt).getTime() > Date.now() - 120000) setSaved(s);
     else setSaved(null);
-  }, [profile?.portal_type, session?.access_token, session?.user.id]);
+  }, [session?.access_token, session?.user.id]);
 
-  useEffect(() => {
-    if (!session?.access_token || profile?.portal_type !== 'exam_candidate') {
+  const refreshAccess = useCallback(async () => {
+    if (!session?.access_token) {
       setAccess(null);
+      setAccessChecked(true);
       return;
     }
-    let active = true;
-    setAccessError('');
-    fetch('/api/exam/access', {
-      cache: 'no-store',
-      headers: { Authorization: `Bearer ${session.access_token}` },
-    }).then(async (response) => {
+    try {
+      const response = await fetch('/api/exam/access', {
+        cache: 'no-store',
+        headers: { Authorization: `Bearer ${session.access_token}` },
+      });
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || 'Could not check exam access.');
-      if (active) setAccess(data);
-    }).catch((error) => {
-      if (active) setAccessError(error instanceof Error ? error.message : 'Could not check exam access.');
-    });
-    return () => { active = false; };
-  }, [profile?.portal_type, session?.access_token]);
+      setAccess(data);
+      setAccessError('');
+    } catch (error) {
+      setAccessError(error instanceof Error ? error.message : 'Could not check exam access.');
+    } finally {
+      setAccessChecked(true);
+    }
+  }, [session?.access_token]);
+
+  useEffect(() => { void refreshAccess(); }, [refreshAccess]);
+
+  useEffect(() => {
+    if (!access?.pending) return;
+    const timer = setInterval(() => { void refreshAccess(); }, 5000);
+    return () => clearInterval(timer);
+  }, [access?.pending, refreshAccess]);
 
   const begin = (a: any, ans: Record<string, string>, pg: number) => {
     offset.current = a.serverNow - Date.now();
     setAttempt(a); setAnswers(ans); setPage(pg); setStage('exam'); setResult(null);
   };
 
-  async function start(e: any) {
-    e.preventDefault();
+  async function start() {
     if (!session?.access_token || !access?.active) {
       setErr('An active, approved exam pass is required before starting.');
       return;
@@ -164,22 +174,13 @@ export default function ExamApp() {
     if (loading) return <p className="p-10 text-center text-slate-500">Loading candidate account...</p>;
     if (!session) return <div className="px-4 py-10"><ExamAccount /></div>;
     if (!profile) return <p className="p-10 text-center text-slate-500">Loading candidate profile...</p>;
-    if (profile.portal_type !== 'exam_candidate') {
-      return (
-        <Card className="mx-auto my-10 max-w-xl p-6 text-center">
-          <h1 className="text-xl font-bold">Candidate account required</h1>
-          <p className="mt-2 text-slate-600">Sign out and register or log in with an exam candidate account.</p>
-          <Btn className="mt-4" onClick={signOut}>Log out</Btn>
-        </Card>
-      );
-    }
       return (
         <div className="mx-auto flex max-w-7xl flex-col gap-5 px-4 py-10 md:flex-row md:items-start">
           <PortalSidebar
             name={profile.name}
             email={session.user.email}
             photo={profile.avatar_url}
-            role="Exam candidate"
+            role="Exam participant"
             groups={EXAM_MENU}
             active={examMenu}
             onSelect={(id) => {
@@ -192,40 +193,36 @@ export default function ExamApp() {
             <h1 className="text-2xl font-extrabold">{t('exam_login_title')}</h1>
             <p className="mt-2 text-slate-600">{t('exam_rules')}</p>
             <p className="mt-2 text-sm text-slate-600">Signed in as <b>{profile.name || session.user.email}</b>.</p>
-            <Btn variant="ghost" className="mt-3" onClick={signOut}>Log out</Btn>
+            <div className="mt-3 flex flex-wrap gap-2">
+              <Btn variant="ghost" onClick={signOut}>Log out</Btn>
+              <Btn
+                variant="orange"
+                disabled={!accessChecked || busy}
+                onClick={() => {
+                  if (access?.active) {
+                    void start();
+                    return;
+                  }
+                  setExamMenu('exam-pass');
+                  document.getElementById('exam-pass')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }}
+              >
+                {busy ? 'Starting...' : !accessChecked ? 'Checking pass...' : access?.active ? 'Start Exam' : access?.pending ? 'Payment Verification' : 'Pay Now'}
+              </Btn>
+            </div>
             <div className="mt-4 rounded-lg border border-slate-200 bg-slate-50 p-3 text-sm" aria-live="polite">
               {accessError ? <p className="text-red-700">{accessError}</p> : access?.active
                 ? <p className="text-emerald-800">Exam pass active until {new Date(access.expiresAt).toLocaleDateString()}.</p>
-                : access?.pending ? <p className="text-amber-800">Your payment is being reviewed. You can start after it is approved.</p>
+                : access?.pending ? <p className="text-amber-800"><b>Payment Verification:</b> Your payment is being reviewed. Start Exam will appear here after approval.</p>
                 : <p className="text-slate-700">An approved, paid exam pass is required to start.</p>}
             </div>
-            {access && !access.active && (
-              <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-orange-200 bg-orange-50 p-4">
-                <div>
-                  <p className="font-bold text-orange-950">{access.pending ? 'Your payment is being reviewed' : 'Ready to unlock your exam?'}</p>
-                  <p className="mt-1 text-sm text-orange-900">{access.pending ? 'View your payment request and status below.' : 'Choose an exam pass and complete payment to start your exam.'}</p>
-                </div>
-                <Btn
-                  type="button"
-                  onClick={() => {
-                    setExamMenu('exam-pass');
-                    document.getElementById('exam-pass')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                  }}
-                >
-                  {access.pending ? 'View payment status' : 'Unlock Exam'}
-                </Btn>
-              </div>
-            )}
             {saved && (
               <div className="mt-4 rounded-lg bg-amber-50 p-3 text-sm">
                 <p className="font-semibold">{saved.attempt.name}</p>
                 <Btn className="mt-2" onClick={() => begin(saved.attempt, saved.answers, saved.page)}>{t('resume')}</Btn>
               </div>
             )}
-            <form onSubmit={start} className="mt-5 grid gap-4">
-              {err && <p className="text-sm text-red-600" role="alert">{err}</p>}
-              <Btn type="submit" disabled={busy || !access?.active}>{busy ? 'Starting...' : t('start')}</Btn>
-            </form>
+            {err && <p className="mt-4 text-sm text-red-600" role="alert">{err}</p>}
           </Card>
           <div className="grid gap-4 xl:grid-cols-2">
             <BarChart title="Recent exam scores" description="Score percentage from your latest completed attempts." points={recentScores} />

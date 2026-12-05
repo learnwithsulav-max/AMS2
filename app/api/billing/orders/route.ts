@@ -5,7 +5,7 @@ import { NextResponse } from 'next/server';
 import sharp from 'sharp';
 import { admin } from '@/lib/supabase-admin';
 import { requirePortalUser } from '@/lib/portal-auth';
-import { requireExamCandidate } from '@/lib/exam-auth';
+import { requireExamUser } from '@/lib/exam-auth';
 import { enqueueBillingInvoiceNotification } from '@/lib/notifications';
 
 export const dynamic = 'force-dynamic';
@@ -21,7 +21,7 @@ export async function POST(request: Request) {
   let user: { id: string; email?: string; user_metadata?: Record<string, unknown> } | null = null;
   let profile: { name: string | null; email: string | null; phone: string | null } | null = null;
   if (isExam) {
-    const auth = await requireExamCandidate(request);
+    const auth = await requireExamUser(request);
     if (auth.response) return auth.response;
     user = auth.user;
     profile = auth.profile;
@@ -90,7 +90,7 @@ export async function GET(request: Request) {
   const { data, error } = await admin.from('billing_orders').select('id,user_id,package_code,product,amount,currency,status,expires_at,claim_token_hash,metadata,created_at,voucher_path,reviewed_by,provider').eq('id',id).maybeSingle();
   if (error || !data) return NextResponse.json({ error: 'Order not found.' }, { status: 404 });
   if (data.product === 'exam_pass') {
-    const auth = await requireExamCandidate(request);
+    const auth = await requireExamUser(request);
     if (auth.response) return auth.response;
     if (auth.user.id !== data.user_id) return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
   } else if (data.user_id) {

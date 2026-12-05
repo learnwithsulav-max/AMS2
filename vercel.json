@@ -1,6 +1,7 @@
 {
   "crons": [
     { "path": "/api/cron/notifications", "schedule": "30 2 * * *" },
-    { "path": "/api/cron/daily-update", "schedule": "0 0 * * *" }
+    { "path": "/api/cron/daily-update", "schedule": "0 0 * * *" },
+    { "path": "/api/cron/daily-motivation", "schedule": "15 3 * * *" }
   ]
 }

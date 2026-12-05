@@ -92,7 +92,7 @@ export function ExamAccount() {
         {mode === 'register' ? 'Register for the exam' : 'Candidate login'}
       </h1>
       <p className="mt-2 text-sm text-slate-600">
-        Create a candidate account, submit payment, and sign in to start an exam. Agent accounts cannot start exams.
+        Sign in, choose an exam pass, and start after your payment is approved.
       </p>
       <AuthCallbackMessage />
       {mode === 'login' && (

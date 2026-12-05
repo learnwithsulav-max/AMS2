@@ -3,7 +3,7 @@ import { randomBytes } from 'node:crypto';
 import { QUESTIONS } from '@/lib/questions';
 import { admin } from '@/lib/supabase-admin';
 import { EXAM } from '@/lib/brand';
-import { requireExamCandidate } from '@/lib/exam-auth';
+import { requireExamUser } from '@/lib/exam-auth';
 import { enqueueNotification } from '@/lib/notifications';
 import { BRAND } from '@/lib/brand';
 
@@ -15,7 +15,7 @@ function certId() {
 }
 
 export async function POST(req: Request) {
-  const { user, profile, response } = await requireExamCandidate(req);
+  const { user, profile, response } = await requireExamUser(req);
   if (response) return response;
 
   const body = await req.json().catch(() => ({}));

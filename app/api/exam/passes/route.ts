@@ -1,7 +1,7 @@
 import { createHash, randomBytes, timingSafeEqual } from 'node:crypto';
 import { NextResponse } from 'next/server';
 import { admin } from '@/lib/supabase-admin';
-import { requireExamCandidate } from '@/lib/exam-auth';
+import { requireExamUser } from '@/lib/exam-auth';
 import { enqueueBillingInvoiceNotification } from '@/lib/notifications';
 
 export const dynamic = 'force-dynamic';
@@ -14,7 +14,7 @@ export async function GET() {
 }
 
 export async function POST(request: Request) {
-  const auth = await requireExamCandidate(request);
+  const auth = await requireExamUser(request);
   if (auth.response) return auth.response;
   const body = await request.json().catch(() => ({}));
   const paymentMethod = typeof body.paymentMethod === 'string' ? body.paymentMethod.trim().slice(0, 40) : '';

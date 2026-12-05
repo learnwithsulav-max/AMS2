@@ -2,7 +2,7 @@ import { createHmac, randomUUID } from 'node:crypto';
 import { NextResponse } from 'next/server';
 import { admin } from '@/lib/supabase-admin';
 import { requirePortalUser } from '@/lib/portal-auth';
-import { requireExamCandidate } from '@/lib/exam-auth';
+import { requireExamUser } from '@/lib/exam-auth';
 import { siteUrl } from '@/lib/brand';
 import { enqueueBillingInvoiceNotification } from '@/lib/notifications';
 
@@ -20,7 +20,7 @@ export async function POST(request: Request) {
   let user: { id: string; email?: string; user_metadata?: Record<string, unknown> } | null = null;
   let candidateProfile: { name: string | null; phone: string | null; email: string | null } | null = null;
   if (product === 'exam_pass') {
-    const auth = await requireExamCandidate(request);
+    const auth = await requireExamUser(request);
     if (auth.response) return auth.response;
     user = auth.user;
     candidateProfile = auth.profile;

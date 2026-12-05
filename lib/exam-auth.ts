@@ -3,7 +3,7 @@ import { NextResponse } from 'next/server';
 import { admin } from '@/lib/supabase-admin';
 import { requirePortalUser } from '@/lib/portal-auth';
 
-export async function requireExamCandidate(request: Request) {
+export async function requireExamUser(request: Request) {
   const auth = await requirePortalUser(request, false);
   if (auth.response) return { user: null, profile: null, response: auth.response };
 
@@ -20,11 +20,11 @@ export async function requireExamCandidate(request: Request) {
       response: NextResponse.json({ error: 'Could not verify your exam account.' }, { status: 503 }),
     };
   }
-  if (!profile || profile.portal_type !== 'exam_candidate') {
+  if (!profile) {
     return {
       user: null,
       profile: null,
-      response: NextResponse.json({ error: 'Use an exam candidate account to continue.' }, { status: 403 }),
+      response: NextResponse.json({ error: 'Your account profile could not be found.' }, { status: 403 }),
     };
   }
 

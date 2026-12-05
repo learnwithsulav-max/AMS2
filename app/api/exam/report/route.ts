@@ -1,9 +1,9 @@
 import { NextResponse } from 'next/server';
 import { admin } from '@/lib/supabase-admin';
-import { requireExamCandidate } from '@/lib/exam-auth';
+import { requireExamUser } from '@/lib/exam-auth';
 
 export async function POST(req: Request) {
-  const { user, response } = await requireExamCandidate(req);
+  const { user, response } = await requireExamUser(req);
   if (response) return response;
   const body = await req.json().catch(() => ({}));
   const attemptId = typeof body.attemptId === 'string' ? body.attemptId : '';

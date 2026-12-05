@@ -347,8 +347,8 @@ export function PassPurchase({
             )}
 
             {order?.status === 'pending' && (
-              <p className="mt-2 text-slate-600 text-xs">
-                Your payment voucher is currently under review. Click &quot;Refresh Status&quot; once reviewed or message Sulav on WhatsApp.
+              <p className="mt-2 text-amber-800 text-xs">
+                <b>Payment Verification:</b> Your payment is under review. This page will show Start Exam after approval.
               </p>
             )}
 

@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server';
 import { QUESTIONS, QUESTION_CATEGORIES } from '@/lib/questions';
 import { admin } from '@/lib/supabase-admin';
 import { EXAM } from '@/lib/brand';
-import { requireExamCandidate } from '@/lib/exam-auth';
+import { requireExamUser } from '@/lib/exam-auth';
 
 export const dynamic = 'force-dynamic';
 
@@ -45,7 +45,7 @@ function selectImported(rows: any[]) {
 }
 
 export async function POST(req: Request) {
-  const { user, profile, response } = await requireExamCandidate(req);
+  const { user, profile, response } = await requireExamUser(req);
   if (response) return response;
 
   const { data: pass, error: passError } = await admin.from('exam_pass_orders')

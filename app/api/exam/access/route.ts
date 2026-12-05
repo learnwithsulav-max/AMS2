@@ -1,11 +1,11 @@
 import { NextResponse } from 'next/server';
-import { requireExamCandidate } from '@/lib/exam-auth';
+import { requireExamUser } from '@/lib/exam-auth';
 import { admin } from '@/lib/supabase-admin';
 
 export const dynamic = 'force-dynamic';
 
 export async function GET(request: Request) {
-  const { user, response } = await requireExamCandidate(request);
+  const { user, response } = await requireExamUser(request);
   if (response) return response;
 
   const now = new Date().toISOString();

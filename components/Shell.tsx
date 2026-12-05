@@ -97,9 +97,6 @@ export function Shell({ site, right, children }: { site: SiteKey; right?: ReactN
                 🕒 {liveClock}
               </span>
             )}
-            <span>
-              {greeting.isSpecialDay ? `✨ ${greeting.title} — ${greeting.occasion}` : `📢 ${greeting.title}`}
-            </span>
             {panchanga?.parvaList?.[0] && (
               <span className="hidden md:inline-flex items-center rounded bg-white/15 px-2 py-0.5 text-[11px] font-semibold">
                 🎉 {panchanga.parvaList[0]}
@@ -124,7 +121,7 @@ export function Shell({ site, right, children }: { site: SiteKey; right?: ReactN
               href={BRAND.links.whatsapp}
               target="_blank"
               rel="noopener noreferrer"
-              className="underline font-bold hover:text-white/80 transition"
+              className="inline-flex items-center rounded-full bg-[#F15A24] px-3 py-1.5 font-bold text-white shadow-sm transition hover:bg-[#d94c18] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
               Join WhatsApp Community →
             </a>
