@@ -55,7 +55,7 @@ export function PortalSidebar({
         <nav aria-label={`${role} menu`} className="grid gap-2">
           {groups.map((group) => (
             <details key={group.label} open={group.items.some((item) => item.id === active) || group.label === 'Workspace'}>
-              <summary className="cursor-pointer rounded-lg px-3 py-2 text-xs font-bold uppercase tracking-wide text-slate-500 hover:bg-slate-50">
+              <summary className={cx('cursor-pointer rounded-lg px-3 py-2 text-xs font-bold uppercase tracking-wide text-slate-500 hover:bg-orange-50 hover:text-[#0A4F8A]', group.items.some((item) => item.id === active) && 'bg-blue-50 text-[#0A4F8A]')}>
                 {group.label}
               </summary>
               <div className="mt-1 grid gap-1">
@@ -69,8 +69,8 @@ export function PortalSidebar({
                       setMobileOpen(false);
                     }}
                     className={cx(
-                      'flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-left text-sm font-medium transition',
-                      active === item.id ? 'bg-[#0A4F8A] text-white' : 'text-slate-700 hover:bg-blue-50 hover:text-[#0A4F8A]'
+                      'flex w-full items-center justify-between rounded-lg border-l-4 border-transparent px-3 py-2.5 text-left text-sm font-medium transition',
+                      active === item.id ? 'border-[#F15A24] bg-[#0A4F8A] text-white' : 'text-slate-700 hover:bg-blue-50 hover:text-[#0A4F8A]'
                     )}
                   >
                     <span>{item.label}</span>

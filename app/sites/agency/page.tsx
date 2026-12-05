@@ -50,17 +50,25 @@ export default function Agency() {
   const { session, profile, loading, signOut, reload } = useAuth();
   const [tab, setTab] = useState('overview');
   const [subscription, setSubscription] = useState<any>(null);
+  const [subscriptionLoaded, setSubscriptionLoaded] = useState(false);
   const [policiesCount, setPoliciesCount] = useState(0);
   const [policiesPremium, setPoliciesPremium] = useState(0);
 
   useEffect(() => {
     if (!profile?.id) return;
+    setSubscriptionLoaded(false);
     supabase
       .from('agency_subscriptions')
       .select('plan,status,trial_ends_at,period_ends_at')
       .eq('agent_id', profile.id)
       .maybeSingle()
-      .then(({ data }) => setSubscription(data));
+      .then(
+        ({ data }) => {
+          setSubscription(data);
+          setSubscriptionLoaded(true);
+        },
+        () => setSubscriptionLoaded(true)
+      );
 
     supabase
       .from('policies')
@@ -138,12 +146,12 @@ export default function Agency() {
                     0,
                     Math.ceil((new Date(subscription.trial_ends_at).getTime() - Date.now()) / 86400000)
                   )} day(s) left · maximum 5 policies`
-                : subscription?.status === 'active'
+                : paidActive
                 ? `Agency ${subscription.plan} · active through ${new Date(subscription.period_ends_at).toLocaleDateString()}`
-                : 'Agency access requires an active package.'}
+                : 'No active agency package. Choose a plan to unlock full access.'}
             </span>
-            <a href="/billing" className="font-bold text-[#F15A24] underline">
-              Subscription & Billing
+            <a href="/billing" className={`shrink-0 rounded-lg px-3 py-2 font-bold transition ${subscriptionLoaded && !paidActive && profile.role !== 'admin' ? 'bg-[#F15A24] text-white hover:bg-[#d94c1d]' : 'text-[#F15A24] underline'}`}>
+              {subscriptionLoaded && !paidActive && profile.role !== 'admin' ? 'Pay Now' : 'Subscription & Billing'}
             </a>
           </div>
 

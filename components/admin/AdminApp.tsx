@@ -192,7 +192,7 @@ function Dashboard({ profile, email }: { profile: any; email?: string }) {
           { k: 'company', h: 'Company', render: (r) => <CompanyBadge company={r.company} />, csv: (r) => r.company || '' },
           { k: 'license_no', h: 'License' }, { k: 'branch', h: 'Branch' },
           { k: 'referral_code', h: 'Referral code' }, { k: 'upline', h: 'Upline', render: (r) => name[r.upline_id] || '-', csv: (r) => name[r.upline_id] || '' },
-          { k: 'membership', h: 'Membership', render: (r) => <Sel v={r.membership} opts={['free', 'premium']} on={(v) => mutate({ action: 'update_agent', id: r.id, membership: v })} /> },
+          { k: 'membership', h: 'Access tier', render: (r) => <Sel v={r.membership} opts={[{ value: 'free', label: 'Free access' }, { value: 'premium', label: 'Premium access' }]} on={(v) => mutate({ action: 'update_agent', id: r.id, membership: v })} /> },
           { k: 'status', h: 'Status', render: (r) => <Sel v={r.status} opts={['active', 'suspended']} on={(v) => mutate({ action: 'update_agent', id: r.id, status: v })} /> },
           { k: 'created_at', h: 'Joined', render: (r) => r.created_at?.slice(0, 10) },
         ]} />
@@ -214,8 +214,8 @@ function Dashboard({ profile, email }: { profile: any; email?: string }) {
         onPageChange={(page) => changePage('agency_subscriptions', page)} cols={[
           { k: 'agent_id', h: 'Agent', render: (r) => name[r.agent_id] || r.agent_id, csv: (r) => name[r.agent_id] || r.agent_id },
           { k: 'trial_ends_at', h: 'Trial ends', render: (r) => r.trial_ends_at?.slice(0, 10) || '-' },
-          { k: 'plan', h: 'Plan', render: (r) => <Sel v={r.plan} opts={['trial','basic','pro']} on={(v) => mutate({ action: 'update_subscription', id: r.id, plan: v, status: v === 'trial' ? 'trial' : 'active' })} /> },
-          { k: 'status', h: 'Status', render: (r) => <Sel v={r.status} opts={['trial','active','expired','cancelled']} on={(v) => mutate({ action: 'update_subscription', id: r.id, plan: r.plan, status: v })} /> },
+          { k: 'plan', h: 'Agency plan', render: (r) => <Sel v={r.plan} opts={[{ value: 'trial', label: '7-Day Trial' }, { value: 'basic', label: 'Agent Basic' }, { value: 'pro', label: 'Agent Pro' }]} on={(v) => mutate({ action: 'update_subscription', id: r.id, plan: v, status: v === 'trial' ? 'trial' : 'active' })} /> },
+          { k: 'status', h: 'Subscription status', render: (r) => <Sel v={r.status} opts={[{ value: 'trial', label: 'Trial' }, { value: 'active', label: 'Active' }, { value: 'expired', label: 'Expired' }, { value: 'cancelled', label: 'Cancelled' }]} on={(v) => mutate({ action: 'update_subscription', id: r.id, plan: r.plan, status: v })} /> },
           { k: 'period_ends_at', h: 'Paid through', render: (r) => r.period_ends_at?.slice(0, 10) || '-' },
         ]} />}
 
@@ -433,8 +433,14 @@ const examCols = [
   { k: 'cert_id', h: 'Certificate' }, { k: 'created_at', h: 'Started', render: (r: any) => new Date(r.created_at).toLocaleString() },
 ];
 
-function Sel({ v, opts, on }: { v: string; opts: string[]; on: (v: string) => void }) {
-  return <select value={v} onChange={(e) => on(e.target.value)} className="rounded-md border border-slate-300 bg-white px-2 py-1 text-sm">{opts.map((o) => <option key={o}>{o}</option>)}</select>;
+type SelectOption = string | { value: string; label: string };
+
+function Sel({ v, opts, on }: { v: string; opts: SelectOption[]; on: (v: string) => void }) {
+  return <select value={v} onChange={(e) => on(e.target.value)} className="rounded-md border border-slate-300 bg-white px-2 py-1 text-sm">{opts.map((option) => {
+    const value = typeof option === 'string' ? option : option.value;
+    const label = typeof option === 'string' ? option : option.label;
+    return <option key={value} value={value}>{label}</option>;
+  })}</select>;
 }
 
 function Finance({ P, POL, inRange, name, companies, from, to, setFrom, setTo, mutate }: any) {

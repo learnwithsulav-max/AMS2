@@ -199,6 +199,23 @@ export default function ExamApp() {
                 : access?.pending ? <p className="text-amber-800">Your payment is being reviewed. You can start after it is approved.</p>
                 : <p className="text-slate-700">An approved, paid exam pass is required to start.</p>}
             </div>
+            {access && !access.active && (
+              <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-orange-200 bg-orange-50 p-4">
+                <div>
+                  <p className="font-bold text-orange-950">{access.pending ? 'Your payment is being reviewed' : 'Ready to unlock your exam?'}</p>
+                  <p className="mt-1 text-sm text-orange-900">{access.pending ? 'View your payment request and status below.' : 'Choose an exam pass and complete payment to start your exam.'}</p>
+                </div>
+                <Btn
+                  type="button"
+                  onClick={() => {
+                    setExamMenu('exam-pass');
+                    document.getElementById('exam-pass')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                  }}
+                >
+                  {access.pending ? 'View payment status' : 'Unlock Exam'}
+                </Btn>
+              </div>
+            )}
             {saved && (
               <div className="mt-4 rounded-lg bg-amber-50 p-3 text-sm">
                 <p className="font-semibold">{saved.attempt.name}</p>
