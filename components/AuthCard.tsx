@@ -5,14 +5,14 @@ import { supabase } from '@/lib/supabase';
 import { uploadAvatar } from '@/lib/auth';
 import { BRAND } from '@/lib/brand';
 import { Btn, Card, Field } from './ui';
-import { ALL_INSURANCE_COMPANIES, POPULAR_NEPALI_BRANCHES } from '@/lib/nepali-companies';
+import { ALL_INSURANCE_COMPANIES } from '@/lib/nepali-companies';
 import { CompanySelectRow } from './CompanyBadge';
 import { AuthCallbackMessage } from './AuthMethods';
 
 export function AuthCard({ title, allowRegister = true }: { title: string; allowRegister?: boolean }) {
   const [mode, setMode] = useState<'login' | 'register'>('login');
   const [authMethod, setAuthMethod] = useState<'password' | 'phone' | 'social'>('password');
-  const [f, setF] = useState<any>({ branch: 'Butwal', company: 'Nepal Life Insurance Co. Ltd.' });
+  const [f, setF] = useState<any>({ branch: '', company: 'Nepal Life Insurance Co. Ltd.' });
   const [photo, setPhoto] = useState<File | null>(null);
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState('');
@@ -292,24 +292,17 @@ export function AuthCard({ title, allowRegister = true }: { title: string; allow
                   </CompanySelectRow>
                 </div>
 
-                {/* Manual Branch Entry with Suggestions */}
                 <div className="grid gap-1 text-sm font-medium">
-                  <label htmlFor="branch-input">Branch (शाखा - Manually Enter or Select)</label>
+                  <label htmlFor="branch-input">Branch (शाखा)</label>
                   <input
                     id="branch-input"
-                    list="branch-list"
                     type="text"
                     required
-                    placeholder="Type branch name (e.g. Butwal)"
+                    placeholder="Enter your branch name"
                     className="rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-[#0A4F8A] focus:outline-none"
                     value={f.branch || ''}
                     onChange={set('branch')}
                   />
-                  <datalist id="branch-list">
-                    {POPULAR_NEPALI_BRANCHES.map((b) => (
-                      <option key={b} value={b} />
-                    ))}
-                  </datalist>
                 </div>
 
                 <Field

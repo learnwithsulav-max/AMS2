@@ -4,7 +4,6 @@ import { supabase } from '@/lib/supabase';
 import { uploadAvatar } from '@/lib/auth';
 import { Badge, Btn, Card, Field } from '../ui';
 import { calculateAgentTitle, npr } from '@/lib/rules';
-import { POPULAR_NEPALI_BRANCHES } from '@/lib/nepali-companies';
 import { PasskeySetup } from '../PasskeySetup';
 
 export function Profile({ profile, reload }: { profile: any; reload: () => void }) {
@@ -118,23 +117,16 @@ export function Profile({ profile, reload }: { profile: any; reload: () => void 
 
         <Field label="Insurance License No" value={f.license_no} onChange={set('license_no')} />
 
-        {/* Manual Branch Entry with Suggestions */}
         <div className="grid gap-1 text-sm font-medium">
           <label htmlFor="profile-branch">Branch (शाखा)</label>
           <input
             id="profile-branch"
-            list="profile-branches"
             type="text"
-            placeholder="Type branch name (e.g. Butwal)"
+            placeholder="Enter your branch name"
             className="rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-[#0A4F8A] focus:outline-none"
             value={f.branch}
             onChange={set('branch')}
           />
-          <datalist id="profile-branches">
-            {POPULAR_NEPALI_BRANCHES.map((b) => (
-              <option key={b} value={b} />
-            ))}
-          </datalist>
         </div>
 
         <Field label="Address / City" value={f.address} onChange={set('address')} />
