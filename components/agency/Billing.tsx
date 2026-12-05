@@ -149,49 +149,48 @@ export function Billing() {
     }
 
     pdf.setTextColor(255, 255, 255);
-    pdf.setFontSize(16);
+    pdf.setFontSize(14);
     pdf.setFont('helvetica', 'bold');
-    pdf.text('LEARN WITH SULAV', logoImg ? 42 : 14, 16);
-    pdf.setFontSize(9);
-    pdf.setFont('helvetica', 'normal');
-    pdf.text('Agency Subscription · Official Payment Voucher Receipt', logoImg ? 42 : 14, 22);
+    pdf.text(BRAND.invoice.sellerName, logoImg ? 42 : 14, 14);
     pdf.setFontSize(8);
-    pdf.text('Smart Tools, Training Portals & Mentorship for Insurance Advisors', logoImg ? 42 : 14, 27);
+    pdf.setFont('helvetica', 'normal');
+    pdf.text(`PAN: ${BRAND.invoice.panNumber} | VAT not registered`, logoImg ? 42 : 14, 20);
+    pdf.text(BRAND.invoice.address, logoImg ? 42 : 14, 25);
+    pdf.text(`${BRAND.contact.phones.join(' | ')} | ${BRAND.contact.emails.finance}`, logoImg ? 42 : 14, 30);
 
     pdf.setTextColor(45, 55, 72);
     pdf.setFontSize(10);
     pdf.setFont('helvetica', 'bold');
-    pdf.text('PAYMENT RECEIPT & SUBSCRIPTION DETAILS', 14, 44);
+    pdf.text('AGENCY INVOICE & PAYMENT RECEIPT', 14, 42);
 
     pdf.setFillColor(247, 250, 252);
-    pdf.roundedRect(14, 48, 182, 58, 2, 2, 'F');
+    pdf.roundedRect(14, 48, 182, 67, 2, 2, 'F');
     pdf.setFontSize(9);
     pdf.setFont('helvetica', 'normal');
 
-    pdf.text(`Agent Name: ${profile?.name || ''}`, 20, 56);
-    pdf.text(`Agent ID: ${profile?.id || ''}`, 120, 56);
-    pdf.text(`Package: ${status?.packageCode === 'agency_pro' ? 'Agent Pro (365 Days)' : 'Agent Basic (180 Days)'}`, 20, 64);
-    pdf.text(`Amount: Rs ${status?.amount || 0}`, 120, 64);
-    pdf.text(`Status: ${(invoiceStatusLabel || 'active').toUpperCase()}`, 20, 72);
-    pdf.text(`Payment Gateway / Mode: ${(status?.provider || provider).toUpperCase()}`, 120, 72);
-    if (pan || profile?.pan_number) {
-      pdf.text(`PAN: ${pan || profile?.pan_number}`, 20, 80);
-    }
-    pdf.text(`Valid Until: ${status?.expiresAt ? new Date(status.expiresAt).toLocaleDateString('en-GB') : 'Active'}`, 120, 80);
-    pdf.text(`Receipt Reference: ${status?.id || ''}`, 20, 88);
-    pdf.text(`Receipt Date: ${new Date().toLocaleDateString('en-GB')}`, 120, 88);
-    pdf.text('VAT: Not charged (PAN registered; not VAT registered)', 20, 96);
+    pdf.text(`Bill to: ${profile?.name || 'Agent'}`, 20, 56);
+    pdf.text(`Email: ${session?.user.email || ''}`, 20, 63);
+    pdf.text(`Phone: ${profile?.phone || ''}`, 120, 63);
+    pdf.text(`Buyer PAN: ${pan || profile?.pan_number || '-'}`, 20, 70);
+    pdf.text(`Invoice no.: ${status?.id || ''}`, 120, 70);
+    pdf.text(`Package: ${status?.packageCode === 'agency_pro' ? 'Agent Pro (365 days)' : 'Agent Basic (180 days)'}`, 20, 77);
+    pdf.text(`Amount: NPR ${Number(status?.amount || 0).toLocaleString('en-NP')}`, 120, 77);
+    pdf.text(`Payment status: ${(invoiceStatusLabel || 'paid').toUpperCase()}`, 20, 84);
+    pdf.text(`Payment method: ${(status?.provider || provider).toUpperCase()}`, 120, 84);
+    pdf.text(`Invoice date: ${new Date(status?.createdAt || Date.now()).toLocaleDateString('en-GB')}`, 20, 91);
+    pdf.text(`Valid until: ${status?.expiresAt ? new Date(status.expiresAt).toLocaleDateString('en-GB') : '-'}`, 120, 91);
+    pdf.text('VAT: Not charged. Seller is PAN-registered and not VAT-registered.', 20, 103);
 
     // Official Stamp
     pdf.setDrawColor(241, 90, 36);
     pdf.setLineWidth(0.8);
-    pdf.circle(165, 128, 18, 'S');
+    pdf.circle(165, 140, 18, 'S');
     pdf.setTextColor(241, 90, 36);
     pdf.setFontSize(6);
     pdf.setFont('helvetica', 'bold');
-    pdf.text('LEARN WITH SULAV', 152, 126);
-    pdf.text('PAYMENT VERIFIED', 152, 130);
-    pdf.text('OFFICIAL RECEIPT', 152, 133);
+    pdf.text('LEARN WITH SULAV', 152, 138);
+    pdf.text('PAYMENT VERIFIED', 152, 142);
+    pdf.text('INVOICE / RECEIPT', 152, 145);
 
     pdf.setTextColor(113, 128, 150);
     pdf.setFontSize(8);
@@ -199,12 +198,12 @@ export function Billing() {
     pdf.text(
       'This receipt confirms active subscription to Learn With Sulav Agency Pro/Basic portal. Thank you for your continued commitment to excellence in insurance advisory.',
       14,
-      150,
+      164,
       { maxWidth: 182 }
     );
-    pdf.text(BRAND.trustBadge, 14, 165);
+    pdf.text(BRAND.trustBadge, 14, 182);
 
-    pdf.save(`LWS-Agency-Receipt-${status?.id || 'subscription'}.pdf`);
+    pdf.save(`LWS-Agency-Invoice-${status?.id || 'subscription'}.pdf`);
   }
 
   return (
@@ -217,7 +216,7 @@ export function Billing() {
         </p>
       </header>
       <p className="text-xs text-slate-500">
-        Prices are in Nepalese rupees (NPR, Rs). VAT is not charged because the seller is PAN-registered, not VAT-registered.
+        Prices are in Nepalese rupees (NPR). VAT is not charged because the seller is PAN-registered, not VAT-registered.
       </p>
 
       <Card className="p-4 bg-blue-50/50 border border-blue-200">
@@ -373,7 +372,7 @@ export function Billing() {
                     Proceed to Agent Dashboard →
                   </a>
                   <Btn variant="ghost" onClick={downloadReceipt}>
-                    Download Payment Receipt (PDF)
+                    Download Invoice / Receipt (PDF)
                   </Btn>
                   <a
                     href={BRAND.links.whatsapp}

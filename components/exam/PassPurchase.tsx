@@ -15,10 +15,12 @@ export function PassPurchase({
   accessToken,
   candidateName,
   candidatePhone,
+  candidateEmail,
 }: {
   accessToken: string;
   candidateName: string;
   candidatePhone: string;
+  candidateEmail: string;
 }) {
   const router = useRouter();
   const [claim, setClaim] = useState<Claim | null>(null);
@@ -196,47 +198,49 @@ export function PassPurchase({
     }
 
     pdf.setTextColor(255, 255, 255);
-    pdf.setFontSize(16);
+    pdf.setFontSize(14);
     pdf.setFont('helvetica', 'bold');
-    pdf.text('LEARN WITH SULAV', logoImg ? 42 : 14, 16);
-    pdf.setFontSize(9);
-    pdf.setFont('helvetica', 'normal');
-    pdf.text('Official Exam Practice Pass · Payment Voucher Receipt', logoImg ? 42 : 14, 22);
+    pdf.text(BRAND.invoice.sellerName, logoImg ? 42 : 14, 14);
     pdf.setFontSize(8);
-    pdf.text('Smart Tools, Training Portals & Mentorship for Insurance Professionals', logoImg ? 42 : 14, 27);
+    pdf.setFont('helvetica', 'normal');
+    pdf.text(`PAN: ${BRAND.invoice.panNumber} | VAT not registered`, logoImg ? 42 : 14, 20);
+    pdf.text(BRAND.invoice.address, logoImg ? 42 : 14, 25);
+    pdf.text(`${BRAND.contact.phones.join(' | ')} | ${BRAND.contact.emails.finance}`, logoImg ? 42 : 14, 30);
 
     pdf.setTextColor(45, 55, 72);
     pdf.setFontSize(10);
     pdf.setFont('helvetica', 'bold');
-    pdf.text('PAYMENT RECEIPT DETAILS', 14, 44);
+    pdf.text('EXAM PASS INVOICE & PAYMENT RECEIPT', 14, 42);
 
     pdf.setFillColor(247, 250, 252);
-    pdf.roundedRect(14, 48, 182, 54, 2, 2, 'F');
+    pdf.roundedRect(14, 48, 182, 67, 2, 2, 'F');
     pdf.setFontSize(9);
     pdf.setFont('helvetica', 'normal');
 
-    pdf.text(`Candidate Name: ${candidateName || 'Candidate'}`, 20, 56);
-    pdf.text(`Phone: ${candidatePhone || ''}`, 120, 56);
-    pdf.text(`Package: ${order?.packageCode || 'Exam Practice Pass'}`, 20, 64);
-    pdf.text(`Amount: Rs ${order?.amount || quote?.amount || selected.amount}`, 120, 64);
-    pdf.text(`Status: ${String(invoiceStatus || 'approved').replaceAll('_', ' ').toUpperCase()}`, 20, 72);
-    pdf.text(`Payment Gateway / Mode: ${(order?.provider || form.provider).toUpperCase()}`, 120, 72);
-    pdf.text(`Pass Code: ${order?.passCode || 'Pending Verification'}`, 20, 80);
-    pdf.text(`Valid Until: ${order?.expiresAt ? new Date(order.expiresAt).toLocaleDateString('en-GB') : 'Active'}`, 120, 80);
-    pdf.text(`Receipt Reference: ${order?.id || claim?.orderId || ''}`, 20, 88);
-    pdf.text(`Receipt Date: ${new Date().toLocaleDateString('en-GB')}`, 120, 88);
-    pdf.text('VAT: Not charged (PAN registered; not VAT registered)', 20, 96);
+    pdf.text(`Bill to: ${candidateName || 'Candidate'}`, 20, 56);
+    pdf.text(`Email: ${candidateEmail || '-'}`, 20, 63);
+    pdf.text(`Phone: ${candidatePhone || '-'}`, 120, 63);
+    pdf.text(`Invoice no.: ${order?.id || claim?.orderId || ''}`, 20, 70);
+    const invoicePackage = EXAM_PACKAGES.find((item) => item.code === order?.packageCode) || selected;
+    pdf.text(`Package: ${invoicePackage.name.en}`, 120, 70);
+    pdf.text(`Amount: NPR ${Number(order?.amount || quote?.amount || selected.amount).toLocaleString('en-NP')}`, 20, 77);
+    pdf.text(`Payment status: ${String(invoiceStatus || 'approved').replaceAll('_', ' ').toUpperCase()}`, 120, 77);
+    pdf.text(`Payment method: ${(order?.provider || form.provider).toUpperCase()}`, 20, 84);
+    pdf.text(`Invoice date: ${new Date(order?.createdAt || Date.now()).toLocaleDateString('en-GB')}`, 120, 84);
+    pdf.text(`Pass code: ${order?.passCode || 'Pending verification'}`, 20, 91);
+    pdf.text(`Valid until: ${order?.expiresAt ? new Date(order.expiresAt).toLocaleDateString('en-GB') : '-'}`, 120, 91);
+    pdf.text('VAT: Not charged. Seller is PAN-registered and not VAT-registered.', 20, 103);
 
     // Official Stamp
     pdf.setDrawColor(241, 90, 36);
     pdf.setLineWidth(0.8);
-    pdf.circle(165, 126, 18, 'S');
+    pdf.circle(165, 140, 18, 'S');
     pdf.setTextColor(241, 90, 36);
     pdf.setFontSize(6);
     pdf.setFont('helvetica', 'bold');
-    pdf.text('LEARN WITH SULAV', 152, 124);
-    pdf.text('PAYMENT VERIFIED', 152, 128);
-    pdf.text('OFFICIAL RECEIPT', 152, 131);
+    pdf.text('LEARN WITH SULAV', 152, 138);
+    pdf.text('PAYMENT VERIFIED', 152, 142);
+    pdf.text('INVOICE / RECEIPT', 152, 145);
 
     pdf.setTextColor(113, 128, 150);
     pdf.setFontSize(8);
@@ -244,12 +248,12 @@ export function PassPurchase({
     pdf.text(
       'This receipt confirms access activation to the Learn With Sulav Exam Preparation Portal. Access is non-transferable and valid for the subscribed practice duration.',
       14,
-      145,
+      164,
       { maxWidth: 182 }
     );
-    pdf.text(BRAND.trustBadge, 14, 160);
+    pdf.text(BRAND.trustBadge, 14, 182);
 
-    pdf.save(`LWS-Exam-Pass-Receipt-${order?.id || 'pass'}.pdf`);
+    pdf.save(`LWS-Exam-Invoice-${order?.id || 'pass'}.pdf`);
   }
 
   const selected = EXAM_PACKAGES.find((p) => p.code === form.packageCode)!;
@@ -333,7 +337,7 @@ export function PassPurchase({
                 </p>
                 <div className="mt-3 flex flex-wrap gap-2">
                   <Btn variant="ghost" onClick={downloadReceipt}>
-                    Download Payment Receipt (PDF)
+                    Download Invoice / Receipt (PDF)
                   </Btn>
                   <a href={BRAND.links.whatsapp} target="_blank" rel="noreferrer" className="rounded-lg border bg-white px-3 py-1.5 text-xs font-semibold text-slate-700">
                     WhatsApp Group

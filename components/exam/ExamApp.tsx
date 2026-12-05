@@ -239,6 +239,7 @@ export default function ExamApp() {
               accessToken={session.access_token}
               candidateName={profile.name || session.user.email || 'Candidate'}
               candidatePhone={profile.phone || ''}
+              candidateEmail={session.user.email || ''}
             />
           </div>
           <div id="exam-security" className="scroll-mt-4"><PasskeySetup /></div>

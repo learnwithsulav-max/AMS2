@@ -1,6 +1,12 @@
 export const BRAND = {
   name: 'Learn With Sulav',
   owner: 'Sulav Sapkota',
+  invoice: {
+    sellerName: 'LearnWithSulav (Sulav Sapkota)',
+    panNumber: '116516071',
+    address: 'Si.Na.Pa-08, Rupandehi, Nepal',
+    vatRegistered: false,
+  },
   trustBadge: 'Powered by Learn With Sulav | Managed & Developed by Sulav Sapkota',
   role: 'Financial Advisor, Insurance Mentor and Coach',
   links: {
@@ -16,9 +22,10 @@ export const BRAND = {
       support: 'support@sulavs.com.np',
       billing: 'billing@sulavs.com.np',
       payment: 'payment@sulavs.com.np',
+      finance: 'finance@sulavs.com.np',
       feedback: 'feedback@sulavs.com.np',
     },
-    phones: ['+9779857053594', '+9779847303594'],
+    phones: ['+977 9857053594', '+977 9847303594'],
   },
 };
 
