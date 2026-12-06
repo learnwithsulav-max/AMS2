@@ -13,26 +13,26 @@ export async function GET(request: Request) {
   if (request.headers.get('authorization') !== `Bearer ${secret}`) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   if (!process.env.RESEND_API_KEY) return NextResponse.json({ error: 'Email delivery is not configured.' }, { status: 503 });
 
+  // Send to all registered users (Agency & Exam) who have not opted out
   const recipients = new Map<string, Recipient>();
-  const pageSize = 1000;
-  for (let offset = 0; ; offset += pageSize) {
-    const { data, error } = await admin.from('profiles')
-      .select('email,name')
-      .eq('role', 'agent')
-      .eq('portal_type', 'agent')
-      .eq('status', 'active')
-      .not('email', 'is', null)
-      .order('id', { ascending: true })
-      .range(offset, offset + pageSize - 1);
+  let page = 1;
+  const perPage = 1000;
+  for (;;) {
+    const { data, error } = await admin.auth.admin.listUsers({ page, perPage });
     if (error) {
       console.error('Daily motivation recipient lookup failed:', error.message);
-      return NextResponse.json({ error: 'Could not load Agency Portal email recipients.' }, { status: 500 });
+      return NextResponse.json({ error: 'Could not load registered email recipients.' }, { status: 500 });
     }
-    for (const row of data || []) {
-      const email = typeof row.email === 'string' ? row.email.trim().toLowerCase() : '';
-      if (email.includes('@') && email.length <= 320) recipients.set(email, { email, name: row.name || '' });
+    const users = data?.users || [];
+    for (const user of users) {
+      if (user.user_metadata?.daily_updates_opt_in === false) continue;
+      const email = typeof user.email === 'string' ? user.email.trim().toLowerCase() : '';
+      if (!email || !email.includes('@') || email.length > 320) continue;
+      const name = String(user.user_metadata?.name || user.user_metadata?.full_name || '');
+      recipients.set(email, { email, name });
     }
-    if (!data || data.length < pageSize) break;
+    if (users.length < perPage) break;
+    page++;
   }
 
   const dateKey = getNepalDateKey(new Date());
