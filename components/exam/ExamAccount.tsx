@@ -33,6 +33,14 @@ export function ExamAccount() {
     const returnUrl = new URL(window.location.href);
     callback.searchParams.set('next', `${returnUrl.pathname}${returnUrl.search}${returnUrl.hash}`);
 
+    const examMeta = {
+      name: form.name.trim(),
+      phone: form.phone.trim(),
+      portal_type: 'exam_candidate',
+      portals: ['exam'],
+      whatsapp_opt_in: form.whatsappOptIn,
+    };
+
     let result;
     try {
       result = mode === 'register'
@@ -41,12 +49,7 @@ export function ExamAccount() {
             password: form.password,
             options: {
               emailRedirectTo: callback.toString(),
-              data: {
-                name: form.name.trim(),
-                phone: form.phone.trim(),
-                portal_type: 'exam_candidate',
-                whatsapp_opt_in: form.whatsappOptIn,
-              },
+              data: examMeta,
             },
           })
         : await supabase.auth.signInWithPassword({
@@ -58,9 +61,60 @@ export function ExamAccount() {
       setIsError(true);
       setBusy(false);
       return;
-    } finally {
-      setBusy(false);
     }
+
+    const alreadyExists =
+      mode === 'register' &&
+      ((result.error && /already registered|already exists/i.test(result.error.message)) ||
+        (!result.error &&
+          result.data?.user &&
+          Array.isArray(result.data.user.identities) &&
+          result.data.user.identities.length === 0));
+
+    if (alreadyExists) {
+      try {
+        const res = await fetch('/api/auth/portal-register', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            portal: 'exam',
+            email: form.email.trim(),
+            password: form.password,
+            metadata: examMeta,
+          }),
+        });
+        const payload = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          setMessage(payload.error || 'Could not register this email for Exam Portal.');
+          setIsError(true);
+          if (res.status === 409) setMode('login');
+          setBusy(false);
+          return;
+        }
+        const signInRes = await supabase.auth.signInWithPassword({
+          email: form.email.trim(),
+          password: form.password,
+        });
+        setBusy(false);
+        if (signInRes.error) {
+          setMessage('Exam Portal activated for your email! Please log in.');
+          setMode('login');
+          return;
+        }
+        setMessage('Exam Portal activated for your email. Redirecting...');
+        setTimeout(() => {
+          router.replace('/');
+          router.refresh();
+        }, 800);
+        return;
+      } catch {
+        setMessage('Could not activate Exam Portal for this email.');
+        setIsError(true);
+        setBusy(false);
+        return;
+      }
+    }
+    setBusy(false);
 
     if (result.error) {
       setMessage(result.error.message);

@@ -30,7 +30,9 @@ export async function GET(request: NextRequest) {
   if (profileError || !profile) return redirectWithError(request, 'profile_unavailable');
 
   const requestedType = portal === 'exam' ? 'exam_candidate' : 'agent';
-  if (profile.portal_type !== requestedType) {
+  const userPortals = Array.isArray(auth.user.user_metadata?.portals) ? auth.user.user_metadata.portals : [];
+  const hasPortalAccess = profile.portal_type === requestedType || userPortals.includes(portal);
+  if (!hasPortalAccess) {
     const profileCreatedAt = Date.parse(profile.created_at || '');
     const userCreatedAt = Date.parse(auth.user.created_at || '');
     const profileCreatedWithUser = Number.isFinite(profileCreatedAt)

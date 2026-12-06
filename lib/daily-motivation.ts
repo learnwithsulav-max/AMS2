@@ -127,31 +127,31 @@ function escapeHtml(value: string) {
 
 export function makeDailyEmail(dateKey: string, recipientName: string) {
   const { quote, topic, speech } = getDailyMotivation(dateKey);
-  const name = escapeHtml(recipientName.trim() || 'Agency Team');
+  const firstName = recipientName.trim().split(/\s+/)[0] || 'Friend';
+  const name = escapeHtml(firstName);
   const imageUrl = `https://www.sulavs.com.np/api/daily-thought-image?date=${encodeURIComponent(dateKey)}`;
-  const logoUrl = 'https://www.sulavs.com.np/logo.png';
-  const founderUrl = 'https://www.sulavs.com.np/sulav-sapkota-photo.jpeg';
-  const subject = `Thought of the Day: ${topic} | LearnWithSulav`;
+  const subject = `Daily note (${dateKey}): ${topic} — Sulav Sapkota`;
   const text = [
-    `Namaste ${recipientName.trim() || 'Agency Team'},`,
+    `Namaste ${firstName},`,
     '',
-    `THOUGHT OF THE DAY: “${quote.en}” — ${quote.enAuthor}`,
-    `आजको विचार: “${quote.ne}” — ${quote.neAuthor}`,
-    `Today's focus: ${topic}`,
+    `Today's thought (${topic}):`,
+    `“${quote.en}” — ${quote.enAuthor}`,
+    `“${quote.ne}” — ${quote.neAuthor}`,
     '',
-    'ENGLISH MOTIVATIONAL SPEECH',
     speech.en,
     '',
-    'नेपाली प्रेरणादायी सन्देश',
     speech.ne,
     '',
-    'Regards,',
-    'LearnWithSulav',
-    'https://www.sulavs.com.np',
+    'Warm regards,',
     'Sulav Sapkota',
+    'Learn With Sulav · https://www.sulavs.com.np',
+    '',
+    'Tip: If this email landed in Promotions, drag it to Primary so future updates arrive directly in your inbox.',
   ].join('\n');
-  const html = `<!doctype html><html><body style="margin:0;background:#f1f5f9;font-family:Arial,'Noto Sans Devanagari',sans-serif;color:#0f294a"><div style="max-width:680px;margin:24px auto;background:#fff;border:1px solid #dbe3ec;border-radius:18px;overflow:hidden"><div style="padding:24px 28px;background:#0A4F8A;color:#fff"><p style="margin:0;font-size:20px;font-weight:700">Namaste ${name},</p><p style="margin:6px 0 0;color:#dbeafe">A thought and a little encouragement for your day.</p></div><div style="padding:24px 28px"><img src="${imageUrl}" alt="Thought of the Day: ${escapeHtml(quote.en)} / ${escapeHtml(quote.ne)}" width="100%" style="display:block;width:100%;max-width:600px;height:auto;margin:0 auto 24px;border-radius:12px;border:1px solid #e2e8f0"><p style="margin:0 0 20px;color:#64748b">Today's focus: <b>${escapeHtml(topic)}</b></p><h2 style="margin:0 0 8px;color:#0A4F8A;font-size:20px">English Motivational Speech</h2><p style="margin:0 0 22px;line-height:1.75">${escapeHtml(speech.en)}</p><h2 style="margin:0 0 8px;color:#0A4F8A;font-size:20px">नेपाली प्रेरणादायी सन्देश</h2><p lang="ne" style="margin:0 0 26px;line-height:1.9">${escapeHtml(speech.ne)}</p><p style="margin:0 0 10px">Regards,</p><p style="margin:0 0 12px"><img src="${logoUrl}" alt="LearnWithSulav logo" width="56" height="56" style="display:block;object-fit:contain"></p><p style="margin:0 0 16px"><b>LearnWithSulav</b><br><a href="https://www.sulavs.com.np" style="color:#0A4F8A">sulavs.com.np</a></p><img src="${founderUrl}" alt="Sulav Sapkota, founder" width="76" height="76" style="display:block;width:76px;height:76px;border-radius:50%;object-fit:cover"><p style="margin:8px 0 0;font-size:13px;color:#64748b">Sulav Sapkota</p></div></div></body></html>`;
+
+  // Personal-letter HTML layout (avoids heavy newsletter wrappers/hero banners that trigger Gmail Promotions)
+  const html = `<!doctype html><html><body style="margin:0;padding:16px;background:#ffffff;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,'Noto Sans Devanagari',sans-serif;color:#1e293b;font-size:15px;line-height:1.7"><div style="max-width:600px;margin:0 auto"><p style="margin:0 0 14px">Namaste ${name},</p><p style="margin:0 0 14px">Here is a quick note for your day (<b>${escapeHtml(topic)}</b>):</p><blockquote style="margin:0 0 16px;padding:10px 14px;border-left:3px solid #0A4F8A;background:#f8fafc;color:#0f294a"><p style="margin:0 0 6px;font-weight:600">“${escapeHtml(quote.en)}” — ${escapeHtml(quote.enAuthor)}</p><p lang="ne" style="margin:0;font-weight:600">“${escapeHtml(quote.ne)}” — ${escapeHtml(quote.neAuthor)}</p></blockquote><p style="margin:0 0 14px">${escapeHtml(speech.en)}</p><p lang="ne" style="margin:0 0 20px;line-height:1.85">${escapeHtml(speech.ne)}</p><p style="margin:0 0 18px"><img src="${imageUrl}" alt="Thought of the Day: ${escapeHtml(quote.en)} / ${escapeHtml(quote.ne)}" width="460" style="display:block;width:100%;max-width:460px;height:auto;border-radius:10px;border:1px solid #e2e8f0"></p><p style="margin:0 0 4px">Warm regards,</p><p style="margin:0 0 18px"><b>Sulav Sapkota</b><br><span style="color:#64748b;font-size:13px">Learn With Sulav · <a href="https://www.sulavs.com.np" style="color:#0A4F8A;text-decoration:none">sulavs.com.np</a></span></p><p style="margin:0;padding-top:12px;border-top:1px solid #e2e8f0;font-size:12px;color:#64748b">Tip: If this landed in Promotions, move it to Primary so you don’t miss daily updates.</p></div></body></html>`;
   return { subject, text, html };
 }
 
-export const DAILY_MOTIVATION_FROM = `LearnWithSulav <${BRAND.contact.email}>`;
+export const DAILY_MOTIVATION_FROM = `Sulav Sapkota <${BRAND.contact.email}>`;

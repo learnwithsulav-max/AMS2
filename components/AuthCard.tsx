@@ -124,26 +124,60 @@ export function AuthCard({ title, allowRegister = true }: { title: string; allow
       } else {
       const callback = new URL('/api/auth/callback', window.location.origin);
       callback.searchParams.set('portal', 'agency');
+      const agencyMeta = {
+        name: f.name,
+        phone: f.phone,
+        license_no: f.license_no,
+        pan_number: f.pan_number,
+        company: f.company,
+        upline_code: f.upline_code,
+        address: f.address,
+        branch: f.branch,
+        whatsapp_opt_in: !!f.whatsapp_opt_in,
+        portal_type: 'agent',
+        portals: ['agency'],
+      };
       const { data, error } = await supabase.auth.signUp({
         email: f.email.trim(),
         password: f.password,
         options: {
           emailRedirectTo: callback.toString(),
-          data: {
-            name: f.name,
-            phone: f.phone,
-            license_no: f.license_no,
-            pan_number: f.pan_number,
-            company: f.company,
-            upline_code: f.upline_code,
-            address: f.address,
-            branch: f.branch,
-            whatsapp_opt_in: !!f.whatsapp_opt_in,
-          },
+          data: agencyMeta,
         },
       });
 
-      if (error) {
+      const alreadyExists =
+        (error && /already registered|already exists/i.test(error.message)) ||
+        (!error && data?.user && Array.isArray(data.user.identities) && data.user.identities.length === 0);
+
+      if (alreadyExists) {
+        const res = await fetch('/api/auth/portal-register', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            portal: 'agency',
+            email: f.email.trim(),
+            password: f.password,
+            metadata: agencyMeta,
+          }),
+        });
+        const payload = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          setMsg(payload.error || 'Could not register this email for Agency Portal.');
+          if (res.status === 409) setMode('login');
+        } else {
+          const { error: signInErr } = await supabase.auth.signInWithPassword({
+            email: f.email.trim(),
+            password: f.password,
+          });
+          if (signInErr) {
+            setMode('login');
+            setMsg('Agency Portal activated for your email! Please log in.');
+          } else {
+            setMsg('Agency Portal activated for your email. Opening portal...');
+          }
+        }
+      } else if (error) {
         setMsg(error.message);
       } else if (!data.session) {
         setMode('login');
