@@ -161,6 +161,13 @@ export function Shell({ site, right, children }: { site: SiteKey; right?: ReactN
                 {t(l)}
               </a>
             ))}
+            <a
+              href={`${siteUrl('root')}/blog`}
+              suppressHydrationWarning
+              className="rounded-md px-3 py-2 text-sm font-medium text-slate-600 transition hover:text-navy"
+            >
+              {lang === 'ne' ? 'ब्लग' : 'Blog'}
+            </a>
           </nav>
           <div className="flex items-center gap-3">
             <LangToggle />
@@ -182,6 +189,9 @@ export function Shell({ site, right, children }: { site: SiteKey; right?: ReactN
             {NAV.map(([k, l]) => <a key={k} href={siteUrl(k)} suppressHydrationWarning onClick={() => setMobileMenuOpen(false)} className={cx('rounded-md px-3 py-3 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy', site === k ? 'bg-blue-50 text-navy' : 'text-slate-700 hover:bg-slate-50')}>
               {t(l)}
             </a>)}
+            <a href={`${siteUrl('root')}/blog`} suppressHydrationWarning onClick={() => setMobileMenuOpen(false)} className="rounded-md px-3 py-3 text-sm font-semibold text-slate-700 hover:bg-slate-50">
+              {lang === 'ne' ? 'ब्लग' : 'Blog'}
+            </a>
           </div>
         </nav>
       </header>

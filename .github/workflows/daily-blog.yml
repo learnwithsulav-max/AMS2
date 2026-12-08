@@ -1,0 +1,42 @@
+name: Daily Bilingual Insurance Blog
+
+on:
+  schedule:
+    # 01:15 UTC = 07:00 AM Nepal Time (UTC+5:45)
+    - cron: '15 1 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  generate-blog:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install Gemini SDK
+        run: npm install --no-save @google/genai
+
+      - name: Generate today's bilingual blog post
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: node scripts/generate-daily-blog.mjs
+
+      - name: Commit and push new post to main
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add content/posts/
+          if git diff --staged --quiet; then
+            echo "No new blog post to commit."
+            exit 0
+          fi
+          git commit -m "chore(blog): publish daily bilingual insurance post"
+          git push origin HEAD:main
