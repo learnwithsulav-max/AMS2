@@ -175,13 +175,19 @@ export default function ExamApp() {
   if (stage === 'intro') {
     if (loading) return <p className="p-10 text-center text-slate-500">Loading candidate account...</p>;
     if (!session) return <div className="px-4 py-10"><ExamAccount /></div>;
-    if (!profile) return <p className="p-10 text-center text-slate-500">Loading candidate profile...</p>;
+    const activeProfile = profile || {
+      id: session.user.id,
+      name: session.user.user_metadata?.name || session.user.email?.split('@')[0] || 'Candidate',
+      email: session.user.email,
+      phone: session.user.user_metadata?.phone || '',
+      avatar_url: null,
+    };
       return (
         <div className="mx-auto flex max-w-7xl flex-col gap-5 px-4 py-10 md:flex-row md:items-start">
           <PortalSidebar
-            name={profile.name}
+            name={activeProfile.name}
             email={session.user.email}
-            photo={profile.avatar_url}
+            photo={activeProfile.avatar_url}
             role="Exam participant"
             groups={EXAM_MENU}
             active={examMenu}
@@ -194,7 +200,7 @@ export default function ExamApp() {
           <Card id="exam-overview" className="scroll-mt-4 p-6">
             <h1 className="text-2xl font-extrabold">{t('exam_login_title')}</h1>
             <p className="mt-2 text-slate-600">{t('exam_rules')}</p>
-            <p className="mt-2 text-sm text-slate-600">Signed in as <b>{profile.name || session.user.email}</b>.</p>
+            <p className="mt-2 text-sm text-slate-600">Signed in as <b>{activeProfile.name || session.user.email}</b>.</p>
             <div className="mt-3 flex flex-wrap gap-2">
               <Btn variant="ghost" onClick={signOut}>Log out</Btn>
               <Btn
@@ -237,8 +243,8 @@ export default function ExamApp() {
           <div id="exam-pass" className="scroll-mt-4">
             <PassPurchase
               accessToken={session.access_token}
-              candidateName={profile.name || session.user.email || 'Candidate'}
-              candidatePhone={profile.phone || ''}
+              candidateName={activeProfile.name || session.user.email || 'Candidate'}
+              candidatePhone={activeProfile.phone || ''}
               candidateEmail={session.user.email || ''}
             />
           </div>

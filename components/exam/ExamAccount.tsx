@@ -142,13 +142,37 @@ export function ExamAccount() {
   }
 
   return (
-    <Card className="mx-auto max-w-xl p-6">
-      <h1 className="text-2xl font-extrabold text-[#0A4F8A]">
-        {mode === 'register' ? 'Register for the exam' : 'Candidate login'}
+    <Card className="mx-auto max-w-xl p-6 sm:p-8">
+      <h1 className="text-2xl font-black text-[#0A4F8A]">
+        Learn With Sulav · Exam Portal
       </h1>
-      <p className="mt-2 text-sm text-slate-600">
-        Sign in, choose an exam pass, and start after your payment is approved.
+      <p className="mt-1 text-sm text-slate-600">
+        {mode === 'login'
+          ? 'Sign in to access your exam passes, mock tests, and certificates.'
+          : 'Create a candidate account to practice 50-question timed licensing exams.'}
       </p>
+
+      {/* Top Log in / Register Switch matching Agency Portal */}
+      <div className="mt-5 grid grid-cols-2 rounded-xl bg-slate-100 p-1">
+        <button
+          type="button"
+          onClick={() => { setMode('login'); setAuthMethod('password'); setMessage(''); }}
+          className={`rounded-lg py-2 text-sm font-bold transition cursor-pointer ${
+            mode === 'login' ? 'bg-white text-[#0A4F8A] shadow-xs' : 'text-slate-600 hover:text-slate-900'
+          }`}
+        >
+          Log in
+        </button>
+        <button
+          type="button"
+          onClick={() => { setMode('register'); setAuthMethod('password'); setMessage(''); }}
+          className={`rounded-lg py-2 text-sm font-bold transition cursor-pointer ${
+            mode === 'register' ? 'bg-white text-[#0A4F8A] shadow-xs' : 'text-slate-600 hover:text-slate-900'
+          }`}
+        >
+          Register
+        </button>
+      </div>
       <AuthCallbackMessage />
       {mode === 'login' && (
         <div className="mt-5 flex flex-wrap gap-2 border-b border-slate-200 pb-4">
