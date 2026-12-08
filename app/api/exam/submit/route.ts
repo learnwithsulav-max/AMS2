@@ -44,14 +44,37 @@ export async function POST(req: Request) {
   }
 
   const ids = at.question_ids as number[];
-  const { data: imported, error: questionError } = await admin.from('question_bank').select('id,category,question_en,question_ne,option_a_en,option_b_en,option_c_en,option_d_en,option_a_ne,option_b_ne,option_c_ne,option_d_ne,correct_option').in('id', ids);
-  if (questionError) return NextResponse.json({ error: 'Could not load the exam answer key.' }, { status: 503 });
+  const { data: activeBank, error: bankCountError } = await admin
+    .from('question_bank')
+    .select('id,category')
+    .eq('active', true);
+  if (bankCountError) return NextResponse.json({ error: 'Could not load the exam answer key.' }, { status: 503 });
+
+  // Only use Supabase question_bank in submit if start() would also have selected from it
+  // (i.e. every category has enough active rows); otherwise use local QUESTIONS so asked != review never happens.
+  const perCat = Math.floor(EXAM.total / 10);
+  const bankCats = new Map<string, number>();
+  for (const r of activeBank || []) {
+    bankCats.set(String(r.category), (bankCats.get(String(r.category)) || 0) + 1);
+  }
+  const bankComplete =
+    (activeBank || []).length >= EXAM.total &&
+    ['nia', 'reinsurance', 'life', 'nonlife', 'microinsurance', 'aml_cft', 'agent_conduct', 'life_cases', 'nonlife_cases', 'micro_cases']
+      .every((cat) => (bankCats.get(cat) || 0) >= perCat);
+
   const byId = new Map(QUESTIONS.map((q) => [q.id, q]));
-  for (const row of imported || []) byId.set(Number(row.id), {
-    id: Number(row.id), category: row.category,
-    q: row.question_en || row.question_ne, ans: row.correct_option,
-    options: ['A','B','C','D'].map((key) => ({ k: key, text: row[`option_${key.toLowerCase()}_en`] || row[`option_${key.toLowerCase()}_ne`] })),
-  });
+  if (bankComplete) {
+    const { data: imported, error: questionError } = await admin
+      .from('question_bank')
+      .select('id,category,question_en,question_ne,option_a_en,option_b_en,option_c_en,option_d_en,option_a_ne,option_b_ne,option_c_ne,option_d_ne,correct_option')
+      .in('id', ids);
+    if (questionError) return NextResponse.json({ error: 'Could not load the exam answer key.' }, { status: 503 });
+    for (const row of imported || []) byId.set(Number(row.id), {
+      id: Number(row.id), category: row.category,
+      q: row.question_en || row.question_ne, ans: row.correct_option,
+      options: ['A','B','C','D'].map((key) => ({ k: key, text: row[`option_${key.toLowerCase()}_en`] || row[`option_${key.toLowerCase()}_ne`] })),
+    });
+  }
   let correct = 0, skipped = 0;
   const review = (at.question_ids as number[]).map((id) => {
     const q = byId.get(id);
