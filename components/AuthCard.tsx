@@ -12,7 +12,7 @@ import { AuthCallbackMessage } from './AuthMethods';
 export function AuthCard({ title, allowRegister = true }: { title: string; allowRegister?: boolean }) {
   const [mode, setMode] = useState<'login' | 'register'>('login');
   const [authMethod, setAuthMethod] = useState<'password' | 'phone' | 'social'>('password');
-  const [f, setF] = useState<any>({ branch: '', company: 'Nepal Life Insurance Co. Ltd.' });
+  const [f, setF] = useState<any>({ branch: '', company: 'Nepal Life Insurance Co. Ltd.', daily_updates_opt_in: true });
   const [photo, setPhoto] = useState<File | null>(null);
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState('');
@@ -134,6 +134,7 @@ export function AuthCard({ title, allowRegister = true }: { title: string; allow
         address: f.address,
         branch: f.branch,
         whatsapp_opt_in: !!f.whatsapp_opt_in,
+        daily_updates_opt_in: f.daily_updates_opt_in !== false,
         portal_type: 'agent',
         portals: ['agency'],
       };
@@ -368,6 +369,15 @@ export function AuthCard({ title, allowRegister = true }: { title: string; allow
                     className="mt-1"
                   />
                   <span>Receive agency and account notifications on WhatsApp (optional). SMS is only used for OTP and payment confirmation.</span>
+                </label>
+                <label className="flex items-start gap-2 text-xs text-slate-600 sm:col-span-2">
+                  <input
+                    type="checkbox"
+                    checked={f.daily_updates_opt_in !== false}
+                    onChange={(event) => setF({ ...f, daily_updates_opt_in: event.target.checked })}
+                    className="mt-1"
+                  />
+                  <span>Receive daily Thought of the Day &amp; Nepal insurance news digest by email (can be turned On/Off anytime in Profile).</span>
                 </label>
               </>
             )}

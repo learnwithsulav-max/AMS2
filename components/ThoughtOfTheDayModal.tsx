@@ -203,12 +203,12 @@ export function ThoughtOfTheDayModal({ onClose }: { onClose: () => void }) {
             className="pointer-events-none absolute -bottom-12 -left-12 h-44 w-44 rounded-full bg-[#F15A24]/20 blur-3xl"
           />
 
-          {/* Close button */}
+          {/* Close button in LearnWithSulav brand orange */}
           <button
             type="button"
             onClick={onClose}
             aria-label="Close Thought of the Day"
-            className="absolute right-3 top-3 z-20 flex h-8 w-8 items-center justify-center rounded-full bg-white/15 text-lg font-bold text-white transition hover:bg-white/25 cursor-pointer"
+            className="absolute right-3 top-3 z-20 flex h-9 w-9 items-center justify-center rounded-full bg-[#F15A24] text-xl font-extrabold text-white shadow-md ring-2 ring-white/85 transition hover:bg-[#d94d1a] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A4F8A] cursor-pointer"
           >
             ×
           </button>

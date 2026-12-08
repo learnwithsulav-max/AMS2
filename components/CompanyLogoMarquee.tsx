@@ -175,7 +175,7 @@ export function CompanyLogoMarquee() {
         </div>
       ) : (
         <div className="mx-auto max-w-7xl px-4">
-          <div className="grid gap-3 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+          <div className="flex max-h-60 flex-wrap gap-2.5 overflow-y-auto py-1">
             {filtered.map((company) => (
               <CompanyCard key={company.id} company={company} lang={lang} />
             ))}

@@ -11,13 +11,13 @@ import { PhoneOtpForm } from '../PhoneOtpForm';
 export function ExamAccount() {
   const router = useRouter();
   const [mode, setMode] = useState<'login' | 'register'>('register');
-  const [form, setForm] = useState({ name: '', phone: '', email: '', password: '', whatsappOptIn: false });
+  const [form, setForm] = useState({ name: '', phone: '', email: '', password: '', whatsappOptIn: false, dailyUpdatesOptIn: true });
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState('');
   const [isError, setIsError] = useState(false);
   const [authMethod, setAuthMethod] = useState<'password' | 'phone' | 'social'>('password');
 
-  const set = (key: Exclude<keyof typeof form, 'whatsappOptIn'>) => (event: React.ChangeEvent<HTMLInputElement>) => {
+  const set = (key: Exclude<keyof typeof form, 'whatsappOptIn' | 'dailyUpdatesOptIn'>) => (event: React.ChangeEvent<HTMLInputElement>) => {
     setForm((current) => ({ ...current, [key]: event.target.value }));
   };
 
@@ -39,6 +39,7 @@ export function ExamAccount() {
       portal_type: 'exam_candidate',
       portals: ['exam'],
       whatsapp_opt_in: form.whatsappOptIn,
+      daily_updates_opt_in: form.dailyUpdatesOptIn,
     };
 
     let result;
@@ -185,6 +186,15 @@ export function ExamAccount() {
                 className="mt-1"
               />
               <span>I agree to receive exam results and account notifications on WhatsApp. Email will also be used; SMS is only for OTP and payment confirmation.</span>
+            </label>
+            <label className="flex items-start gap-2 text-sm text-slate-700">
+              <input
+                type="checkbox"
+                checked={form.dailyUpdatesOptIn}
+                onChange={(event) => setForm((current) => ({ ...current, dailyUpdatesOptIn: event.target.checked }))}
+                className="mt-1"
+              />
+              <span>Receive daily Thought of the Day &amp; Nepal insurance news digest by email (can be turned On/Off anytime in settings).</span>
             </label>
           </>
         )}

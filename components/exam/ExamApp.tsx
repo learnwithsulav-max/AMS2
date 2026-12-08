@@ -9,6 +9,7 @@ import { ExamAccount } from './ExamAccount';
 import { useAuth } from '@/lib/auth';
 import { PasskeySetup } from '../PasskeySetup';
 import { PortalSidebar, type PortalNavGroup } from '../PortalSidebar';
+import { DailyEmailToggle } from '../DailyEmailToggle';
 import { BarChart, DonutChart } from '../DashboardCharts';
 
 const LETTERS = ['A', 'B', 'C', 'D'];
@@ -66,8 +67,9 @@ export default function ExamApp() {
     else setSaved(null);
   }, [session?.access_token, session?.user.id]);
 
+  const accessToken = session?.access_token;
   const refreshAccess = useCallback(async () => {
-    if (!session?.access_token) {
+    if (!accessToken) {
       setAccess(null);
       setAccessChecked(true);
       return;
@@ -75,7 +77,7 @@ export default function ExamApp() {
     try {
       const response = await fetch('/api/exam/access', {
         cache: 'no-store',
-        headers: { Authorization: `Bearer ${session.access_token}` },
+        headers: { Authorization: `Bearer ${accessToken}` },
       });
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || 'Could not check exam access.');
@@ -86,7 +88,7 @@ export default function ExamApp() {
     } finally {
       setAccessChecked(true);
     }
-  }, [session?.access_token]);
+  }, [accessToken]);
 
   useEffect(() => { void refreshAccess(); }, [refreshAccess]);
 
@@ -223,6 +225,7 @@ export default function ExamApp() {
               </div>
             )}
             {err && <p className="mt-4 text-sm text-red-600" role="alert">{err}</p>}
+            <DailyEmailToggle className="mt-4" />
           </Card>
           <div className="grid gap-4 xl:grid-cols-2">
             <BarChart title="Recent exam scores" description="Score percentage from your latest completed attempts." points={recentScores} />

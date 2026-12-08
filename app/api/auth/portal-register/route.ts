@@ -86,6 +86,7 @@ export async function POST(request: Request) {
   if (meta.name) updatedMeta.name = String(meta.name).trim();
   if (meta.phone) updatedMeta.phone = String(meta.phone).trim();
   if (typeof meta.whatsapp_opt_in === 'boolean') updatedMeta.whatsapp_opt_in = meta.whatsapp_opt_in;
+  if (typeof meta.daily_updates_opt_in === 'boolean') updatedMeta.daily_updates_opt_in = meta.daily_updates_opt_in;
   if (portal === 'agency') {
     if (meta.license_no) updatedMeta.license_no = String(meta.license_no).trim();
     if (meta.pan_number) updatedMeta.pan_number = String(meta.pan_number).trim();
