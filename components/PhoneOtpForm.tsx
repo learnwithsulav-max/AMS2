@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { supabase } from '@/lib/supabase';
 import { BRAND } from '@/lib/brand';
 import { Btn, Field } from './ui';
+import { OtpBoxInput } from './OtpBoxInput';
 
 type PhoneOtpFormProps = {
   portal: 'agency' | 'exam';
@@ -120,14 +121,11 @@ export function PhoneOtpForm({ portal, name = '' }: PhoneOtpFormProps) {
         </>
       )}
       {sentTo && (
-        <Field
+        <OtpBoxInput
           label="6-digit verification code"
-          required
-          inputMode="numeric"
-          autoComplete="one-time-code"
-          maxLength={6}
           value={code}
-          onChange={(event: React.ChangeEvent<HTMLInputElement>) => setCode(event.target.value.replace(/\D/g, '').slice(0, 6))}
+          onChange={setCode}
+          disabled={busy}
         />
       )}
       {message && <p className={`text-sm ${isError ? 'text-red-700' : 'text-slate-700'}`} role={isError ? 'alert' : 'status'}>{message}</p>}

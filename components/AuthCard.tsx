@@ -8,6 +8,7 @@ import { Btn, Card, Field } from './ui';
 import { ALL_INSURANCE_COMPANIES } from '@/lib/nepali-companies';
 import { CompanySelectRow } from './CompanyBadge';
 import { AuthCallbackMessage } from './AuthMethods';
+import { OtpBoxInput } from './OtpBoxInput';
 
 export function AuthCard({ title, allowRegister = true }: { title: string; allowRegister?: boolean }) {
   const [mode, setMode] = useState<'login' | 'register'>('login');
@@ -443,14 +444,11 @@ export function AuthCard({ title, allowRegister = true }: { title: string; allow
             )}
 
             {otpSent && (
-              <Field
+              <OtpBoxInput
                 label="6-Digit Verification Code"
-                type="text"
-                required
-                maxLength={6}
-                placeholder="123456"
                 value={otpCode}
-                onChange={(e: any) => setOtpCode(e.target.value)}
+                onChange={setOtpCode}
+                disabled={busy}
               />
             )}
 
