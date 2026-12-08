@@ -24,6 +24,31 @@ const callbackErrors: Record<string, string> = {
 export function AuthMethods({ portal }: { portal: Portal }) {
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState('');
+  const [magicEmail, setMagicEmail] = useState('');
+  const [magicOk, setMagicOk] = useState('');
+
+  async function sendMagicLink(e: React.FormEvent) {
+    e.preventDefault();
+    if (!magicEmail.trim()) return;
+    setBusy(true);
+    setMessage('');
+    setMagicOk('');
+    try {
+      const callback = new URL('/api/auth/callback', window.location.origin);
+      callback.searchParams.set('portal', portal);
+      if (portal === 'exam') callback.searchParams.set('signup', 'true');
+      const { error } = await supabase.auth.signInWithOtp({
+        email: magicEmail.trim(),
+        options: { emailRedirectTo: callback.toString() },
+      });
+      if (error) setMessage(error.message);
+      else setMagicOk('Magic sign-in link & code sent! Check your email inbox.');
+    } catch (error) {
+      setMessage(error instanceof Error ? error.message : 'Could not send magic link.');
+    } finally {
+      setBusy(false);
+    }
+  }
 
   async function signIn(provider: Provider) {
     setBusy(true);
@@ -71,6 +96,21 @@ export function AuthMethods({ portal }: { portal: Portal }) {
       <Btn type="button" variant="ghost" disabled={busy} onClick={() => void signInWithPasskey()}>
         Sign in with a passkey
       </Btn>
+      <form onSubmit={sendMagicLink} className="mt-2 grid gap-2 border-t border-slate-200 pt-3">
+        <label className="text-xs font-semibold text-slate-600">Or sign in via Email Magic Link / OTP</label>
+        <div className="flex gap-2">
+          <input
+            type="email"
+            required
+            value={magicEmail}
+            onChange={(e) => setMagicEmail(e.target.value)}
+            placeholder="you@example.com"
+            className="min-w-0 flex-1 rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-[#0A4F8A]"
+          />
+          <Btn type="submit" disabled={busy}>{busy ? '...' : 'Send Link'}</Btn>
+        </div>
+        {magicOk && <p className="text-xs font-medium text-emerald-700" role="status">{magicOk}</p>}
+      </form>
       {message && <p className="text-sm font-medium text-red-700" role="alert">{message}</p>}
       <p className="text-xs leading-relaxed text-slate-500">
         Sign-in trouble? <a className="font-semibold underline" href={`mailto:${BRAND.contact.emails.support}`}>Contact support</a>.

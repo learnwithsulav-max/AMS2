@@ -6,6 +6,7 @@ import { Badge, Btn, Card, Field } from '../ui';
 import { calculateAgentTitle, npr } from '@/lib/rules';
 import { PasskeySetup } from '../PasskeySetup';
 import { DailyEmailToggle } from '../DailyEmailToggle';
+import { AccountSecurityCard } from '../AccountSecurityCard';
 
 export function Profile({ profile, reload }: { profile: any; reload: () => void }) {
   const [f, setF] = useState({
@@ -153,6 +154,7 @@ export function Profile({ profile, reload }: { profile: any; reload: () => void 
         </Btn>
       </form>
       <DailyEmailToggle className="mt-5" />
+      <AccountSecurityCard currentEmail={profile.email} />
       <PasskeySetup />
     </Card>
   );

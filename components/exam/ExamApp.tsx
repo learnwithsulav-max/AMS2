@@ -10,6 +10,7 @@ import { useAuth } from '@/lib/auth';
 import { PasskeySetup } from '../PasskeySetup';
 import { PortalSidebar, type PortalNavGroup } from '../PortalSidebar';
 import { DailyEmailToggle } from '../DailyEmailToggle';
+import { AccountSecurityCard } from '../AccountSecurityCard';
 import { BarChart, DonutChart } from '../DashboardCharts';
 
 const LETTERS = ['A', 'B', 'C', 'D'];
@@ -232,6 +233,7 @@ export default function ExamApp() {
             )}
             {err && <p className="mt-4 text-sm text-red-600" role="alert">{err}</p>}
             <DailyEmailToggle className="mt-4" />
+            <AccountSecurityCard currentEmail={session.user.email} />
           </Card>
           <div className="grid gap-4 xl:grid-cols-2">
             <BarChart title="Recent exam scores" description="Score percentage from your latest completed attempts." points={recentScores} />

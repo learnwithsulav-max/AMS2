@@ -16,6 +16,26 @@ export function ExamAccount() {
   const [message, setMessage] = useState('');
   const [isError, setIsError] = useState(false);
   const [authMethod, setAuthMethod] = useState<'password' | 'phone' | 'social'>('password');
+  const [forgotMode, setForgotMode] = useState(false);
+
+  async function handleForgotPassword(event: React.FormEvent) {
+    event.preventDefault();
+    if (!form.email.trim()) return;
+    setBusy(true);
+    setMessage('');
+    setIsError(false);
+    const rootSite = (process.env.NEXT_PUBLIC_ROOT_DOMAIN || 'sulavs.com.np').replace(/^www\./i, '');
+    const { error } = await supabase.auth.resetPasswordForEmail(form.email.trim(), {
+      redirectTo: `https://www.${rootSite}/reset-password`,
+    });
+    setBusy(false);
+    if (error) {
+      setIsError(true);
+      setMessage(error.message);
+    } else {
+      setMessage('Password reset link sent! Check your email inbox.');
+    }
+  }
 
   const set = (key: Exclude<keyof typeof form, 'whatsappOptIn' | 'dailyUpdatesOptIn'>) => (event: React.ChangeEvent<HTMLInputElement>) => {
     setForm((current) => ({ ...current, [key]: event.target.value }));
@@ -197,7 +217,7 @@ export function ExamAccount() {
           ))}
         </div>
       )}
-      {(mode === 'register' || authMethod === 'password') && <form onSubmit={submit} className="mt-5 grid gap-4">
+      {(mode === 'register' || (authMethod === 'password' && !forgotMode)) && <form onSubmit={submit} className="mt-5 grid gap-4">
         {mode === 'register' && (
           <>
             <Field label="Full name" required maxLength={100} value={form.name} onChange={set('name')} />
@@ -226,7 +246,31 @@ export function ExamAccount() {
         <Field label="Password" type="password" required minLength={8} value={form.password} onChange={set('password')} />
         {message && <p role={isError ? 'alert' : 'status'} className={`text-sm ${isError ? 'text-red-700' : 'text-slate-700'}`}>{message}</p>}
         <Btn type="submit" disabled={busy}>{busy ? 'Please wait...' : mode === 'register' ? 'Create candidate account' : 'Log in'}</Btn>
+        {mode === 'login' && (
+          <div className="flex justify-end">
+            <button
+              type="button"
+              onClick={() => { setForgotMode(true); setMessage(''); }}
+              className="text-xs font-bold text-[#0A4F8A] underline cursor-pointer"
+            >
+              Forgot Password?
+            </button>
+          </div>
+        )}
       </form>}
+      {mode === 'login' && authMethod === 'password' && forgotMode && (
+        <form onSubmit={handleForgotPassword} className="mt-5 grid gap-4 rounded-xl border border-slate-200 bg-slate-50 p-4">
+          <div className="flex items-center justify-between">
+            <h2 className="text-base font-extrabold text-[#0A4F8A]">Reset your password</h2>
+            <button type="button" onClick={() => { setForgotMode(false); setMessage(''); }} className="text-xs font-bold text-slate-600 underline cursor-pointer">
+              Back to Log in
+            </button>
+          </div>
+          <Field label="Registered Email address" type="email" required value={form.email} onChange={set('email')} />
+          {message && <p role={isError ? 'alert' : 'status'} className={`text-sm ${isError ? 'text-red-700' : 'text-emerald-700'}`}>{message}</p>}
+          <Btn type="submit" disabled={busy}>{busy ? 'Sending...' : 'Send Password Reset Link'}</Btn>
+        </form>
+      )}
       {mode === 'login' && authMethod === 'phone' && (
         <div className="mt-5">
           <PhoneOtpForm portal="exam" name={form.name} />

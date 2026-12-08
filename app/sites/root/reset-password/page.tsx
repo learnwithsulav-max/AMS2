@@ -14,14 +14,23 @@ export default function ResetPasswordPage() {
 
   useEffect(() => {
     let active = true;
-    supabase.auth.getSession().then(({ data, error }) => {
+    (async () => {
+      const params = new URLSearchParams(window.location.search);
+      const code = params.get('code');
+      const tokenHash = params.get('token_hash');
+      if (code) {
+        await supabase.auth.exchangeCodeForSession(code).catch(() => {});
+      } else if (tokenHash) {
+        await supabase.auth.verifyOtp({ token_hash: tokenHash, type: 'recovery' }).catch(() => {});
+      }
+      const { data, error } = await supabase.auth.getSession();
       if (!active) return;
       if (error || !data.session) setMessage('This recovery link is invalid or expired. Request a new password recovery email.');
       else {
         setMessage('');
         setReady(true);
       }
-    });
+    })();
     return () => { active = false; };
   }, []);
 
@@ -51,10 +60,18 @@ export default function ResetPasswordPage() {
           <h1 className="text-2xl font-extrabold">Set a new password</h1>
           {done ? (
             <div className="mt-4 space-y-4">
-              <p className="text-sm text-emerald-700">Your password has been updated.</p>
-              <a className="inline-flex rounded-lg bg-navy px-4 py-2 text-sm font-semibold text-white" href={siteUrl('admin')}>
-                Continue to Admin Portal
-              </a>
+              <p className="text-sm text-emerald-700 font-medium">Your password has been updated.</p>
+              <div className="flex flex-wrap gap-2">
+                <a className="inline-flex rounded-lg bg-[#0A4F8A] px-4 py-2 text-sm font-semibold text-white" href={siteUrl('agency')}>
+                  Open Agency Portal
+                </a>
+                <a className="inline-flex rounded-lg bg-[#F15A24] px-4 py-2 text-sm font-semibold text-white" href={siteUrl('exam')}>
+                  Open Exam Portal
+                </a>
+                <a className="inline-flex rounded-lg border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-700" href={siteUrl('root')}>
+                  Home
+                </a>
+              </div>
             </div>
           ) : ready ? (
             <form onSubmit={submit} className="mt-5 grid gap-4">

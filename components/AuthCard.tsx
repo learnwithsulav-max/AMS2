@@ -20,6 +20,23 @@ export function AuthCard({ title, allowRegister = true }: { title: string; allow
   const [otpSent, setOtpSent] = useState(false);
   const [otpCode, setOtpCode] = useState('');
   const [otpChannel, setOtpChannel] = useState<'sms' | 'whatsapp'>('sms');
+  const [forgotMode, setForgotMode] = useState(false);
+  const [resetSent, setResetSent] = useState('');
+
+  async function handleForgotPassword(e: React.FormEvent) {
+    e.preventDefault();
+    if (!f.email?.trim()) return;
+    setBusy(true);
+    setMsg('');
+    setResetSent('');
+    const rootSite = (process.env.NEXT_PUBLIC_ROOT_DOMAIN || 'sulavs.com.np').replace(/^www\./i, '');
+    const { error } = await supabase.auth.resetPasswordForEmail(f.email.trim(), {
+      redirectTo: `https://www.${rootSite}/reset-password`,
+    });
+    setBusy(false);
+    if (error) setMsg(error.message);
+    else setResetSent('Password reset link sent! Check your email inbox.');
+  }
 
   const set = (k: string) => (e: any) => setF({ ...f, [k]: e.target.value });
 
@@ -264,7 +281,7 @@ export function AuthCard({ title, allowRegister = true }: { title: string; allow
         )}
 
         {/* 1. Email & Password Form */}
-        {(authMethod === 'password' || mode === 'register') && (
+        {((authMethod === 'password' && !forgotMode) || mode === 'register') && (
           <form onSubmit={submit} className="mt-5 grid gap-4 sm:grid-cols-2">
             {mode === 'register' && (
               <>
@@ -413,6 +430,40 @@ export function AuthCard({ title, allowRegister = true }: { title: string; allow
             <Btn type="submit" disabled={busy} className="sm:col-span-2">
               {busy ? 'Processing...' : mode === 'login' ? 'Log in' : 'Complete Agent Registration'}
             </Btn>
+
+            {mode === 'login' && (
+              <div className="sm:col-span-2 flex justify-end">
+                <button
+                  type="button"
+                  onClick={() => { setForgotMode(true); setMsg(''); setResetSent(''); }}
+                  className="text-xs font-bold text-[#0A4F8A] underline cursor-pointer"
+                >
+                  Forgot Password?
+                </button>
+              </div>
+            )}
+          </form>
+        )}
+
+        {mode === 'login' && authMethod === 'password' && forgotMode && (
+          <form onSubmit={handleForgotPassword} className="mt-5 grid gap-4 rounded-xl border border-slate-200 bg-slate-50 p-4">
+            <div className="flex items-center justify-between">
+              <h2 className="text-base font-extrabold text-[#0A4F8A]">Reset your password</h2>
+              <button type="button" onClick={() => setForgotMode(false)} className="text-xs font-bold text-slate-600 underline cursor-pointer">
+                Back to Log in
+              </button>
+            </div>
+            <Field
+              label="Registered Email Address"
+              type="email"
+              required
+              placeholder="advisor@example.com"
+              value={f.email || ''}
+              onChange={set('email')}
+            />
+            {msg && <p className="text-sm font-medium text-red-600" role="alert">{msg}</p>}
+            {resetSent && <p className="text-sm font-medium text-emerald-700" role="status">{resetSent}</p>}
+            <Btn type="submit" disabled={busy}>{busy ? 'Sending...' : 'Send Password Reset Link'}</Btn>
           </form>
         )}
 
