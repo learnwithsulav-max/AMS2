@@ -69,6 +69,123 @@ export function MarketingKit({ profile, url }: { profile: MarketingProfile; url:
     URL.revokeObjectURL(a.href);
   }
 
+  function drawVisitingCard(
+    pdf: jsPDF,
+    x: number,
+    y: number,
+    photo: HTMLImageElement | null,
+    logo: HTMLImageElement | null
+  ) {
+    // Card surface (#F7FAFC)
+    pdf.setFillColor(247, 250, 252);
+    pdf.rect(x, y, 86, 54, 'F');
+
+    // Header band (#0A4F8A) + thin accent strip (#F15A24)
+    pdf.setFillColor(10, 79, 138);
+    pdf.rect(x, y, 86, 12.5, 'F');
+    pdf.setFillColor(241, 90, 36);
+    pdf.rect(x, y + 12.5, 86, 1.5, 'F');
+
+    // Official Logo & Brand Header
+    if (logo) {
+      pdf.addImage(logo, 'PNG', x + 3.5, y + 1.75, 9, 9);
+    }
+    const headerTextX = x + (logo ? 14.5 : 4);
+    pdf.setTextColor(255, 255, 255);
+    pdf.setFont('helvetica', 'bold');
+    pdf.setFontSize(8.5);
+    pdf.text('LEARN WITH SULAV', headerTextX, y + 6.2);
+    pdf.setFont('helvetica', 'normal');
+    pdf.setFontSize(4.8);
+    pdf.setTextColor(226, 232, 240);
+    pdf.text('Financial Advisory & Mentorship Portal', headerTextX, y + 9.8);
+
+    // Framed Advisor Photo
+    pdf.setFillColor(255, 255, 255);
+    pdf.setDrawColor(10, 79, 138);
+    pdf.setLineWidth(0.3);
+    pdf.rect(x + 3.5, y + 17.5, 18, 23, 'FD');
+    if (photo) {
+      pdf.addImage(photo, x + 4.1, y + 18.1, 16.8, 21.8, undefined, 'FAST');
+    } else {
+      const initials = (profile.name || 'IA')
+        .split(/\s+/)
+        .filter(Boolean)
+        .slice(0, 2)
+        .map((part) => part[0]?.toUpperCase() || '')
+        .join('');
+      pdf.setTextColor(10, 79, 138);
+      pdf.setFont('helvetica', 'bold');
+      pdf.setFontSize(10);
+      pdf.text(initials || 'IA', x + 12.5, y + 30.2, { align: 'center' });
+    }
+
+    // Advisor Details (#2D3748 ink)
+    const infoX = x + 24;
+    const infoMaxW = 38;
+    let cursorY = y + 20.5;
+
+    const advisorName = profile.name || 'Insurance Advisor';
+    pdf.setTextColor(45, 55, 72);
+    pdf.setFont('helvetica', 'bold');
+    pdf.setFontSize(8);
+    const nameLines = pdf.splitTextToSize(advisorName, infoMaxW) as string[];
+    pdf.text(nameLines.slice(0, 2), infoX, cursorY);
+    cursorY += Math.min(nameLines.length, 2) * 3.4;
+
+    pdf.setTextColor(241, 90, 36);
+    pdf.setFont('helvetica', 'bold');
+    pdf.setFontSize(5.2);
+    pdf.text('Financial Advisor · Insurance Coach', infoX, cursorY, { maxWidth: infoMaxW });
+    cursorY += 2.2;
+
+    pdf.setDrawColor(203, 213, 225);
+    pdf.setLineWidth(0.2);
+    pdf.line(infoX, cursorY, x + 61.5, cursorY);
+    cursorY += 3.2;
+
+    pdf.setTextColor(45, 55, 72);
+    pdf.setFont('helvetica', 'normal');
+    pdf.setFontSize(5);
+    const details = [
+      profile.license_no ? `License: ${profile.license_no}` : '',
+      profile.branch ? `Branch: ${profile.branch}` : '',
+      profile.phone ? `Phone: ${profile.phone}` : '',
+      profile.email ? `Email: ${profile.email}` : '',
+    ].filter(Boolean);
+
+    for (const line of details) {
+      pdf.text(line, infoX, cursorY, { maxWidth: infoMaxW });
+      cursorY += 3.5;
+    }
+
+    // Bordered QR Code Box
+    pdf.setFillColor(255, 255, 255);
+    pdf.setDrawColor(10, 79, 138);
+    pdf.setLineWidth(0.3);
+    pdf.rect(x + 64, y + 17.5, 18.5, 23, 'FD');
+    if (qr) {
+      pdf.addImage(qr, 'PNG', x + 65.25, y + 18.5, 16, 16);
+    }
+    pdf.setTextColor(10, 79, 138);
+    pdf.setFont('helvetica', 'bold');
+    pdf.setFontSize(4.2);
+    pdf.text('SCAN PROFILE', x + 73.25, y + 38.2, { align: 'center' });
+
+    // Bottom Footer Bar (#0A4F8A with white trustBadge text)
+    pdf.setFillColor(10, 79, 138);
+    pdf.rect(x, y + 48, 86, 6, 'F');
+    pdf.setTextColor(255, 255, 255);
+    pdf.setFont('helvetica', 'normal');
+    pdf.setFontSize(4.6);
+    pdf.text(BRAND.trustBadge, x + 43, y + 51.8, { align: 'center', maxWidth: 80 });
+
+    // Subtle Card Border (#0A4F8A)
+    pdf.setDrawColor(10, 79, 138);
+    pdf.setLineWidth(0.35);
+    pdf.rect(x, y, 86, 54, 'S');
+  }
+
   async function downloadId() {
     const [photo, logo] = await Promise.all([
       loadPhoto(profile.avatar_url),
@@ -76,40 +193,7 @@ export function MarketingKit({ profile, url }: { profile: MarketingProfile; url:
     ]);
 
     const pdf = new jsPDF({ orientation: 'landscape', unit: 'mm', format: [86, 54] });
-    pdf.setFillColor(10, 79, 138);
-    pdf.rect(0, 0, 86, 14, 'F');
-    pdf.setFillColor(241, 90, 36);
-    pdf.rect(0, 14, 86, 2, 'F');
-
-    // Official Logo on ID Card
-    if (logo) {
-      pdf.addImage(logo, 'PNG', 3, 2, 10, 10);
-    }
-    pdf.setTextColor(255, 255, 255);
-    pdf.setFontSize(9);
-    pdf.setFont('helvetica', 'bold');
-    pdf.text('LEARN WITH SULAV', logo ? 15 : 5, 8.5);
-    pdf.setFontSize(5);
-    pdf.text('Financial Advisory & Mentorship Portal', logo ? 15 : 5, 11.5);
-
-    if (photo) pdf.addImage(photo, 4, 19, 19, 25, undefined, 'FAST');
-    pdf.setTextColor(45, 55, 72);
-    pdf.setFontSize(8);
-    pdf.setFont('helvetica', 'bold');
-    pdf.text(profile.name || 'Insurance Advisor', 26, 22, { maxWidth: 38 });
-    pdf.setFontSize(5.5);
-    pdf.setFont('helvetica', 'normal');
-    pdf.text('Financial Advisor · Insurance Coach', 26, 27, { maxWidth: 38 });
-    if (profile.license_no) pdf.text(`License No: ${profile.license_no}`, 26, 32, { maxWidth: 38 });
-    if (profile.branch) pdf.text(`Branch: ${profile.branch}`, 26, 36, { maxWidth: 38 });
-    if (profile.phone) pdf.text(`Phone: ${profile.phone}`, 26, 40, { maxWidth: 38 });
-    if (profile.email) pdf.text(`Email: ${profile.email}`, 26, 44, { maxWidth: 38 });
-
-    if (qr) pdf.addImage(qr, 'PNG', 65, 20, 16, 16);
-    pdf.setFontSize(4.5);
-    pdf.text('Scan for verified portfolio', 63, 39);
-    pdf.text(BRAND.trustBadge, 4, 51, { maxWidth: 78 });
-
+    drawVisitingCard(pdf, 0, 0, photo, logo);
     pdf.save('learn-with-sulav-agent-card.pdf');
   }
 
@@ -121,38 +205,9 @@ export function MarketingKit({ profile, url }: { profile: MarketingProfile; url:
 
     const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
     for (let n = 0; n < 8; n++) {
-      const x = n % 2 ? 109 : 15,
-        y = 12 + Math.floor(n / 2) * 68;
-      pdf.setFillColor(247, 250, 252);
-      pdf.roundedRect(x, y, 86, 54, 2, 2, 'F');
-      pdf.setFillColor(10, 79, 138);
-      pdf.rect(x, y, 86, 13, 'F');
-      pdf.setFillColor(241, 90, 36);
-      pdf.rect(x, y + 13, 86, 1.5, 'F');
-
-      if (logo) {
-        pdf.addImage(logo, 'PNG', x + 3, y + 1.5, 9, 9);
-      }
-      pdf.setTextColor(255, 255, 255);
-      pdf.setFontSize(7.5);
-      pdf.setFont('helvetica', 'bold');
-      pdf.text('LEARN WITH SULAV', x + (logo ? 14 : 4), y + 7.5);
-
-      if (photo) pdf.addImage(photo, x + 4, y + 18, 17, 23, undefined, 'FAST');
-      pdf.setTextColor(45, 55, 72);
-      pdf.setFontSize(7);
-      pdf.setFont('helvetica', 'bold');
-      pdf.text(profile.name || 'Insurance Advisor', x + 24, y + 21, { maxWidth: 37 });
-      pdf.setFontSize(5);
-      pdf.setFont('helvetica', 'normal');
-      if (profile.license_no) pdf.text(`License: ${profile.license_no}`, x + 24, y + 26, { maxWidth: 37 });
-      if (profile.branch) pdf.text(`Branch: ${profile.branch}`, x + 24, y + 30, { maxWidth: 37 });
-      if (profile.phone) pdf.text(`Phone: ${profile.phone}`, x + 24, y + 34, { maxWidth: 37 });
-
-      if (qr) pdf.addImage(qr, 'PNG', x + 65, y + 18, 16, 16);
-      pdf.setFontSize(4.5);
-      pdf.text('Scan portfolio & contact', x + 61, y + 37, { maxWidth: 24 });
-      pdf.text(BRAND.trustBadge, x + 4, y + 49, { maxWidth: 78 });
+      const x = n % 2 ? 109 : 15;
+      const y = 12 + Math.floor(n / 2) * 68;
+      drawVisitingCard(pdf, x, y, photo, logo);
     }
     pdf.save('learn-with-sulav-a4-eight-cards.pdf');
   }
