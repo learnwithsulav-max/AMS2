@@ -40,6 +40,17 @@ export function BlogPostClient({ post }: { post: BlogPost }) {
           </p>
         </header>
 
+        {post.coverImage && (
+          <div className="overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 shadow-sm">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={post.coverImage}
+              alt={content.headline}
+              className="aspect-video w-full object-cover"
+            />
+          </div>
+        )}
+
         <Card className="border-slate-200 bg-white p-6 sm:p-8 space-y-5 text-base leading-relaxed text-[#2D3748]">
           {content.body.map((paragraph, idx) => (
             <p key={idx}>{paragraph}</p>
@@ -53,6 +64,33 @@ export function BlogPostClient({ post }: { post: BlogPost }) {
           <p className="mt-1.5 text-base font-semibold text-emerald-950">
             {content.actionTip}
           </p>
+        </Card>
+
+        {/* Shareable Branded Blog Poster */}
+        <Card className="border-[#0A4F8A]/25 bg-slate-50 p-5 sm:p-6">
+          <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div>
+              <p className="text-xs font-bold uppercase tracking-wider text-[#F15A24]">
+                {lang === 'ne' ? 'साझा गर्न मिल्ने पोस्टर' : 'Shareable Blog Poster'}
+              </p>
+              <h2 className="text-lg font-extrabold text-[#0A4F8A]">
+                {lang === 'ne' ? 'Facebook / WhatsApp मा सेयर गर्न पोस्टर डाउनलोड गर्नुहोस्' : 'Download Official Learn With Sulav Poster'}
+              </h2>
+            </div>
+            <a
+              href={`/api/blog-poster?slug=${encodeURIComponent(post.slug)}&lang=${lang}`}
+              download={`${post.slug}-${lang}-poster.png`}
+              className="rounded-lg bg-[#F15A24] px-4 py-2 text-xs font-extrabold text-white shadow-xs transition hover:bg-[#d94d1a]"
+            >
+              ⬇ {lang === 'ne' ? 'पोस्टर डाउनलोड (PNG)' : 'Download Poster (PNG)'}
+            </a>
+          </div>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={`/api/blog-poster?slug=${encodeURIComponent(post.slug)}&lang=${lang}`}
+            alt={`${content.headline} poster`}
+            className="w-full rounded-xl border border-slate-200 shadow-sm"
+          />
         </Card>
 
         {content.faqs?.length > 0 && (

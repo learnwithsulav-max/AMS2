@@ -19,6 +19,11 @@ export async function generateMetadata({
     title: `${post.en.headline} | Learn With Sulav`,
     description: post.en.excerpt,
     alternates: { canonical: `/blog/${post.slug}` },
+    openGraph: {
+      title: post.en.headline,
+      description: post.en.excerpt,
+      images: [{ url: `/api/blog-poster?slug=${post.slug}&lang=en`, width: 1200, height: 900 }],
+    },
   };
 }
 

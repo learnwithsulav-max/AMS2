@@ -26,8 +26,20 @@ export interface BlogPost {
   date: string;
   nepaliDate: string;
   category: BlogCategory;
+  coverImage?: string;
   en: BlogLocaleContent;
   ne: BlogLocaleContent;
+}
+
+const CATEGORY_COVER_MAP: Record<BlogCategory, string> = {
+  'NIA Updates': '/blog/nia-updates.png',
+  'Agent Growth': '/blog/agent-growth.png',
+  'Exam Prep': '/blog/exam-prep.png',
+  'Life & Non-Life': '/blog/life-nonlife.png',
+};
+
+export function resolvePostCoverImage(category: BlogCategory, explicit?: string): string {
+  return explicit || CATEGORY_COVER_MAP[category] || '/blog/nia-updates.png';
 }
 
 const POSTS_DIR = join(process.cwd(), 'content', 'posts');
@@ -41,7 +53,10 @@ export function getAllBlogPosts(): BlogPost[] {
       const raw = readFileSync(join(POSTS_DIR, file), 'utf8');
       const parsed = JSON.parse(raw) as BlogPost;
       if (parsed?.slug && parsed?.en?.headline && parsed?.ne?.headline) {
-        posts.push(parsed);
+        posts.push({
+          ...parsed,
+          coverImage: resolvePostCoverImage(parsed.category, parsed.coverImage),
+        });
       }
     } catch {
       // Skip malformed post files gracefully

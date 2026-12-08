@@ -90,43 +90,67 @@ export function BlogIndexClient({ posts }: { posts: BlogPost[] }) {
 
         {/* Featured Today's Insurance Brief Hero Card */}
         {featured && (
-          <Card className="overflow-hidden border-[#0A4F8A]/25 bg-gradient-to-br from-white via-blue-50/40 to-orange-50/40 p-6 sm:p-8">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="flex flex-wrap items-center gap-2">
-                <Badge tone="amber">
-                  {lang === 'ne' ? "⚡ आजको बीमा सारांश" : "⚡ Today's Insurance Brief"}
-                </Badge>
-                <Badge tone="blue">
-                  {lang === 'ne' ? CATEGORY_NE[featured.category] : featured.category}
-                </Badge>
+          <Card className="overflow-hidden border-[#0A4F8A]/25 bg-gradient-to-br from-white via-blue-50/40 to-orange-50/40 p-0">
+            <div className="grid items-stretch lg:grid-cols-[1.15fr_.85fr]">
+              <div className="p-6 sm:p-8 flex flex-col justify-between">
+                <div>
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <Badge tone="amber">
+                        {lang === 'ne' ? "⚡ आजको बीमा सारांश" : "⚡ Today's Insurance Brief"}
+                      </Badge>
+                      <Badge tone="blue">
+                        {lang === 'ne' ? CATEGORY_NE[featured.category] : featured.category}
+                      </Badge>
+                    </div>
+                    <span className="text-xs font-semibold text-slate-500">
+                      {featured.nepaliDate} · {featured.date}
+                    </span>
+                  </div>
+
+                  <h2 className="mt-4 text-2xl font-extrabold leading-snug text-[#0A4F8A] sm:text-3xl">
+                    <a href={`/blog/${featured.slug}`} className="hover:underline">
+                      {featured[lang].headline}
+                    </a>
+                  </h2>
+                  <p className="mt-3 text-base leading-relaxed text-[#2D3748]">
+                    {featured[lang].excerpt}
+                  </p>
+
+                  <div className="mt-4 rounded-xl border border-emerald-200 bg-emerald-50/80 p-4">
+                    <p className="text-xs font-bold uppercase tracking-wide text-emerald-800">
+                      {lang === 'ne' ? "आजको कार्य सुझाव (Action Tip)" : "Today's Action Tip"}
+                    </p>
+                    <p className="mt-1 text-sm font-medium text-emerald-950">
+                      {featured[lang].actionTip}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="mt-6 flex flex-wrap items-center gap-3">
+                  <LinkBtn href={`/blog/${featured.slug}`} variant="cta" className="bg-[#F15A24] hover:bg-[#d94d1a]">
+                    {lang === 'ne' ? 'पूरा लेख र पोस्टर हेर्नुहोस् →' : 'Read Article & Poster →'}
+                  </LinkBtn>
+                  <a
+                    href={`/api/blog-poster?slug=${encodeURIComponent(featured.slug)}&lang=${lang}`}
+                    download={`${featured.slug}-${lang}-poster.png`}
+                    className="rounded-lg border border-[#0A4F8A] bg-white px-4 py-2.5 text-sm font-bold text-[#0A4F8A] transition hover:bg-blue-50"
+                  >
+                    ⬇ {lang === 'ne' ? 'पोस्टर डाउनलोड' : 'Download Poster'}
+                  </a>
+                </div>
               </div>
-              <span className="text-xs font-semibold text-slate-500">
-                {featured.nepaliDate} · {featured.date}
-              </span>
-            </div>
 
-            <h2 className="mt-4 text-2xl font-extrabold leading-snug text-[#0A4F8A] sm:text-3xl">
-              <a href={`/blog/${featured.slug}`} className="hover:underline">
-                {featured[lang].headline}
-              </a>
-            </h2>
-            <p className="mt-3 max-w-3xl text-base leading-relaxed text-[#2D3748]">
-              {featured[lang].excerpt}
-            </p>
-
-            <div className="mt-4 rounded-xl border border-emerald-200 bg-emerald-50/80 p-4">
-              <p className="text-xs font-bold uppercase tracking-wide text-emerald-800">
-                {lang === 'ne' ? "आजको कार्य सुझाव (Action Tip)" : "Today's Action Tip"}
-              </p>
-              <p className="mt-1 text-sm font-medium text-emerald-950">
-                {featured[lang].actionTip}
-              </p>
-            </div>
-
-            <div className="mt-6 flex flex-wrap items-center gap-3">
-              <LinkBtn href={`/blog/${featured.slug}`} variant="cta" className="bg-[#F15A24] hover:bg-[#d94d1a]">
-                {lang === 'ne' ? 'पूरा लेख पढ्नुहोस् →' : 'Read Full Article →'}
-              </LinkBtn>
+              {featured.coverImage && (
+                <a href={`/blog/${featured.slug}`} className="block min-h-[240px] bg-slate-100">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={featured.coverImage}
+                    alt={featured[lang].headline}
+                    className="h-full w-full object-cover"
+                  />
+                </a>
+              )}
             </div>
           </Card>
         )}
@@ -135,29 +159,49 @@ export function BlogIndexClient({ posts }: { posts: BlogPost[] }) {
         {rest.length > 0 && (
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {rest.map((post) => (
-              <Card key={post.slug} className="flex h-full flex-col justify-between border-slate-200 p-6 transition hover:border-[#0A4F8A]/40 hover:shadow-md">
+              <Card key={post.slug} className="flex h-full flex-col justify-between overflow-hidden border-slate-200 p-0 transition hover:border-[#0A4F8A]/40 hover:shadow-md">
                 <div>
-                  <div className="flex items-center justify-between gap-2 text-xs">
-                    <Badge tone="blue">
-                      {lang === 'ne' ? CATEGORY_NE[post.category] : post.category}
-                    </Badge>
-                    <span className="font-medium text-slate-500">{post.date}</span>
-                  </div>
-                  <h3 className="mt-3 text-lg font-extrabold leading-snug text-[#0A4F8A]">
-                    <a href={`/blog/${post.slug}`} className="hover:underline">
-                      {post[lang].headline}
+                  {post.coverImage && (
+                    <a href={`/blog/${post.slug}`} className="block aspect-video w-full overflow-hidden bg-slate-100">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={post.coverImage}
+                        alt={post[lang].headline}
+                        className="h-full w-full object-cover transition duration-300 hover:scale-105"
+                        loading="lazy"
+                      />
                     </a>
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[#2D3748]">
-                    {post[lang].excerpt}
-                  </p>
+                  )}
+                  <div className="p-6 pb-4">
+                    <div className="flex items-center justify-between gap-2 text-xs">
+                      <Badge tone="blue">
+                        {lang === 'ne' ? CATEGORY_NE[post.category] : post.category}
+                      </Badge>
+                      <span className="font-medium text-slate-500">{post.date}</span>
+                    </div>
+                    <h3 className="mt-3 text-lg font-extrabold leading-snug text-[#0A4F8A]">
+                      <a href={`/blog/${post.slug}`} className="hover:underline">
+                        {post[lang].headline}
+                      </a>
+                    </h3>
+                    <p className="mt-2 text-sm leading-relaxed text-[#2D3748]">
+                      {post[lang].excerpt}
+                    </p>
+                  </div>
                 </div>
-                <div className="mt-5 border-t border-slate-100 pt-3">
+                <div className="flex items-center justify-between border-t border-slate-100 px-6 py-3.5">
                   <a
                     href={`/blog/${post.slug}`}
                     className="text-sm font-bold text-[#F15A24] hover:underline"
                   >
                     {lang === 'ne' ? 'थप पढ्नुहोस् →' : 'Read article →'}
+                  </a>
+                  <a
+                    href={`/api/blog-poster?slug=${encodeURIComponent(post.slug)}&lang=${lang}`}
+                    download={`${post.slug}-${lang}-poster.png`}
+                    className="text-xs font-bold text-[#0A4F8A] hover:underline"
+                  >
+                    ⬇ {lang === 'ne' ? 'पोस्टर' : 'Poster'}
                   </a>
                 </div>
               </Card>

@@ -124,11 +124,19 @@ Return ONLY valid JSON (no markdown fences, no commentary) matching this exact s
   const category = allowedCategories.includes(parsed.category) ? parsed.category : 'NIA Updates';
   const slug = `${dateKey}-${slugify(parsed.slugSuffix || parsed.en?.headline)}`;
 
+  const categoryCoverMap = {
+    'NIA Updates': '/blog/nia-updates.png',
+    'Agent Growth': '/blog/agent-growth.png',
+    'Exam Prep': '/blog/exam-prep.png',
+    'Life & Non-Life': '/blog/life-nonlife.png',
+  };
+
   const post = {
     slug,
     date: dateKey,
     nepaliDate: parsed.nepaliDate || dateKey,
     category,
+    coverImage: categoryCoverMap[category] || '/blog/nia-updates.png',
     en: parsed.en,
     ne: parsed.ne,
   };
