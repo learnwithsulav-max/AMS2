@@ -12,14 +12,24 @@ function redirectWithError(request: NextRequest, error: CallbackError) {
 
 export async function GET(request: NextRequest) {
   const code = request.nextUrl.searchParams.get('code');
-  const portal = request.nextUrl.searchParams.get('portal');
+  const tokenHash = request.nextUrl.searchParams.get('token_hash');
+  const otpType = request.nextUrl.searchParams.get('type') as
+    | 'signup'
+    | 'email'
+    | 'recovery'
+    | 'magiclink'
+    | 'invite'
+    | null;
+  const portal = request.nextUrl.searchParams.get('portal') || 'agency';
   const isExamSignup = portal === 'exam' && request.nextUrl.searchParams.get('signup') === 'true';
-  if (!code || !['agency', 'exam'].includes(portal || '')) {
+  if ((!code && !tokenHash) || !['agency', 'exam'].includes(portal)) {
     return redirectWithError(request, 'provider_failed');
   }
 
   const supabase = await createClient();
-  const { data: auth, error: exchangeError } = await supabase.auth.exchangeCodeForSession(code);
+  const { data: auth, error: exchangeError } = code
+    ? await supabase.auth.exchangeCodeForSession(code)
+    : await supabase.auth.verifyOtp({ token_hash: tokenHash!, type: otpType || 'signup' });
   if (exchangeError || !auth.user) return redirectWithError(request, 'provider_failed');
 
   const { data: profile, error: profileError } = await admin
