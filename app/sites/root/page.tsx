@@ -8,6 +8,7 @@ import { BRAND, siteUrl } from '@/lib/brand';
 import { ContactForm } from '@/components/ContactForm';
 import { CompanyLogoMarquee } from '@/components/CompanyLogoMarquee';
 import { InsuranceUpdatesSection } from '@/components/InsuranceUpdatesSection';
+import { NepalFlagIcon } from '@/components/NepalFlagIcon';
 import { AGENCY_PACKAGES, EXAM_PACKAGES } from '@/lib/packages';
 
 const benefitCards = [
@@ -94,7 +95,7 @@ export default function Landing() {
         <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-14 sm:py-20 lg:grid-cols-[1.15fr_.85fr] lg:py-24">
           <div>
             <p className="mb-4 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 text-xs font-bold text-orange-200 sm:text-sm">
-              <span>🇳🇵</span>
+              <NepalFlagIcon className="inline-block h-4 w-3.5" />
               <span>
                 {lang === 'en'
                   ? 'Built for Nepal Insurance Agents & Exam Candidates'

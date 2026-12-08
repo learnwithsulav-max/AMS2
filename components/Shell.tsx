@@ -8,6 +8,7 @@ import { adToBs, formatNepaliRealtimeClock, getTodayGreeting, getTodayPanchanga 
 import { getTodayThought } from '@/lib/thought-of-the-day';
 import { TodayDetailsModal } from './TodayDetailsModal';
 import { ThoughtOfTheDayModal } from './ThoughtOfTheDayModal';
+import { NepalFlagIcon } from './NepalFlagIcon';
 
 const TITLES: Record<SiteKey, string> = {
   root: BRAND.name,
@@ -86,7 +87,10 @@ export function Shell({ site, right, children }: { site: SiteKey; right?: ReactN
               className="inline-flex items-center gap-1.5 rounded bg-black/25 px-2.5 py-0.5 text-[11px] font-bold transition hover:bg-black/35 cursor-pointer"
               title={lang === 'ne' ? 'आजको पञ्चाङ्ग र विवरण हेर्नुहोस्' : 'View Today Panchanga & Details'}
             >
-              <span>🇳🇵 {bsDate.formattedBsNe}</span>
+              <span className="inline-flex items-center gap-1.5">
+                <NepalFlagIcon className="inline-block h-3.5 w-3" />
+                <span>{bsDate.formattedBsNe}</span>
+              </span>
               {panchanga?.tithiNe && <span className="hidden sm:inline text-orange-200">· {panchanga.tithiNe}</span>}
             </button>
             {liveClock && (

@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { getTodayThought } from '@/lib/thought-of-the-day';
 import { adToBs } from '@/lib/nepali-date';
+import { NepalFlagIcon } from './NepalFlagIcon';
 
 function wrapTextLines(
   ctx: CanvasRenderingContext2D,
@@ -290,8 +291,9 @@ export function ThoughtOfTheDayModal({ onClose }: { onClose: () => void }) {
                 “{quote.ne}”{' '}
                 <span className="font-semibold text-amber-200">- {quote.neAuthor}।</span>
               </p>
-              <p className="mt-3 text-[11px] font-medium text-blue-200/90">
-                🇳🇵 {bs.formattedBsNe}
+              <p className="mt-3 inline-flex items-center justify-center gap-1.5 text-[11px] font-medium text-blue-200/90">
+                <NepalFlagIcon className="inline-block h-3.5 w-3" />
+                <span>{bs.formattedBsNe}</span>
               </p>
             </div>
           </div>
