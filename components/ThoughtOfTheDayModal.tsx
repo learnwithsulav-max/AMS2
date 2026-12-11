@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { getTodayThought } from '@/lib/thought-of-the-day';
-import { adToBs } from '@/lib/nepali-date';
+import { adToBs, getNepalDateKey } from '@/lib/nepali-date';
 import { NepalFlagIcon } from './NepalFlagIcon';
 
 function wrapTextLines(
@@ -28,7 +28,7 @@ function wrapTextLines(
 
 export function ThoughtOfTheDayModal({ onClose }: { onClose: () => void }) {
   const { quote } = getTodayThought();
-  const bs = adToBs(new Date());
+  const bs = adToBs(getNepalDateKey());
   const [downloading, setDownloading] = useState(false);
 
   useEffect(() => {

@@ -175,7 +175,17 @@ export default function ExamApp() {
   /* ---------- intro ---------- */
   if (stage === 'intro') {
     if (loading) return <p className="p-10 text-center text-slate-500">Loading candidate account...</p>;
-    if (!session) return <div className="px-4 py-10"><ExamAccount /></div>;
+    if (!session) return (
+      <div className="mx-auto grid max-w-5xl gap-6 px-4 py-10">
+        <Card className="border-emerald-200 bg-emerald-50 p-6 text-center">
+          <p className="text-xs font-bold uppercase tracking-wider text-emerald-800">Free exam preparation</p>
+          <h1 className="mt-2 text-2xl font-extrabold text-navy">Try a 10-question mock without an account</h1>
+          <p className="mt-2 text-sm text-slate-600">Get a timed practice test, topic analysis, and answer explanations before purchasing a full exam pass.</p>
+          <LinkBtn href="/free-mock" variant="orange" className="mt-4">Start free mock</LinkBtn>
+        </Card>
+        <ExamAccount />
+      </div>
+    );
     const activeProfile = profile || {
       id: session.user.id,
       name: session.user.user_metadata?.name || session.user.email?.split('@')[0] || 'Candidate',

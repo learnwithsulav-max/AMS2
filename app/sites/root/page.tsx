@@ -90,6 +90,23 @@ export default function Landing() {
 
   return (
     <Shell site="root">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            '@context': 'https://schema.org',
+            '@type': 'FAQPage',
+            mainEntity: faq.map((item) => ({
+              '@type': 'Question',
+              name: item.q.en,
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: item.a.en,
+              },
+            })),
+          }),
+        }}
+      />
       {/* 1. High-Clarity Hero Section */}
       <section className="overflow-hidden bg-navy text-white">
         <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-14 sm:py-20 lg:grid-cols-[1.15fr_.85fr] lg:py-24">
@@ -123,11 +140,11 @@ export default function Landing() {
                 {lang === 'en' ? 'Start 7-Day Free Trial →' : '७-दिने निःशुल्क परीक्षण सुरु गर्नुहोस् →'}
               </LinkBtn>
               <LinkBtn
-                href={siteUrl('exam')}
+                href="/free-mock"
                 variant="ghost"
                 className="min-h-12 px-6 py-3 text-base font-bold"
               >
-                {lang === 'en' ? 'Start Exam Practice' : 'परीक्षा अभ्यास सुरु गर्नुहोस्'}
+                {lang === 'en' ? 'Try a Free 10-Question Mock' : 'निःशुल्क १०-प्रश्न Mock प्रयास गर्नुहोस्'}
               </LinkBtn>
             </div>
 
@@ -187,8 +204,8 @@ export default function Landing() {
                     </p>
                     <p className="mt-1 text-xs leading-relaxed text-slate-600">
                       {lang === 'en'
-                        ? '50-question 90-min timed mock exams, instant score & PDF certificate from Rs 201.'
-                        : 'रु २०१ बाट ५० प्रश्नको ९०-मिनेट अभ्यास परीक्षा, तुरुन्त नतिजा र PDF प्रमाणपत्र।'}
+                        ? 'Start with a free 10-question mock, then unlock 50-question timed exams from Rs 201.'
+                        : 'पहिले निःशुल्क १०-प्रश्न Mock दिनुहोस्, अनि रु २०१ बाट ५०-प्रश्न परीक्षा अनलक गर्नुहोस्।'}
                     </p>
                   </div>
                   <span className="shrink-0 font-bold text-[#F15A24] group-hover:translate-x-0.5 transition">→</span>

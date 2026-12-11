@@ -4,7 +4,7 @@ import { Logo } from './Logo';
 import { cx } from './ui';
 import { LangToggle, useI18n } from '@/lib/i18n';
 import { BRAND, siteUrl, type SiteKey } from '@/lib/brand';
-import { adToBs, formatNepaliRealtimeClock, getTodayGreeting, getTodayPanchanga } from '@/lib/nepali-date';
+import { adToBs, formatNepaliRealtimeClock, getNepalDateKey, getTodayGreeting, getTodayPanchanga } from '@/lib/nepali-date';
 import { getTodayThought } from '@/lib/thought-of-the-day';
 import { TodayDetailsModal } from './TodayDetailsModal';
 import { ThoughtOfTheDayModal } from './ThoughtOfTheDayModal';
@@ -33,14 +33,17 @@ export function Shell({ site, right, children }: { site: SiteKey; right?: ReactN
   const [greeting, setGreeting] = useState<any>(null);
   const [panchanga, setPanchanga] = useState<any>(null);
   const [liveClock, setLiveClock] = useState<string>('');
+  const [footerYear, setFooterYear] = useState<number>(() => new Date().getFullYear());
 
   useEffect(() => {
     if (site !== 'root') document.title = `${TITLES[site]} | ${BRAND.name}`;
     const now = new Date();
-    setBsDate(adToBs(now));
+    const dateKey = getNepalDateKey(now);
+    setBsDate(adToBs(dateKey));
     setGreeting(getTodayGreeting(now));
     setPanchanga(getTodayPanchanga(now));
     setLiveClock(formatNepaliRealtimeClock(now));
+    setFooterYear(Number(dateKey.slice(0, 4)));
     const timer = setInterval(() => {
       setLiveClock(formatNepaliRealtimeClock(new Date()));
     }, 1000);
@@ -208,7 +211,7 @@ export function Shell({ site, right, children }: { site: SiteKey; right?: ReactN
           <a className="underline underline-offset-2 hover:text-navy focus-visible:outline-2" href="/#contact">Contact</a>
         </nav>}
         <p className="mt-1">
-          © {new Date().getFullYear()} {BRAND.name}.{' '}
+          © {footerYear} {BRAND.name}.{' '}
           <a className="underline" href={siteUrl('admin')} suppressHydrationWarning>
             Admin
           </a>

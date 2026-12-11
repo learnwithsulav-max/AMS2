@@ -13,6 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [
     { url: baseUrl, changeFrequency: 'weekly', priority: 1 },
+    { url: `${baseUrl}/free-mock`, changeFrequency: 'weekly', priority: 0.95 },
     { url: `${baseUrl}/blog`, changeFrequency: 'daily', priority: 0.9 },
     { url: `${baseUrl}/agents`, changeFrequency: 'weekly', priority: 0.7 },
     { url: `${baseUrl}/privacy`, changeFrequency: 'yearly', priority: 0.3 },

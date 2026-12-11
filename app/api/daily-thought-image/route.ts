@@ -3,7 +3,7 @@ import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { getDailyMotivation } from '@/lib/daily-motivation';
 import { DailyThoughtCardElement } from '@/lib/daily-thought-card';
-import { adToBs } from '@/lib/nepali-date';
+import { adToBs, getNepalDateKey } from '@/lib/nepali-date';
 
 export const dynamic = 'force-dynamic';
 
@@ -75,11 +75,11 @@ export async function GET(request: Request) {
   const dateParam = new URL(request.url).searchParams.get('date') || '';
   const dateKey = /^\d{4}-\d{2}-\d{2}$/.test(dateParam)
     ? dateParam
-    : new Date().toISOString().slice(0, 10);
+    : getNepalDateKey();
 
   try {
     const { quote } = getDailyMotivation(dateKey);
-    const bs = adToBs(new Date(`${dateKey}T12:00:00.000Z`));
+    const bs = adToBs(dateKey);
     const [fonts, logoBuf, founderBuf] = await Promise.all([
       loadFonts(),
       readFile(join(process.cwd(), 'public', 'logo.png')),

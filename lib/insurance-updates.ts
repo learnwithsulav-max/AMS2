@@ -1,4 +1,6 @@
-import { adToBs } from './nepali-date';
+import { adToBs, getNepalDateKey } from './nepali-date';
+
+export { getNepalDateKey } from './nepali-date';
 
 export interface BilingualText {
   en: string;
@@ -133,23 +135,11 @@ const DAILY_TOPICS: Omit<DailyInsurancePost, 'id' | 'dateAd' | 'dateBsNe' | 'aut
   },
 ];
 
-export function getNepalDateKey(date: Date = new Date()): string {
-  const parts = new Intl.DateTimeFormat('en-CA', {
-    timeZone: 'Asia/Kathmandu',
-    year: 'numeric',
-    month: '2-digit',
-    day: '2-digit',
-  }).formatToParts(date);
-  const y = parts.find((p) => p.type === 'year')?.value || '2026';
-  const m = parts.find((p) => p.type === 'month')?.value || '01';
-  const d = parts.find((p) => p.type === 'day')?.value || '01';
-  return `${y}-${m}-${d}`;
-}
-
 export function generateDailyPostForDate(date: Date): DailyInsurancePost {
   const dateAd = getNepalDateKey(date);
-  const bs = adToBs(date);
-  const dayNumber = Math.floor(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) / 86400000);
+  const [year, month, day] = dateAd.split('-').map(Number);
+  const bs = adToBs(dateAd);
+  const dayNumber = Math.floor(Date.UTC(year, month - 1, day) / 86400000);
   const topic = DAILY_TOPICS[Math.abs(dayNumber) % DAILY_TOPICS.length];
 
   return {
@@ -165,10 +155,10 @@ export function generateDailyPostForDate(date: Date): DailyInsurancePost {
 }
 
 export function getRecentDailyPosts(days = 5): DailyInsurancePost[] {
-  const now = new Date();
+  const [year, month, day] = getNepalDateKey(new Date()).split('-').map(Number);
   const posts: DailyInsurancePost[] = [];
   for (let i = 0; i < days; i++) {
-    const d = new Date(now.getTime() - i * 86400000);
+    const d = new Date(Date.UTC(year, month - 1, day - i, 12));
     posts.push(generateDailyPostForDate(d));
   }
   return posts;

@@ -39,6 +39,19 @@ const BS_CALENDAR_DATA: Record<number, number[]> = {
 const ANCHOR_BS_YEAR = 2081;
 const ANCHOR_AD_DATE = new Date(2024, 3, 13); // month is 0-indexed: 3 = April
 
+export function getNepalDateKey(inputDate: Date = new Date()): string {
+  const parts = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Asia/Kathmandu',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).formatToParts(inputDate);
+  const year = parts.find((part) => part.type === 'year')?.value || '2000';
+  const month = parts.find((part) => part.type === 'month')?.value || '01';
+  const day = parts.find((part) => part.type === 'day')?.value || '01';
+  return `${year}-${month}-${day}`;
+}
+
 export interface BsDate {
   year: number;
   month: number; // 1-12
@@ -51,7 +64,11 @@ export interface BsDate {
 }
 
 export function adToBs(inputDate?: Date | string): BsDate {
-  const ad = inputDate ? new Date(inputDate) : new Date();
+  const dateKey = typeof inputDate === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(inputDate)
+    ? inputDate
+    : getNepalDateKey(inputDate instanceof Date ? inputDate : undefined);
+  const [year, month, day] = dateKey.split('-').map(Number);
+  const ad = new Date(year, month - 1, day);
   const utcAd = new Date(ad.getFullYear(), ad.getMonth(), ad.getDate());
   const utcAnchor = new Date(ANCHOR_AD_DATE.getFullYear(), ANCHOR_AD_DATE.getMonth(), ANCHOR_AD_DATE.getDate());
 
@@ -190,7 +207,7 @@ export interface NepalGreeting {
 }
 
 export function getTodayGreeting(adDate?: Date): NepalGreeting {
-  const bs = adToBs(adDate);
+  const bs = adToBs(getNepalDateKey(adDate));
   const m = bs.month; // 1 to 12
   const d = bs.day;
 
@@ -421,8 +438,10 @@ export interface TodayPanchanga {
 }
 
 export function getTodayPanchanga(inputDate?: Date): TodayPanchanga {
-  const ad = inputDate ? new Date(inputDate) : new Date();
-  const bs = adToBs(ad);
+  const dateKey = getNepalDateKey(inputDate);
+  const [year, month, day] = dateKey.split('-').map(Number);
+  const ad = new Date(year, month - 1, day);
+  const bs = adToBs(dateKey);
 
   // Julian centuries from J2000.0 at 06:00 UTC (~11:45 NST)
   const utcNoon = Date.UTC(ad.getFullYear(), ad.getMonth(), ad.getDate(), 6, 0, 0);
