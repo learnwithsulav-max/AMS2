@@ -26,6 +26,27 @@ function wrapTextLines(
   return lines;
 }
 
+function fitTextLines(
+  ctx: CanvasRenderingContext2D,
+  text: string,
+  maxWidth: number,
+  initialSize: number,
+  minSize: number,
+  fontFamily: string
+) {
+  let fontSize = initialSize;
+  let lines: string[] = [];
+
+  do {
+    ctx.font = `700 ${fontSize}px ${fontFamily}`;
+    lines = wrapTextLines(ctx, text, maxWidth);
+    if (lines.length <= 4) break;
+    fontSize -= 2;
+  } while (fontSize >= minSize);
+
+  return { fontSize, lines };
+}
+
 function loadImage(src: string): Promise<HTMLImageElement> {
   return new Promise((resolve, reject) => {
     const image = new Image();
@@ -167,19 +188,22 @@ export function ThoughtOfTheDayModal({ onClose }: { onClose: () => void }) {
       ctx.bezierCurveTo(size / 2 - 70, pad + 194, size / 2 + 70, pad + 234, size / 2 + 200, pad + 214);
       ctx.stroke();
 
-      // English quote
+      // English quote and author
       ctx.fillStyle = '#0F294A';
-      ctx.font = '700 32px Georgia, "Times New Roman", serif';
-      const enFull = `“${quote.en}” - ${quote.enAuthor}`;
-      const enLines = wrapTextLines(ctx, enFull, cardW - 110);
-      let y = pad + 295;
-      for (const line of enLines) {
+      const enText = `“${quote.en}”`;
+      const enFit = fitTextLines(ctx, enText, cardW - 110, 32, 24, 'Georgia, "Times New Roman", serif');
+      ctx.font = `700 ${enFit.fontSize}px Georgia, "Times New Roman", serif`;
+      let y = pad + 315;
+      for (const line of enFit.lines) {
         ctx.fillText(line, size / 2, y);
-        y += 46;
+        y += enFit.fontSize * 1.42;
       }
+      ctx.fillStyle = '#475569';
+      ctx.font = '600 22px "Plus Jakarta Sans", Arial, sans-serif';
+      ctx.fillText(`— ${quote.enAuthor}`, size / 2, y + 10);
 
       // Star divider
-      const starY = pad + 518;
+      const starY = Math.max(pad + 510, y + 58);
       ctx.strokeStyle = '#64748B';
       ctx.lineWidth = 2;
       ctx.beginPath();
@@ -192,16 +216,19 @@ export function ThoughtOfTheDayModal({ onClose }: { onClose: () => void }) {
       ctx.font = '700 28px Arial, sans-serif';
       ctx.fillText('★', size / 2, starY + 10);
 
-      // Nepali quote
+      // Nepali quote and author
       ctx.fillStyle = '#FFFFFF';
-      ctx.font = '700 34px "Noto Sans Devanagari", Arial, sans-serif';
-      const neFull = `“${quote.ne}” - ${quote.neAuthor}।`;
-      const neLines = wrapTextLines(ctx, neFull, cardW - 110);
+      const neText = `“${quote.ne}”`;
+      const neFit = fitTextLines(ctx, neText, cardW - 110, 34, 26, '"Noto Sans Devanagari", Arial, sans-serif');
+      ctx.font = `700 ${neFit.fontSize}px "Noto Sans Devanagari", Arial, sans-serif`;
       let ny = starY + 86;
-      for (const line of neLines) {
+      for (const line of neFit.lines) {
         ctx.fillText(line, size / 2, ny);
-        ny += 52;
+        ny += neFit.fontSize * 1.42;
       }
+      ctx.fillStyle = '#FDE68A';
+      ctx.font = '600 22px "Noto Sans Devanagari", Arial, sans-serif';
+      ctx.fillText(`— ${quote.neAuthor}।`, size / 2, ny + 4);
 
       // Footer date with Nepal flag
       ctx.fillStyle = 'rgba(255,255,255,0.72)';
@@ -379,9 +406,9 @@ export function ThoughtOfTheDayModal({ onClose }: { onClose: () => void }) {
 
               {/* English Quote */}
               <p className="mt-4 font-serif text-base font-bold leading-relaxed text-[#0F294A] sm:text-lg">
-                “{quote.en}”{' '}
-                <span className="font-semibold text-slate-700">- {quote.enAuthor}</span>
+                “{quote.en}”
               </p>
+              <p className="mt-1 text-sm font-semibold text-slate-700">— {quote.enAuthor}</p>
             </div>
 
             {/* Middle Star Divider */}
@@ -396,9 +423,9 @@ export function ThoughtOfTheDayModal({ onClose }: { onClose: () => void }) {
             {/* Lower Rich Navy Section (Nepali Translation) */}
             <div className="px-6 pt-5 pb-6 text-center text-white sm:px-8">
               <p className="text-lg font-bold leading-relaxed tracking-wide text-white drop-shadow-xs sm:text-xl">
-                “{quote.ne}”{' '}
-                <span className="font-semibold text-amber-200">- {quote.neAuthor}।</span>
+                “{quote.ne}”
               </p>
+              <p className="mt-1 text-sm font-semibold text-amber-200">— {quote.neAuthor}।</p>
               <p className="mt-3 inline-flex items-center justify-center gap-1.5 text-[11px] font-medium text-blue-200/90">
                 <NepalFlagIcon className="inline-block h-3.5 w-3" />
                 <span>{bs.formattedBsNe}</span>
