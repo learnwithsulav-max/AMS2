@@ -26,6 +26,55 @@ function wrapTextLines(
   return lines;
 }
 
+function loadImage(src: string): Promise<HTMLImageElement> {
+  return new Promise((resolve, reject) => {
+    const image = new Image();
+    image.crossOrigin = 'anonymous';
+    image.onload = () => resolve(image);
+    image.onerror = () => reject(new Error(`Could not load ${src}.`));
+    image.src = src;
+  });
+}
+
+function drawNepalFlag(ctx: CanvasRenderingContext2D, x: number, y: number, width: number, height: number) {
+  const scaleX = width / 24;
+  const scaleY = height / 30;
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.scale(scaleX, scaleY);
+  ctx.fillStyle = '#003893';
+  ctx.beginPath();
+  ctx.moveTo(1, 1);
+  ctx.lineTo(22, 12);
+  ctx.lineTo(9, 12);
+  ctx.lineTo(23, 28);
+  ctx.lineTo(1, 28);
+  ctx.closePath();
+  ctx.fill();
+  ctx.fillStyle = '#DC143C';
+  ctx.beginPath();
+  ctx.moveTo(2.6, 3.5);
+  ctx.lineTo(18.2, 10.7);
+  ctx.lineTo(7.1, 10.7);
+  ctx.lineTo(19.6, 26.3);
+  ctx.lineTo(2.6, 26.3);
+  ctx.closePath();
+  ctx.fill();
+  ctx.fillStyle = '#FFFFFF';
+  ctx.beginPath();
+  ctx.arc(7.4, 8.2, 2.1, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = '#DC143C';
+  ctx.beginPath();
+  ctx.arc(7.4, 7.3, 1.7, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = '#FFFFFF';
+  ctx.beginPath();
+  ctx.arc(8.2, 19.8, 2.6, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
+}
+
 export function ThoughtOfTheDayModal({ onClose }: { onClose: () => void }) {
   const { quote } = getTodayThought();
   const bs = adToBs(getNepalDateKey());
@@ -41,12 +90,17 @@ export function ThoughtOfTheDayModal({ onClose }: { onClose: () => void }) {
   }, [onClose]);
 
   const createThoughtPng = async () => {
-      const size = 1080;
-      const canvas = document.createElement('canvas');
-      canvas.width = size;
-      canvas.height = size;
-      const ctx = canvas.getContext('2d');
-      if (!ctx) throw new Error('Could not create the banner image.');
+    const size = 1080;
+    const canvas = document.createElement('canvas');
+    canvas.width = size;
+    canvas.height = size;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) throw new Error('Could not create the banner image.');
+
+    const [logo, founder] = await Promise.all([
+      loadImage('/logo.png'),
+      loadImage('/sulav-sapkota-photo.jpeg'),
+    ]);
 
       // Outer deep navy background
       const bgGrad = ctx.createLinearGradient(0, 0, size, size);
@@ -76,19 +130,7 @@ export function ThoughtOfTheDayModal({ onClose }: { onClose: () => void }) {
       ctx.stroke();
       ctx.restore();
 
-      // Load logo
-      try {
-        const img = new Image();
-        img.crossOrigin = 'anonymous';
-        await new Promise<void>((resolve, reject) => {
-          img.onload = () => resolve();
-          img.onerror = () => reject();
-          img.src = '/logo.png';
-        });
-        ctx.drawImage(img, size / 2 - 195, pad + 38, 74, 74);
-      } catch {
-        // Continue cleanly without logo if load fails
-      }
+      ctx.drawImage(logo, size / 2 - 195, pad + 38, 74, 74);
 
       // Brand header text
       ctx.textAlign = 'left';
@@ -161,10 +203,35 @@ export function ThoughtOfTheDayModal({ onClose }: { onClose: () => void }) {
         ny += 52;
       }
 
-      // Footer date
+      // Footer date with Nepal flag
       ctx.fillStyle = 'rgba(255,255,255,0.72)';
       ctx.font = '600 20px "Noto Sans Devanagari", Arial, sans-serif';
-      ctx.fillText(bs.formattedBsNe, size / 2, pad + cardH - 30);
+      const dateWidth = ctx.measureText(bs.formattedBsNe).width;
+      const flagWidth = 30;
+      const flagHeight = 38;
+      const dateY = pad + cardH - 30;
+      drawNepalFlag(ctx, size / 2 - dateWidth / 2 - flagWidth - 12, dateY - 32, flagWidth, flagHeight);
+      ctx.fillText(bs.formattedBsNe, size / 2, dateY);
+
+      // Founder identity
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(size / 2 - 112, pad + cardH - 102, 34, 0, Math.PI * 2);
+      ctx.clip();
+      ctx.drawImage(founder, size / 2 - 146, pad + cardH - 136, 68, 68);
+      ctx.restore();
+      ctx.strokeStyle = '#D4A037';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.arc(size / 2 - 112, pad + cardH - 102, 35, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#FDE68A';
+      ctx.font = '700 24px "Plus Jakarta Sans", Arial, sans-serif';
+      ctx.fillText('Sulav Sapkota', size / 2 - 66, pad + cardH - 94);
+      ctx.fillStyle = 'rgba(255,255,255,0.78)';
+      ctx.font = '600 18px "Plus Jakarta Sans", Arial, sans-serif';
+      ctx.fillText('Founder, LearnWithSulav', size / 2 - 66, pad + cardH - 68);
 
       return await new Promise<Blob>((resolve, reject) => {
         canvas.toBlob((blob) => {
