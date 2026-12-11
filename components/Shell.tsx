@@ -37,15 +37,18 @@ export function Shell({ site, right, children }: { site: SiteKey; right?: ReactN
 
   useEffect(() => {
     if (site !== 'root') document.title = `${TITLES[site]} | ${BRAND.name}`;
-    const now = new Date();
-    const dateKey = getNepalDateKey(now);
-    setBsDate(adToBs(dateKey));
-    setGreeting(getTodayGreeting(now));
-    setPanchanga(getTodayPanchanga(now));
-    setLiveClock(formatNepaliRealtimeClock(now));
-    setFooterYear(Number(dateKey.slice(0, 4)));
+    const updateNepalTime = () => {
+      const now = new Date();
+      const dateKey = getNepalDateKey(now);
+      setBsDate(adToBs(dateKey));
+      setGreeting(getTodayGreeting(now));
+      setPanchanga(getTodayPanchanga(now));
+      setLiveClock(formatNepaliRealtimeClock(now));
+      setFooterYear(Number(dateKey.slice(0, 4)));
+    };
+    updateNepalTime();
     const timer = setInterval(() => {
-      setLiveClock(formatNepaliRealtimeClock(new Date()));
+      updateNepalTime();
     }, 1000);
     return () => clearInterval(timer);
   }, [site]);
