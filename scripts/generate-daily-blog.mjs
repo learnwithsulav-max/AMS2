@@ -104,7 +104,7 @@ Return ONLY valid JSON (no markdown fences, no commentary) matching this exact s
 }`;
 
   const response = await ai.models.generateContent({
-    model: 'gemini-3.5-flash-lite',
+    model: 'gemini-2.5-flash',
     contents: prompt,
     config: {
       tools: [{ googleSearch: {} }],
