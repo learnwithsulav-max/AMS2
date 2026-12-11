@@ -64,6 +64,48 @@ async function groqCompletion(apiKey, payload) {
     try {
       detail = JSON.parse(responseText).error?.message || responseText;
     } catch {
+      // Preserve the body for diagnostics when it is not JSON.
+    }
+    throw new Error(`Groq API request failed (${response.status}): ${detail}`);
+  }
+
+  let result;
+  try {
+    result = JSON.parse(responseText);
+  } catch (error) {
+    throw new Error(`Groq returned invalid JSON: ${error.message}`);
+  }
+
+  const choice = result.choices?.[0];
+  const message = choice?.message;
+  const content = message?.content;
+  if (typeof content !== 'string' || !content.trim()) {
+    const shape = {
+      finish_reason: choice?.finish_reason,
+      message_keys: Object.keys(message || {}),
+      tool_call_types: message?.tool_calls?.map((call) => call.type) || [],
+      content_type: typeof content,
+    };
+    throw new Error(`Groq returned no text: ${JSON.stringify(shape)}`);
+  }
+  return content.trim();
+}
+const response = await fetch(GROQ_API_URL, {
+    method: 'POST',
+    headers: {
+      Authorization: `Bearer ${apiKey}`,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify(payload),
+    signal: AbortSignal.timeout(120000),
+  });
+  const responseText = await response.text();
+
+  if (!response.ok) {
+    let detail = responseText;
+    try {
+      detail = JSON.parse(responseText).error?.message || responseText;
+    } catch {
       // Preserve the response body for diagnostics when it is not JSON.
     }
     throw new Error(`Groq API request failed (${response.status}): ${detail}`);
@@ -147,8 +189,11 @@ async function main() {
         content: `Search current information as of ${dateKey} about Nepal Insurance Authority (NIA / Nepal Beema Pradhikaran) circulars, Nepal life/non-life/micro insurance news, insurance agent practices, or licensing exam topics. Prioritize official NIA and reputable Nepal insurance sources. Return concise factual notes with source titles, URLs, and publication dates where available. Do not invent dates, circular numbers, rules, or statistics. If no reliable current update is available, recommend an evergreen exam-preparation or agent-practice topic.`,
       },
     ],
-    tools: [{ type: 'browser_search' }],
+        tools: [{ type: 'browser_search' }],
     tool_choice: 'required',
+    stream: false,
+    top_p: 1,
+    reasoning_effort: 'low',
     temperature: 1,
     max_completion_tokens: 4096,
   });
