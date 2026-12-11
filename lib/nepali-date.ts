@@ -29,7 +29,7 @@ const BS_CALENDAR_DATA: Record<number, number[]> = {
   2079: [31, 31, 32, 31, 31, 31, 30, 29, 30, 29, 30, 30],
   2080: [31, 32, 31, 32, 31, 30, 30, 30, 29, 29, 30, 30],
   2081: [31, 31, 32, 32, 31, 30, 30, 30, 29, 30, 29, 31],
-  2082: [31, 32, 31, 32, 31, 30, 30, 30, 29, 30, 29, 31],
+  2082: [31, 32, 31, 32, 31, 30, 30, 30, 29, 30, 29, 30],
   2083: [31, 31, 32, 31, 31, 31, 30, 29, 30, 29, 30, 30],
   2084: [31, 32, 31, 32, 31, 30, 30, 30, 29, 29, 30, 30],
   2085: [31, 32, 31, 32, 31, 30, 30, 30, 29, 30, 29, 31],
@@ -303,7 +303,13 @@ export function getTodayGreeting(adDate?: Date): NepalGreeting {
   }
 
   // Daily professional & inspiring greeting for Learn With Sulav agents
-  const hour = new Date().getHours();
+  const hour = Number(
+    new Intl.DateTimeFormat('en-US', {
+      timeZone: 'Asia/Kathmandu',
+      hour: 'numeric',
+      hour12: false,
+    }).format(adDate ?? new Date())
+  );
   const timeGreeting = hour < 12 ? 'शुभ बिहानी' : hour < 17 ? 'शुभ दिउँसो' : 'शुभ साँझ';
 
   return {

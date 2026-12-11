@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   adToBs,
   bsToAd,
@@ -15,7 +15,14 @@ import {
 import { Card, Btn, Field, cx } from '@/components/ui';
 
 export function NepaliCalendarWidget() {
-  const todayAd = new Date();
+  const [todayAd, setTodayAd] = useState(() => new Date());
+
+  useEffect(() => {
+    const updateToday = () => setTodayAd(new Date());
+    const timer = setInterval(updateToday, 60_000);
+    return () => clearInterval(timer);
+  }, []);
+
   const todayBs = adToBs(todayAd);
   const greeting = getTodayGreeting(todayAd);
   const panchanga = getTodayPanchanga(todayAd);
