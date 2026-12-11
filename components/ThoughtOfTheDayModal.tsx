@@ -30,6 +30,7 @@ export function ThoughtOfTheDayModal({ onClose }: { onClose: () => void }) {
   const { quote } = getTodayThought();
   const bs = adToBs(getNepalDateKey());
   const [downloading, setDownloading] = useState(false);
+  const [sharing, setSharing] = useState(false);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -39,15 +40,13 @@ export function ThoughtOfTheDayModal({ onClose }: { onClose: () => void }) {
     return () => window.removeEventListener('keydown', onKey);
   }, [onClose]);
 
-  const handleDownloadPng = async () => {
-    setDownloading(true);
-    try {
+  const createThoughtPng = async () => {
       const size = 1080;
       const canvas = document.createElement('canvas');
       canvas.width = size;
       canvas.height = size;
       const ctx = canvas.getContext('2d');
-      if (!ctx) return;
+      if (!ctx) throw new Error('Could not create the banner image.');
 
       // Outer deep navy background
       const bgGrad = ctx.createLinearGradient(0, 0, size, size);
@@ -167,12 +166,54 @@ export function ThoughtOfTheDayModal({ onClose }: { onClose: () => void }) {
       ctx.font = '600 20px "Noto Sans Devanagari", Arial, sans-serif';
       ctx.fillText(bs.formattedBsNe, size / 2, pad + cardH - 30);
 
+      return await new Promise<Blob>((resolve, reject) => {
+        canvas.toBlob((blob) => {
+          if (blob) resolve(blob);
+          else reject(new Error('Could not create the banner PNG.'));
+        }, 'image/png');
+      });
+  };
+
+  const handleDownloadPng = async () => {
+    setDownloading(true);
+    try {
+      const blob = await createThoughtPng();
       const link = document.createElement('a');
       link.download = `LearnWithSulav-Thought-${bs.formattedBs}.png`;
-      link.href = canvas.toDataURL('image/png');
+      link.href = URL.createObjectURL(blob);
       link.click();
+      URL.revokeObjectURL(link.href);
     } finally {
       setDownloading(false);
+    }
+  };
+
+  const handleSharePng = async () => {
+    setSharing(true);
+    try {
+      const blob = await createThoughtPng();
+      const file = new File([blob], `LearnWithSulav-Thought-${bs.formattedBs}.png`, {
+        type: 'image/png',
+      });
+      const shareData = {
+        files: [file],
+        title: 'Thought of the Day · LearnWithSulav',
+        text: `“${quote.en}” - ${quote.enAuthor}\n\n“${quote.ne}” - ${quote.neAuthor}\n\nhttps://www.sulavs.com.np`,
+      };
+
+      if (navigator.share && navigator.canShare?.({ files: [file] })) {
+        await navigator.share(shareData);
+        return;
+      }
+
+      const link = document.createElement('a');
+      link.download = file.name;
+      link.href = URL.createObjectURL(blob);
+      link.click();
+      URL.revokeObjectURL(link.href);
+      window.open(`https://wa.me/?text=${whatsappText}`, '_blank', 'noopener,noreferrer');
+    } finally {
+      setSharing(false);
     }
   };
 
@@ -308,14 +349,14 @@ export function ThoughtOfTheDayModal({ onClose }: { onClose: () => void }) {
             >
               {downloading ? 'Preparing PNG...' : '⬇ Download Square PNG'}
             </button>
-            <a
-              href={`https://wa.me/?text=${whatsappText}`}
-              target="_blank"
-              rel="noopener noreferrer"
+            <button
+              type="button"
+              onClick={handleSharePng}
+              disabled={sharing}
               className="rounded-lg border border-white/25 bg-white/10 px-4 py-2 text-xs font-bold text-white transition hover:bg-white/20"
             >
-              Share on WhatsApp ↗
-            </a>
+              {sharing ? 'Preparing share...' : 'Share on WhatsApp ↗'}
+            </button>
           </div>
         </div>
       </div>
