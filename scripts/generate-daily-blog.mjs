@@ -48,6 +48,19 @@ const dailyPostSchema = {
 };
 
 async function groqCompletion(apiKey, payload) {
+  const choice = result.choices?.[0];
+const message = choice?.message;
+const content = message?.content;
+if (typeof content !== 'string' || !content.trim()) {
+  const shape = {
+    finish_reason: choice?.finish_reason,
+    message_keys: Object.keys(message || {}),
+    tool_call_types: message?.tool_calls?.map((call) => call.type) || [],
+    content_type: typeof content,
+  };
+  throw new Error(`Groq returned no text: ${JSON.stringify(shape)}`);
+}}
+return content.trim();
   const response = await fetch(GROQ_API_URL, {
     method: 'POST',
     headers: {
