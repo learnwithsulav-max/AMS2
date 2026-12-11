@@ -8,10 +8,10 @@ on:
 
 permissions:
   contents: write
-
 jobs:
   generate-blog:
     runs-on: ubuntu-latest
+    environment: production
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
