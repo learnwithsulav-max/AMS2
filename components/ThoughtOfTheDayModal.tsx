@@ -151,49 +151,49 @@ export function ThoughtOfTheDayModal({ onClose }: { onClose: () => void }) {
       ctx.stroke();
       ctx.restore();
 
-      ctx.drawImage(logo, size / 2 - 195, pad + 38, 74, 74);
+      ctx.drawImage(logo, size / 2 - 195, pad + 32, 74, 74);
 
       // Brand header text
       ctx.textAlign = 'left';
-      ctx.fillStyle = '#0A2E5C';
+      ctx.fillStyle = '#0B4F8A';
       ctx.font = '800 38px "Plus Jakarta Sans", Arial, sans-serif';
-      ctx.fillText('LearnWith', size / 2 - 108, pad + 76);
+      ctx.fillText('LearnWith', size / 2 - 108, pad + 70);
       const w1 = ctx.measureText('LearnWith').width;
-      ctx.fillStyle = '#C8922B';
-      ctx.fillText('Sulav', size / 2 - 108 + w1, pad + 76);
-      ctx.fillStyle = '#1E293B';
+      ctx.fillStyle = '#E8590C';
+      ctx.fillText('Sulav', size / 2 - 108 + w1, pad + 70);
+      ctx.fillStyle = '#1B2A3A';
       ctx.font = '600 22px "Plus Jakarta Sans", Arial, sans-serif';
-      ctx.fillText('Sulavs.com.np', size / 2 - 70, pad + 108);
+      ctx.fillText('Sulavs.com.np', size / 2 - 70, pad + 102);
       ctx.textAlign = 'center';
       ctx.fillStyle = '#475569';
       ctx.font = '600 18px "Plus Jakarta Sans", Arial, sans-serif';
-      ctx.fillText('info@sulavs.com.np', size / 2, pad + 137);
-      ctx.fillText('WhatsApp: +977 9857053594  ·  Call: 9847303594', size / 2, pad + 162);
+      ctx.fillText('info@sulavs.com.np', size / 2, pad + 134);
+      ctx.fillText('WhatsApp: +977 9857053594  ·  Call: 9847303594', size / 2, pad + 160);
 
-      // Heading
+      // Heading (clear gap below contact lines)
       ctx.textAlign = 'center';
-      ctx.fillStyle = '#0A2E5C';
-      ctx.font = '900 46px "Plus Jakarta Sans", Arial, sans-serif';
-      ctx.fillText('THOUGHT OF THE DAY', size / 2, pad + 184);
+      ctx.fillStyle = '#0B4F8A';
+      ctx.font = '900 44px "Plus Jakarta Sans", Arial, sans-serif';
+      ctx.fillText('THOUGHT OF THE DAY', size / 2, pad + 226);
 
-      // Decorative gold/navy accent line
+      // Decorative accent line
       const divGrad = ctx.createLinearGradient(size / 2 - 210, 0, size / 2 + 210, 0);
       divGrad.addColorStop(0, '#0B4F8A');
-      divGrad.addColorStop(0.5, '#D4A037');
+      divGrad.addColorStop(0.5, '#E8590C');
       divGrad.addColorStop(1, '#0B4F8A');
       ctx.strokeStyle = divGrad;
       ctx.lineWidth = 5;
       ctx.beginPath();
-      ctx.moveTo(size / 2 - 200, pad + 214);
-      ctx.bezierCurveTo(size / 2 - 70, pad + 194, size / 2 + 70, pad + 234, size / 2 + 200, pad + 214);
+      ctx.moveTo(size / 2 - 200, pad + 254);
+      ctx.bezierCurveTo(size / 2 - 70, pad + 236, size / 2 + 70, pad + 272, size / 2 + 200, pad + 254);
       ctx.stroke();
 
       // English quote and author
-      ctx.fillStyle = '#0F294A';
+      ctx.fillStyle = '#1B2A3A';
       const enText = `“${quote.en}”`;
       const enFit = fitTextLines(ctx, enText, cardW - 110, 32, 24, 'Georgia, "Times New Roman", serif');
       ctx.font = `700 ${enFit.fontSize}px Georgia, "Times New Roman", serif`;
-      let y = pad + 315;
+      let y = pad + 328;
       for (const line of enFit.lines) {
         ctx.fillText(line, size / 2, y);
         y += enFit.fontSize * 1.42;
