@@ -61,7 +61,7 @@ export function ContactPhone({ phone, name = 'Client', className, showText = tru
       <a
         href={`tel:${rawDigits}`}
         title={`Call ${name}`}
-        className="inline-flex items-center justify-center h-6 w-6 rounded-full bg-[#0B4F8A] hover:bg-[#073B68] text-white transition shadow-sm p-1"
+        className="inline-flex items-center justify-center h-6 w-6 rounded-full bg-[#0B4F8A] hover:bg-[#083C6A] text-white transition shadow-sm p-1"
         onClick={(e) => e.stopPropagation()}
       >
         <svg className="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">

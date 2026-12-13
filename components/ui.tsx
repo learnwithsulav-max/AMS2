@@ -5,7 +5,7 @@ export const cx = (...a: (string | false | undefined | null)[]) => a.filter(Bool
 
 const variants: Record<string, string> = {
   primary: 'bg-brand text-white hover:bg-navy-800',
-  orange: 'bg-[#E8590C] text-white hover:bg-[#d94c18]',
+  orange: 'bg-[#E8590C] text-white hover:bg-[#CF4E0A]',
   cta: 'border border-[#E8590C] bg-navy text-white hover:bg-navy-800 focus-visible:ring-2 focus-visible:ring-[#E8590C]',
   dark: 'bg-navy text-white hover:bg-slate-800',
   ghost: 'bg-white text-navy border border-slate-300 hover:bg-slate-50',

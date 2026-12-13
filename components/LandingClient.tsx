@@ -231,7 +231,7 @@ export function LandingClient({ insurerCount, stats, demoQuestions }: LandingCli
   return (
     <Shell site="root">
       {/* 1. HERO SECTION */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-[#073B68] via-[#0B4F8A] to-[#0E63AD] text-white">
+      <section className="relative overflow-hidden bg-gradient-to-br from-[#0B4F8A] to-[#083C6A] text-white">
         <div className="mx-auto max-w-5xl px-4 py-12 text-center sm:px-6 sm:py-16 lg:py-20">
           <Badge tone="orange" className="bg-[#E8590C]/20 text-orange-100 ring-1 ring-orange-300/40">
             {lang === 'ne'

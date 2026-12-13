@@ -129,7 +129,7 @@ export function Shell({ site, right, children }: { site: SiteKey; right?: ReactN
               href={BRAND.links.whatsapp}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-[44px] md:min-h-0 items-center rounded-full bg-[#E8590C] px-3.5 py-2 md:py-1.5 font-bold text-white shadow-sm transition hover:bg-[#d94c18] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              className="inline-flex min-h-[44px] md:min-h-0 items-center rounded-full bg-[#E8590C] px-3.5 py-2 md:py-1.5 font-bold text-white shadow-sm transition hover:bg-[#CF4E0A] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
               {lang === 'ne' ? 'WhatsApp समुदायमा जोडिनुहोस् →' : 'Join WhatsApp Community →'}
             </a>
