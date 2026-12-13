@@ -20,7 +20,7 @@ export function DailyThoughtCardElement({
         display: 'flex',
         flexDirection: 'column',
         padding: '48px',
-        background: 'linear-gradient(135deg, #072448 0%, #0B4F8A 55%, #061D3B 100%)',
+        background: 'linear-gradient(135deg, #0B4F8A 0%, #083C6A 100%)',
         fontFamily: '"Plus Jakarta Sans", "Noto Sans Devanagari", sans-serif',
       }}
     >
@@ -32,9 +32,9 @@ export function DailyThoughtCardElement({
           flexDirection: 'column',
           justifyContent: 'space-between',
           borderRadius: '34px',
-          border: '4px solid #D4A037',
+          border: '4px solid #0B4F8A',
           overflow: 'hidden',
-          background: 'linear-gradient(180deg, #FFFFFF 0%, #F4F7FB 47%, #1C4B7E 63%, #06264E 100%)',
+          background: 'linear-gradient(180deg, #FFFFFF 0%, #F4F8FC 47%, #0B4F8A 63%, #083C6A 100%)',
         }}
       >
         {/* Upper Light Section (Brand + English Quote) */}
@@ -51,9 +51,9 @@ export function DailyThoughtCardElement({
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={logoSrc} width={76} height={76} alt="LearnWithSulav" style={{ objectFit: 'contain' }} />
             <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start' }}>
-              <div style={{ display: 'flex', fontSize: '36px', fontWeight: 700, color: '#0A2E5C' }}>
+              <div style={{ display: 'flex', fontSize: '36px', fontWeight: 700, color: '#0B4F8A' }}>
                 <span>LearnWith</span>
-                <span style={{ color: '#C8922B' }}>Sulav</span>
+                <span style={{ color: '#E8590C' }}>Sulav</span>
               </div>
               <div style={{ fontSize: '20px', fontWeight: 700, color: '#475569' }}>
                 LearnWithSulav.com
@@ -67,7 +67,7 @@ export function DailyThoughtCardElement({
               fontSize: '46px',
               fontWeight: 700,
               letterSpacing: '2px',
-              color: '#0A2E5C',
+              color: '#0B4F8A',
             }}
           >
             THOUGHT OF THE DAY
@@ -79,7 +79,7 @@ export function DailyThoughtCardElement({
               width: '320px',
               height: '6px',
               borderRadius: '99px',
-              background: 'linear-gradient(90deg, #0B4F8A 0%, #D4A037 50%, #E8590C 100%)',
+              background: 'linear-gradient(90deg, #0B4F8A 0%, #E8590C 100%)',
             }}
           />
 
@@ -89,7 +89,7 @@ export function DailyThoughtCardElement({
               fontSize: '32px',
               fontWeight: 700,
               lineHeight: 1.45,
-              color: '#0F294A',
+              color: '#1B2A3A',
             }}
           >
             {`“${quote.en}” - ${quote.enAuthor}`}
@@ -106,9 +106,9 @@ export function DailyThoughtCardElement({
             gap: '20px',
           }}
         >
-          <div style={{ flex: 1, height: '2px', background: '#0A2E5C', opacity: 0.45 }} />
-          <div style={{ fontSize: '28px', color: '#0A2E5C', fontWeight: 700 }}>★</div>
-          <div style={{ flex: 1, height: '2px', background: '#0A2E5C', opacity: 0.45 }} />
+          <div style={{ flex: 1, height: '2px', background: '#0B4F8A', opacity: 0.45 }} />
+          <div style={{ fontSize: '28px', color: '#0B4F8A', fontWeight: 700 }}>★</div>
+          <div style={{ flex: 1, height: '2px', background: '#0B4F8A', opacity: 0.45 }} />
         </div>
 
         {/* Lower Navy Section (Nepali Quote + Founder) */}

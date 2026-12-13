@@ -123,23 +123,22 @@ export function ThoughtOfTheDayModal({ onClose }: { onClose: () => void }) {
       loadImage('/sulav-sapkota-photo.jpeg'),
     ]);
 
-      // Outer deep navy background
+      // Outer deep blue background (locked #0B4F8A -> #083C6A)
       const bgGrad = ctx.createLinearGradient(0, 0, size, size);
-      bgGrad.addColorStop(0, '#072448');
-      bgGrad.addColorStop(0.5, '#0A3B6E');
-      bgGrad.addColorStop(1, '#061D3B');
+      bgGrad.addColorStop(0, '#0B4F8A');
+      bgGrad.addColorStop(1, '#083C6A');
       ctx.fillStyle = bgGrad;
       ctx.fillRect(0, 0, size, size);
 
-      // Inner card with light-top to navy-bottom gradient
+      // Inner card with light-top to deep-blue-bottom
       const pad = 64;
       const cardW = size - pad * 2;
       const cardH = size - pad * 2;
       const cardGrad = ctx.createLinearGradient(0, pad, 0, pad + cardH);
       cardGrad.addColorStop(0, '#FFFFFF');
-      cardGrad.addColorStop(0.46, '#F4F7FB');
-      cardGrad.addColorStop(0.62, '#1A4B7F');
-      cardGrad.addColorStop(1, '#06264E');
+      cardGrad.addColorStop(0.46, '#F4F8FC');
+      cardGrad.addColorStop(0.62, '#0B4F8A');
+      cardGrad.addColorStop(1, '#083C6A');
 
       ctx.save();
       ctx.beginPath();
@@ -147,7 +146,7 @@ export function ThoughtOfTheDayModal({ onClose }: { onClose: () => void }) {
       ctx.fillStyle = cardGrad;
       ctx.fill();
       ctx.lineWidth = 4;
-      ctx.strokeStyle = '#D4A037';
+      ctx.strokeStyle = '#0B4F8A';
       ctx.stroke();
       ctx.restore();
 
@@ -212,7 +211,7 @@ export function ThoughtOfTheDayModal({ onClose }: { onClose: () => void }) {
       ctx.moveTo(size / 2 + 28, starY);
       ctx.lineTo(size - pad - 70, starY);
       ctx.stroke();
-      ctx.fillStyle = '#0A2E5C';
+      ctx.fillStyle = '#0B4F8A';
       ctx.font = '700 28px Arial, sans-serif';
       ctx.fillText('★', size / 2, starY + 10);
 
@@ -226,7 +225,7 @@ export function ThoughtOfTheDayModal({ onClose }: { onClose: () => void }) {
         ctx.fillText(line, size / 2, ny);
         ny += neFit.fontSize * 1.42;
       }
-      ctx.fillStyle = '#FDE68A';
+      ctx.fillStyle = '#E2E8F0';
       ctx.font = '600 22px "Noto Sans Devanagari", Arial, sans-serif';
       ctx.fillText(`— ${quote.neAuthor}।`, size / 2, ny + 4);
 
@@ -247,13 +246,13 @@ export function ThoughtOfTheDayModal({ onClose }: { onClose: () => void }) {
       ctx.clip();
       ctx.drawImage(founder, size / 2 - 146, pad + cardH - 136, 68, 68);
       ctx.restore();
-      ctx.strokeStyle = '#D4A037';
+      ctx.strokeStyle = '#E8590C';
       ctx.lineWidth = 3;
       ctx.beginPath();
       ctx.arc(size / 2 - 112, pad + cardH - 102, 35, 0, Math.PI * 2);
       ctx.stroke();
       ctx.textAlign = 'left';
-      ctx.fillStyle = '#FDE68A';
+      ctx.fillStyle = '#FFFFFF';
       ctx.font = '700 24px "Plus Jakarta Sans", Arial, sans-serif';
       ctx.fillText('Sulav Sapkota', size / 2 - 66, pad + cardH - 94);
       ctx.fillStyle = 'rgba(255,255,255,0.78)';
@@ -327,12 +326,12 @@ export function ThoughtOfTheDayModal({ onClose }: { onClose: () => void }) {
         className="relative w-full max-w-[520px]"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Outer blurred navy/library-inspired square frame */}
-        <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#072448] via-[#0B3C71] to-[#061D3B] p-4 shadow-2xl sm:p-6">
-          {/* Soft warm ambient glow */}
+        {/* Outer deep blue square frame */}
+        <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#0B4F8A] to-[#083C6A] p-4 shadow-2xl sm:p-6">
+          {/* Soft subtle glow */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -right-12 -top-12 h-44 w-44 rounded-full bg-[#D4A037]/25 blur-3xl"
+            className="pointer-events-none absolute -right-12 -top-12 h-44 w-44 rounded-full bg-[#0B4F8A]/35 blur-3xl"
           />
           <div
             aria-hidden="true"
@@ -344,17 +343,17 @@ export function ThoughtOfTheDayModal({ onClose }: { onClose: () => void }) {
             type="button"
             onClick={onClose}
             aria-label="Close Thought of the Day"
-            className="absolute right-3 top-3 z-20 flex h-9 w-9 items-center justify-center rounded-full bg-[#E8590C] text-xl font-extrabold text-white shadow-md ring-2 ring-white/85 transition hover:bg-[#d94d1a] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B4F8A] cursor-pointer"
+            className="absolute right-3 top-3 z-20 flex h-9 w-9 items-center justify-center rounded-full bg-[#E8590C] text-xl font-extrabold text-white shadow-md ring-2 ring-white/85 transition hover:bg-[#CF4E0A] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B4F8A] cursor-pointer"
           >
             ×
           </button>
 
-          {/* Gold-bordered inner card */}
+          {/* Brand-bordered inner card */}
           <div
-            className="relative overflow-hidden rounded-2xl border-2 border-[#D4A037]/85 shadow-inner"
+            className="relative overflow-hidden rounded-2xl border-2 border-[#0B4F8A] shadow-inner"
             style={{
               background:
-                'linear-gradient(180deg, #FFFFFF 0%, #F4F7FB 45%, #1E4D82 63%, #06264E 100%)',
+                'linear-gradient(180deg, #FFFFFF 0%, #F4F8FC 45%, #0B4F8A 63%, #083C6A 100%)',
             }}
           >
             {/* Upper Light Section */}
@@ -368,10 +367,10 @@ export function ThoughtOfTheDayModal({ onClose }: { onClose: () => void }) {
                   className="h-11 w-11 object-contain"
                 />
                 <div className="text-left leading-tight">
-                  <p className="text-xl font-extrabold tracking-tight text-[#0A2E5C]">
-                    LearnWith<span className="text-[#C8922B]">Sulav</span>
+                  <p className="text-xl font-extrabold tracking-tight text-[#0B4F8A]">
+                    LearnWith<span className="text-[#E8590C]">Sulav</span>
                   </p>
-                  <p className="text-xs font-bold text-slate-700">Sulavs.com.np</p>
+                  <p className="text-xs font-bold text-[#1B2A3A]">Sulavs.com.np</p>
                   <p className="mt-1 text-[10px] font-semibold text-slate-600">info@sulavs.com.np</p>
                   <p className="text-[10px] font-semibold text-slate-600">
                     WhatsApp: +977 9857053594 <span aria-hidden="true">·</span> Call: 9847303594
@@ -380,11 +379,11 @@ export function ThoughtOfTheDayModal({ onClose }: { onClose: () => void }) {
               </div>
 
               {/* Heading */}
-              <h2 className="mt-4 text-2xl font-black tracking-wide text-[#0A2E5C] sm:text-[1.7rem]">
+              <h2 className="mt-4 text-2xl font-black tracking-wide text-[#0B4F8A] sm:text-[1.7rem]">
                 THOUGHT OF THE DAY
               </h2>
 
-              {/* Wavy Navy & Gold SVG Divider */}
+              {/* Wavy Blue & Orange SVG Divider */}
               <div className="mx-auto mt-1.5 w-60">
                 <svg viewBox="0 0 260 22" className="h-5 w-full" aria-hidden="true">
                   <path
@@ -397,7 +396,7 @@ export function ThoughtOfTheDayModal({ onClose }: { onClose: () => void }) {
                   <path
                     d="M20 15 C 85 20, 140 2, 210 14 C 228 17, 242 13, 250 10"
                     fill="none"
-                    stroke="#D4A037"
+                    stroke="#E8590C"
                     strokeWidth="2.8"
                     strokeLinecap="round"
                   />
@@ -405,7 +404,7 @@ export function ThoughtOfTheDayModal({ onClose }: { onClose: () => void }) {
               </div>
 
               {/* English Quote */}
-              <p className="mt-4 font-serif text-base font-bold leading-relaxed text-[#0F294A] sm:text-lg">
+              <p className="mt-4 font-serif text-base font-bold leading-relaxed text-[#1B2A3A] sm:text-lg">
                 “{quote.en}”
               </p>
               <p className="mt-1 text-sm font-semibold text-slate-700">— {quote.enAuthor}</p>
@@ -413,19 +412,19 @@ export function ThoughtOfTheDayModal({ onClose }: { onClose: () => void }) {
 
             {/* Middle Star Divider */}
             <div className="relative flex items-center justify-center px-8 py-1">
-              <div className="h-[1.5px] flex-1 bg-gradient-to-r from-transparent via-[#0A2E5C]/50 to-[#0A2E5C]/80" />
-              <span className="mx-3 text-base font-bold text-[#0A2E5C]" aria-hidden="true">
+              <div className="h-[1.5px] flex-1 bg-gradient-to-r from-transparent via-[#0B4F8A]/50 to-[#0B4F8A]/80" />
+              <span className="mx-3 text-base font-bold text-[#0B4F8A]" aria-hidden="true">
                 ★
               </span>
-              <div className="h-[1.5px] flex-1 bg-gradient-to-l from-transparent via-[#0A2E5C]/50 to-[#0A2E5C]/80" />
+              <div className="h-[1.5px] flex-1 bg-gradient-to-l from-transparent via-[#0B4F8A]/50 to-[#0B4F8A]/80" />
             </div>
 
-            {/* Lower Rich Navy Section (Nepali Translation) */}
+            {/* Lower Rich Deep Blue Section (Nepali Translation) */}
             <div className="px-6 pt-5 pb-6 text-center text-white sm:px-8">
               <p className="text-lg font-bold leading-relaxed tracking-wide text-white drop-shadow-xs sm:text-xl">
                 “{quote.ne}”
               </p>
-              <p className="mt-1 text-sm font-semibold text-amber-200">— {quote.neAuthor}।</p>
+              <p className="mt-1 text-sm font-semibold text-slate-200">— {quote.neAuthor}।</p>
               <p className="mt-3 inline-flex items-center justify-center gap-1.5 text-[11px] font-medium text-blue-200/90">
                 <NepalFlagIcon className="inline-block h-3.5 w-3" />
                 <span>{bs.formattedBsNe}</span>
