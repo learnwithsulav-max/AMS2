@@ -37,19 +37,40 @@ const BS_CALENDAR_DATA: Record<number, number[]> = {
 
 // Anchor reference: 2081 Baisakh 1 = 2024 April 13
 const ANCHOR_BS_YEAR = 2081;
-const ANCHOR_AD_DATE = new Date(2024, 3, 13); // month is 0-indexed: 3 = April
+const ANCHOR_AD_UTC = Date.UTC(2024, 3, 13);
 
-export function getNepalDateKey(inputDate: Date = new Date()): string {
-  const parts = new Intl.DateTimeFormat('en-CA', {
+const WEEKDAY_MAP: Record<string, number> = {
+  Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6,
+};
+
+export function getKathmanduDateParts(inputDate: Date = new Date()) {
+  const parts = new Intl.DateTimeFormat('en-US', {
     timeZone: 'Asia/Kathmandu',
     year: 'numeric',
     month: '2-digit',
     day: '2-digit',
+    weekday: 'short',
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+    hourCycle: 'h23',
   }).formatToParts(inputDate);
-  const year = parts.find((part) => part.type === 'year')?.value || '2000';
-  const month = parts.find((part) => part.type === 'month')?.value || '01';
-  const day = parts.find((part) => part.type === 'day')?.value || '01';
-  return `${year}-${month}-${day}`;
+
+  const get = (type: string) => parts.find((p) => p.type === type)?.value || '';
+  return {
+    year: Number(get('year')) || inputDate.getUTCFullYear(),
+    month: Number(get('month')) || 1,
+    day: Number(get('day')) || 1,
+    weekday: WEEKDAY_MAP[get('weekday')] ?? inputDate.getUTCDay(),
+    hour: Number(get('hour')) % 24,
+    minute: get('minute').padStart(2, '0'),
+    second: get('second').padStart(2, '0'),
+  };
+}
+
+export function getNepalDateKey(inputDate: Date = new Date()): string {
+  const { year, month, day } = getKathmanduDateParts(inputDate);
+  return `${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
 }
 
 export interface BsDate {
@@ -64,15 +85,11 @@ export interface BsDate {
 }
 
 export function adToBs(inputDate?: Date | string): BsDate {
-  const dateKey = typeof inputDate === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(inputDate)
-    ? inputDate
-    : getNepalDateKey(inputDate instanceof Date ? inputDate : undefined);
-  const [year, month, day] = dateKey.split('-').map(Number);
-  const ad = new Date(year, month - 1, day);
-  const utcAd = new Date(ad.getFullYear(), ad.getMonth(), ad.getDate());
-  const utcAnchor = new Date(ANCHOR_AD_DATE.getFullYear(), ANCHOR_AD_DATE.getMonth(), ANCHOR_AD_DATE.getDate());
+  const ad = inputDate ? new Date(inputDate) : new Date();
+  const ktm = getKathmanduDateParts(ad);
+  const utcAd = Date.UTC(ktm.year, ktm.month - 1, ktm.day);
 
-  let diffDays = Math.round((utcAd.getTime() - utcAnchor.getTime()) / (1000 * 60 * 60 * 24));
+  let diffDays = Math.round((utcAd - ANCHOR_AD_UTC) / (1000 * 60 * 60 * 24));
 
   let currentYear = ANCHOR_BS_YEAR;
   let currentMonth = 0; // 0-indexed month
@@ -117,7 +134,7 @@ export function adToBs(inputDate?: Date | string): BsDate {
 
   const monthIdx = currentMonth;
   const month1Idx = currentMonth + 1;
-  const dayNameNe = NEPALI_DAYS_NE[ad.getDay()];
+  const dayNameNe = NEPALI_DAYS_NE[ktm.weekday];
   const formattedBs = `${currentYear}-${String(month1Idx).padStart(2, '0')}-${String(currentDay).padStart(2, '0')}`;
   const formattedBsNe = `${toNepaliNumber(currentYear)} ${NEPALI_MONTHS_NE[monthIdx]} ${toNepaliNumber(currentDay)}, ${dayNameNe}`;
 
@@ -166,8 +183,8 @@ export function bsToAd(year: number, month: number, day: number): Date {
     totalDays += (targetDay - 1);
   }
 
-  const res = new Date(ANCHOR_AD_DATE);
-  res.setDate(res.getDate() + totalDays);
+  const res = new Date(ANCHOR_AD_UTC);
+  res.setUTCDate(res.getUTCDate() + totalDays);
   return res;
 }
 
@@ -207,7 +224,7 @@ export interface NepalGreeting {
 }
 
 export function getTodayGreeting(adDate?: Date): NepalGreeting {
-  const bs = adToBs(getNepalDateKey(adDate));
+  const bs = adToBs(adDate);
   const m = bs.month; // 1 to 12
   const d = bs.day;
 
@@ -302,14 +319,8 @@ export function getTodayGreeting(adDate?: Date): NepalGreeting {
     };
   }
 
-  // Daily professional & inspiring greeting for Learn With Sulav agents
-  const hour = Number(
-    new Intl.DateTimeFormat('en-US', {
-      timeZone: 'Asia/Kathmandu',
-      hour: 'numeric',
-      hour12: false,
-    }).format(adDate ?? new Date())
-  );
+  // Daily professional & inspiring greeting for Learn With Sulav agents (Nepal Time)
+  const hour = getKathmanduDateParts(adDate || new Date()).hour;
   const timeGreeting = hour < 12 ? 'शुभ बिहानी' : hour < 17 ? 'शुभ दिउँसो' : 'शुभ साँझ';
 
   return {
@@ -444,10 +455,8 @@ export interface TodayPanchanga {
 }
 
 export function getTodayPanchanga(inputDate?: Date): TodayPanchanga {
-  const dateKey = getNepalDateKey(inputDate);
-  const [year, month, day] = dateKey.split('-').map(Number);
-  const ad = new Date(year, month - 1, day);
-  const bs = adToBs(dateKey);
+  const ad = inputDate ? new Date(inputDate) : new Date();
+  const bs = adToBs(ad);
 
   // Julian centuries from J2000.0 at 06:00 UTC (~11:45 NST)
   const utcNoon = Date.UTC(ad.getFullYear(), ad.getMonth(), ad.getDate(), 6, 0, 0);
@@ -552,17 +561,7 @@ export function getTodayPanchanga(inputDate?: Date): TodayPanchanga {
 }
 
 export function formatNepaliRealtimeClock(inputDate: Date = new Date()): string {
-  const parts = new Intl.DateTimeFormat('en-US', {
-    timeZone: 'Asia/Kathmandu',
-    hour: 'numeric',
-    minute: '2-digit',
-    second: '2-digit',
-    hour12: false,
-  }).formatToParts(inputDate);
-
-  const rawHour = Number(parts.find((p) => p.type === 'hour')?.value ?? '0') % 24;
-  const minute = parts.find((p) => p.type === 'minute')?.value ?? '00';
-  const second = parts.find((p) => p.type === 'second')?.value ?? '00';
+  const { hour: rawHour, minute, second } = getKathmanduDateParts(inputDate);
 
   const period =
     rawHour >= 4 && rawHour < 12

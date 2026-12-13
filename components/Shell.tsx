@@ -4,7 +4,7 @@ import { Logo } from './Logo';
 import { cx } from './ui';
 import { LangToggle, useI18n } from '@/lib/i18n';
 import { BRAND, siteUrl, type SiteKey } from '@/lib/brand';
-import { adToBs, formatNepaliRealtimeClock, getNepalDateKey, getTodayGreeting, getTodayPanchanga } from '@/lib/nepali-date';
+import { adToBs, formatNepaliRealtimeClock, getTodayGreeting, getTodayPanchanga } from '@/lib/nepali-date';
 import { getTodayThought } from '@/lib/thought-of-the-day';
 import { TodayDetailsModal } from './TodayDetailsModal';
 import { ThoughtOfTheDayModal } from './ThoughtOfTheDayModal';
@@ -33,25 +33,23 @@ export function Shell({ site, right, children }: { site: SiteKey; right?: ReactN
   const [greeting, setGreeting] = useState<any>(null);
   const [panchanga, setPanchanga] = useState<any>(null);
   const [liveClock, setLiveClock] = useState<string>('');
-  const [footerYear, setFooterYear] = useState<number>(() => new Date().getFullYear());
 
   useEffect(() => {
     if (site !== 'root') document.title = `${TITLES[site]} | ${BRAND.name}`;
-    const updateNepalTime = () => {
-      const now = new Date();
-      const dateKey = getNepalDateKey(now);
-      setBsDate(adToBs(dateKey));
-      setGreeting(getTodayGreeting(now));
-      setPanchanga(getTodayPanchanga(now));
-      setLiveClock(formatNepaliRealtimeClock(now));
-      setFooterYear(Number(dateKey.slice(0, 4)));
-    };
-    updateNepalTime();
+    const now = new Date();
+    setBsDate(adToBs(now));
+    setGreeting(getTodayGreeting(now));
+    setPanchanga(getTodayPanchanga(now));
+    setLiveClock(formatNepaliRealtimeClock(now));
     const timer = setInterval(() => {
-      updateNepalTime();
+      setLiveClock(formatNepaliRealtimeClock(new Date()));
     }, 1000);
     return () => clearInterval(timer);
   }, [site]);
+
+  useEffect(() => {
+    document.documentElement.lang = lang;
+  }, [lang]);
 
   useEffect(() => {
     if (site === 'admin') return;
@@ -90,18 +88,18 @@ export function Shell({ site, right, children }: { site: SiteKey; right?: ReactN
             <button
               type="button"
               onClick={() => setShowTodayModal(true)}
-              className="inline-flex items-center gap-1.5 rounded bg-black/25 px-2.5 py-0.5 text-[11px] font-bold transition hover:bg-black/35 cursor-pointer"
+              className="hidden md:inline-flex items-center gap-1.5 rounded bg-black/25 px-2.5 py-0.5 text-[11px] font-bold transition hover:bg-black/35 cursor-pointer"
               title={lang === 'ne' ? 'आजको पञ्चाङ्ग र विवरण हेर्नुहोस्' : 'View Today Panchanga & Details'}
             >
               <span className="inline-flex items-center gap-1.5">
                 <NepalFlagIcon className="inline-block h-3.5 w-3" />
                 <span>{bsDate.formattedBsNe}</span>
               </span>
-              {panchanga?.tithiNe && <span className="hidden sm:inline text-orange-200">· {panchanga.tithiNe}</span>}
+              {panchanga?.tithiNe && <span className="text-orange-200">· {panchanga.tithiNe}</span>}
             </button>
             {liveClock && (
               <span
-                className="inline-flex items-center gap-1 rounded bg-white/15 px-2.5 py-0.5 text-[11px] font-bold tabular-nums"
+                className="hidden md:inline-flex items-center gap-1 rounded bg-white/15 px-2.5 py-0.5 text-[11px] font-bold tabular-nums"
                 aria-label="Live Nepal Time"
               >
                 🕒 {liveClock}
@@ -115,31 +113,31 @@ export function Shell({ site, right, children }: { site: SiteKey; right?: ReactN
             <button
               type="button"
               onClick={() => setShowTodayModal(true)}
-              className="rounded-full bg-white/20 px-2.5 py-0.5 text-[11px] font-bold text-white transition hover:bg-white/30 cursor-pointer"
+              className="hidden md:inline-flex rounded-full bg-white/20 px-2.5 py-0.5 text-[11px] font-bold text-white transition hover:bg-white/30 cursor-pointer"
             >
               {lang === 'ne' ? 'आजको विवरण ▾' : "Today's Details ▾"}
             </button>
             <button
               type="button"
               onClick={() => setShowThoughtModal(true)}
-              className="rounded-full bg-amber-400/25 px-2.5 py-0.5 text-[11px] font-bold text-amber-100 ring-1 ring-amber-300/40 transition hover:bg-amber-400/35 cursor-pointer"
+              className="hidden md:inline-flex rounded-full bg-amber-400/25 px-2.5 py-0.5 text-[11px] font-bold text-amber-100 ring-1 ring-amber-300/40 transition hover:bg-amber-400/35 cursor-pointer"
             >
               {lang === 'ne' ? '✨ आजको विचार' : '✨ Thought of the Day'}
             </button>
-            <span className="hidden sm:inline text-white/70">|</span>
+            <span className="hidden md:inline text-white/70">|</span>
             <a
               href={BRAND.links.whatsapp}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center rounded-full bg-[#F15A24] px-3 py-1.5 font-bold text-white shadow-sm transition hover:bg-[#d94c18] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              className="inline-flex min-h-[44px] md:min-h-0 items-center rounded-full bg-[#F15A24] px-3.5 py-2 md:py-1.5 font-bold text-white shadow-sm transition hover:bg-[#d94c18] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
-              Join WhatsApp Community →
+              {lang === 'ne' ? 'WhatsApp समुदायमा जोडिनुहोस् →' : 'Join WhatsApp Community →'}
             </a>
           </div>
           <button
             type="button"
             onClick={() => setShowNotification(false)}
-            className="rounded px-2 py-1 text-base leading-none text-white hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            className="inline-flex min-h-[44px] min-w-[44px] md:min-h-0 md:min-w-0 items-center justify-center rounded px-2 py-1 text-base leading-none text-white hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             title="Dismiss notification"
             aria-label="Dismiss announcement"
           >
@@ -206,18 +204,15 @@ export function Shell({ site, right, children }: { site: SiteKey; right?: ReactN
       {showTodayModal && <TodayDetailsModal onClose={() => setShowTodayModal(false)} />}
       {showThoughtModal && <ThoughtOfTheDayModal onClose={() => setShowThoughtModal(false)} />}
 
-      <footer className="border-t border-slate-200 bg-white px-4 py-5 text-center text-xs text-slate-600">
-        <p>{BRAND.trustBadge}</p>
-        {site === 'root' && <nav aria-label="Legal and contact" className="mt-3 flex flex-wrap justify-center gap-x-5 gap-y-2">
-          <a className="underline underline-offset-2 hover:text-navy focus-visible:outline-2" href="/privacy">Privacy</a>
-          <a className="underline underline-offset-2 hover:text-navy focus-visible:outline-2" href="/terms">Terms</a>
-          <a className="underline underline-offset-2 hover:text-navy focus-visible:outline-2" href="/#contact">Contact</a>
+      <footer className="border-t border-slate-200 bg-white px-4 py-6 text-center text-xs text-slate-600">
+        {site === 'root' && <nav aria-label="Legal and contact" className="mb-3 flex flex-wrap justify-center gap-x-5 gap-y-2">
+          <a className="min-h-11 inline-flex items-center underline underline-offset-2 hover:text-navy focus-visible:outline-2" href="/blog">{lang === 'ne' ? 'ब्लग' : 'Blog'}</a>
+          <a className="min-h-11 inline-flex items-center underline underline-offset-2 hover:text-navy focus-visible:outline-2" href="/privacy">Privacy</a>
+          <a className="min-h-11 inline-flex items-center underline underline-offset-2 hover:text-navy focus-visible:outline-2" href="/terms">Terms</a>
+          <a className="min-h-11 inline-flex items-center underline underline-offset-2 hover:text-navy focus-visible:outline-2" href="/#contact">Contact</a>
         </nav>}
-        <p className="mt-1">
-          © {footerYear} {BRAND.name}.{' '}
-          <a className="underline" href={siteUrl('admin')} suppressHydrationWarning>
-            Admin
-          </a>
+        <p className="text-xs text-slate-600">
+          {BRAND.trustBadge} · © {new Date().getFullYear()} {BRAND.name}
         </p>
       </footer>
     </div>

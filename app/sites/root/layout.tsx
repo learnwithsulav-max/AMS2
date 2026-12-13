@@ -7,7 +7,14 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: 'Learn With Sulav | Insurance Tools & Exam Practice',
   description: 'Practical workspace tools for insurance agents in Nepal, plus timed licensing exam practice for students.',
-  alternates: { canonical: '/' },
+  alternates: {
+    canonical: '/',
+    languages: {
+      en: '/',
+      ne: '/?lang=ne',
+      'x-default': '/',
+    },
+  },
   openGraph: {
     type: 'website',
     url: siteUrl,

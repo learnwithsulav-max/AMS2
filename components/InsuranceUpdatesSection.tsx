@@ -53,7 +53,18 @@ export function InsuranceUpdatesSection({
 
   const todayPost = recentPosts[0];
   const pastPosts = recentPosts.slice(1);
-  const visibleNews = compact ? news.slice(0, 4) : news.slice(0, 6);
+  const thirtyDaysAgo = Date.now() - 30 * 86400000;
+  const freshNews = news.filter((item) => {
+    if (item.isFallback) return true;
+    const ms = new Date(item.publishedAt).getTime();
+    return !Number.isFinite(ms) || ms >= thirtyDaysAgo;
+  });
+  const isLiveRecent = freshNews.some((item) => {
+    if (item.isFallback) return false;
+    const ms = new Date(item.publishedAt).getTime();
+    return Number.isFinite(ms) && Date.now() - ms <= 48 * 3600000;
+  });
+  const visibleNews = compact ? freshNews.slice(0, 4) : freshNews.slice(0, 6);
 
   return (
     <section
@@ -157,7 +168,7 @@ export function InsuranceUpdatesSection({
                   : 'Latest headlines from Nepal insurance & financial portals'}
               </p>
             </div>
-            <Badge tone="green">Live</Badge>
+            {isLiveRecent && <Badge tone="green">Live</Badge>}
           </div>
 
           <div className="mt-3 flex-1 divide-y divide-slate-100">

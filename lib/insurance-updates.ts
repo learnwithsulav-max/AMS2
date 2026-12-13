@@ -280,9 +280,12 @@ export async function fetchLiveInsuranceNews(): Promise<InsuranceNewsItem[]> {
     })
   );
 
-  // Deduplicate by title and sort newest first
+  const thirtyDaysAgo = Date.now() - 30 * 86400000;
+  // Deduplicate by title, filter out items older than 30 days, and sort newest first
   const seen = new Set<string>();
   const unique = results.filter((item) => {
+    const pubMs = new Date(item.publishedAt).getTime();
+    if (Number.isFinite(pubMs) && pubMs < thirtyDaysAgo) return false;
     const key = item.title.toLowerCase();
     if (seen.has(key)) return false;
     seen.add(key);

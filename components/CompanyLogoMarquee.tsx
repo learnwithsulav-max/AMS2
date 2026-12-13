@@ -175,13 +175,18 @@ export function CompanyLogoMarquee() {
         </div>
       ) : (
         <div className="mx-auto max-w-7xl px-4">
-          <div className="flex max-h-60 flex-wrap gap-2.5 overflow-y-auto py-1">
+          <div className="flex gap-3 overflow-x-auto py-1">
             {filtered.map((company) => (
               <CompanyCard key={company.id} company={company} lang={lang} />
             ))}
           </div>
         </div>
       )}
+      <p className="mx-auto mt-3 max-w-7xl px-4 text-xs text-slate-500">
+        {lang === 'ne'
+          ? 'लोगोहरू सन्दर्भका लागि मात्र देखाइएका हुन्। Learn With Sulav यी कम्पनीहरूसँग आबद्ध वा समर्थित छैन।'
+          : 'Logos shown for reference only. Learn With Sulav is not affiliated with or endorsed by these companies.'}
+      </p>
     </section>
   );
 }

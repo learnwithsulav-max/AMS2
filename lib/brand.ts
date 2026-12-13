@@ -29,6 +29,12 @@ export const BRAND = {
   },
 };
 
+// Placeholder ETA — owner should confirm typical manual/gateway approval window
+export const PAYMENT_APPROVAL_ETA = {
+  en: 'typically within 15–30 minutes',
+  ne: 'सामान्यतया १५–३० मिनेटभित्र',
+};
+
 // Exam rules. Change here and both the portal and the grader follow.
 export const EXAM = {
   total: 50, // questions drawn at random from the bank
