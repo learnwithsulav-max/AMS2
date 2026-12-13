@@ -245,8 +245,8 @@ export function Leaderboard({ uid, userPolicies = [] }: LeaderboardProps) {
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <div className="flex items-center gap-2">
-              <span className="flex h-2 w-2 rounded-full bg-[#F15A24]" />
-              <h2 className="text-xl font-extrabold text-[#0A4F8A]">Agency Leaderboard</h2>
+              <span className="flex h-2 w-2 rounded-full bg-[#E8590C]" />
+              <h2 className="text-xl font-extrabold text-[#0B4F8A]">Agency Leaderboard</h2>
             </div>
             <p className="mt-1 text-sm text-slate-600">
               Rankings of top-performing advisors by weighted premium and issued policy count.
@@ -274,7 +274,7 @@ export function Leaderboard({ uid, userPolicies = [] }: LeaderboardProps) {
                 onClick={() => setMetric('weighted')}
                 className={cx(
                   'rounded-md px-3 py-1.5 text-xs font-semibold whitespace-nowrap transition',
-                  metric === 'weighted' ? 'bg-[#0A4F8A] text-white shadow-sm' : 'text-slate-600 hover:text-slate-900'
+                  metric === 'weighted' ? 'bg-[#0B4F8A] text-white shadow-sm' : 'text-slate-600 hover:text-slate-900'
                 )}
               >
                 Weighted Premium
@@ -284,7 +284,7 @@ export function Leaderboard({ uid, userPolicies = [] }: LeaderboardProps) {
                 onClick={() => setMetric('policies')}
                 className={cx(
                   'rounded-md px-3 py-1.5 text-xs font-semibold whitespace-nowrap transition',
-                  metric === 'policies' ? 'bg-[#0A4F8A] text-white shadow-sm' : 'text-slate-600 hover:text-slate-900'
+                  metric === 'policies' ? 'bg-[#0B4F8A] text-white shadow-sm' : 'text-slate-600 hover:text-slate-900'
                 )}
               >
                 Policy Count
@@ -301,7 +301,7 @@ export function Leaderboard({ uid, userPolicies = [] }: LeaderboardProps) {
                 onClick={() => setScope('network')}
                 className={cx(
                   'rounded-md px-3 py-1.5 text-xs font-semibold whitespace-nowrap transition',
-                  scope === 'network' ? 'bg-[#F15A24] text-white shadow-sm' : 'text-slate-600 hover:text-slate-900'
+                  scope === 'network' ? 'bg-[#E8590C] text-white shadow-sm' : 'text-slate-600 hover:text-slate-900'
                 )}
               >
                 Agency Network
@@ -311,7 +311,7 @@ export function Leaderboard({ uid, userPolicies = [] }: LeaderboardProps) {
                 onClick={() => setScope('team')}
                 className={cx(
                   'rounded-md px-3 py-1.5 text-xs font-semibold whitespace-nowrap transition',
-                  scope === 'team' ? 'bg-[#F15A24] text-white shadow-sm' : 'text-slate-600 hover:text-slate-900'
+                  scope === 'team' ? 'bg-[#E8590C] text-white shadow-sm' : 'text-slate-600 hover:text-slate-900'
                 )}
               >
                 My Team Hierarchy
@@ -352,7 +352,7 @@ export function Leaderboard({ uid, userPolicies = [] }: LeaderboardProps) {
             placeholder="Search advisor by name or branch..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="w-full rounded-lg border border-slate-200 bg-slate-50/50 px-3.5 py-2 text-sm text-slate-800 placeholder-slate-400 focus:border-[#0A4F8A] focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#0A4F8A]"
+            className="w-full rounded-lg border border-slate-200 bg-slate-50/50 px-3.5 py-2 text-sm text-slate-800 placeholder-slate-400 focus:border-[#0B4F8A] focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#0B4F8A]"
           />
         </div>
       </Card>
@@ -373,7 +373,7 @@ export function Leaderboard({ uid, userPolicies = [] }: LeaderboardProps) {
 
         <Card className="p-4">
           <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Weighted Production</p>
-          <p className="mt-1 text-2xl font-extrabold tabular-nums text-[#0A4F8A]">
+          <p className="mt-1 text-2xl font-extrabold tabular-nums text-[#0B4F8A]">
             {npr(summary?.totalWeightedPremium ?? 0)}
           </p>
           <p className="mt-1 text-xs text-slate-500">Formula-adjusted volume</p>
@@ -381,7 +381,7 @@ export function Leaderboard({ uid, userPolicies = [] }: LeaderboardProps) {
 
         <Card className="p-4">
           <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Your Position</p>
-          <p className="mt-1 text-2xl font-extrabold tabular-nums text-[#F15A24]">
+          <p className="mt-1 text-2xl font-extrabold tabular-nums text-[#E8590C]">
             {currentUser ? `#${currentUser.rank}` : 'Not Ranked'}
           </p>
           <p className="mt-1 text-xs text-slate-500">
@@ -405,7 +405,7 @@ export function Leaderboard({ uid, userPolicies = [] }: LeaderboardProps) {
               : 'border-orange-300 bg-orange-50/40 text-orange-900';
 
             const badgeBg = isFirst
-              ? 'bg-[#F15A24] text-white'
+              ? 'bg-[#E8590C] text-white'
               : isSecond
               ? 'bg-slate-700 text-white'
               : 'bg-amber-700 text-white';
@@ -432,7 +432,7 @@ export function Leaderboard({ uid, userPolicies = [] }: LeaderboardProps) {
                     <h3 className="mt-2 text-base font-bold text-slate-900">
                       {agent.name}
                       {agent.isCurrentUser && (
-                        <span className="ml-2 text-xs font-semibold text-[#F15A24]">(You)</span>
+                        <span className="ml-2 text-xs font-semibold text-[#E8590C]">(You)</span>
                       )}
                     </h3>
                     <p className="text-xs text-slate-600">{agent.branch}</p>
@@ -441,7 +441,7 @@ export function Leaderboard({ uid, userPolicies = [] }: LeaderboardProps) {
                     <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
                       {metric === 'weighted' ? 'Weighted' : 'Policies'}
                     </p>
-                    <p className="text-lg font-black tabular-nums text-[#0A4F8A]">
+                    <p className="text-lg font-black tabular-nums text-[#0B4F8A]">
                       {metric === 'weighted' ? npr(agent.weightedPremium) : `${agent.policiesCount} policies`}
                     </p>
                   </div>
@@ -455,7 +455,7 @@ export function Leaderboard({ uid, userPolicies = [] }: LeaderboardProps) {
                   </div>
                   <div className="mt-1 h-2 w-full overflow-hidden rounded-full bg-slate-200">
                     <div
-                      className={cx('h-full transition-all duration-500', isFirst ? 'bg-[#F15A24]' : 'bg-[#0A4F8A]')}
+                      className={cx('h-full transition-all duration-500', isFirst ? 'bg-[#E8590C]' : 'bg-[#0B4F8A]')}
                       style={{ width: `${pct}%` }}
                     />
                   </div>
@@ -532,7 +532,7 @@ export function Leaderboard({ uid, userPolicies = [] }: LeaderboardProps) {
                         className={cx(
                           'inline-flex h-6 w-6 items-center justify-center rounded-full text-xs font-bold tabular-nums',
                           isTop1
-                            ? 'bg-[#F15A24] text-white'
+                            ? 'bg-[#E8590C] text-white'
                             : isTop2
                             ? 'bg-slate-700 text-white'
                             : isTop3
@@ -550,7 +550,7 @@ export function Leaderboard({ uid, userPolicies = [] }: LeaderboardProps) {
                         <div className="flex items-center gap-2">
                           <span className="font-bold text-slate-900">{agent.name}</span>
                           {agent.isCurrentUser && (
-                            <span className="rounded bg-[#0A4F8A] px-1.5 py-0.5 text-[10px] font-bold text-white uppercase tracking-wider">
+                            <span className="rounded bg-[#0B4F8A] px-1.5 py-0.5 text-[10px] font-bold text-white uppercase tracking-wider">
                               You
                             </span>
                           )}
@@ -571,7 +571,7 @@ export function Leaderboard({ uid, userPolicies = [] }: LeaderboardProps) {
                           <div
                             className={cx(
                               'h-full rounded-full transition-all duration-300',
-                              isTop1 ? 'bg-[#F15A24]' : 'bg-[#0A4F8A]'
+                              isTop1 ? 'bg-[#E8590C]' : 'bg-[#0B4F8A]'
                             )}
                             style={{ width: `${Math.max(4, pct)}%` }}
                           />
@@ -583,7 +583,7 @@ export function Leaderboard({ uid, userPolicies = [] }: LeaderboardProps) {
                     </td>
 
                     {/* Weighted Premium */}
-                    <td className="px-4 py-3.5 text-right font-black tabular-nums text-[#0A4F8A]">
+                    <td className="px-4 py-3.5 text-right font-black tabular-nums text-[#0B4F8A]">
                       {npr(agent.weightedPremium)}
                     </td>
 

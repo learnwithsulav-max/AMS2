@@ -14,10 +14,10 @@
 ## 2. Color Palette & Usage Rules
 | Color Role | Hex Code | Usage Rules |
 | :--- | :--- | :--- |
-| **Primary Brand Blue** | `#0A4F8A` | Main headers, navigation bars, primary buttons, borders, and dominant corporate elements. |
-| **Accent Orange** | `#F15A24` | Call-to-Action (CTA) buttons, highlight badges, active states, pricing highlights, and notification icons. |
-| **Background Neutral** | `#F7FAFC` | Page body background, cards background, and subtle separation layers. |
-| **Text Primary** | `#2D3748` | Main paragraph text, headings, and data table content. |
+| **Primary Brand Blue** | `#0B4F8A` | Main headers, navigation bars, primary buttons, borders, and dominant corporate elements. |
+| **Accent Orange** | `#E8590C` | Call-to-Action (CTA) buttons, highlight badges, active states, pricing highlights, and notification icons. |
+| **Background Neutral** | `#F4F8FC` | Page body background, cards background, and subtle separation layers. |
+| **Text Primary** | `#1B2A3A` | Main paragraph text, headings, and data table content. |
 
 ---
 
@@ -38,4 +38,4 @@ For the Exam Practice Hub (`exam.sulavs.com.np`), you must always include the in
 ## 5. UI Component Rules
 - **Watermark Standard:** Uploaded payment vouchers must automatically display the official "Learn With Sulav" logo watermark.
 - **Data Masking:** Sensitive client data (such as phone numbers in lists) must be masked (e.g., `9841****89`) with an interactive toggle eye.
-- **Card & Banner Generators:** When generating agent festival banners or vCards, always include the primary blue header (`#0A4F8A`), accent orange highlights (`#F15A24`), agent photo/name, and contact details.
+- **Card & Banner Generators:** When generating agent festival banners or vCards, always include the primary blue header (`#0B4F8A`), accent orange highlights (`#E8590C`), agent photo/name, and contact details.

@@ -157,7 +157,7 @@ export default function Agency() {
                 ? `Agency ${subscription.plan} · active through ${new Date(subscription.period_ends_at).toLocaleDateString()}`
                 : 'No active agency package. Choose a plan to unlock full access.'}
             </span>
-            <a href="/billing" className={`shrink-0 rounded-lg px-3 py-2 font-bold transition ${subscriptionLoaded && !paidActive && profile.role !== 'admin' ? 'bg-[#F15A24] text-white hover:bg-[#d94c1d]' : 'text-[#F15A24] underline'}`}>
+            <a href="/billing" className={`shrink-0 rounded-lg px-3 py-2 font-bold transition ${subscriptionLoaded && !paidActive && profile.role !== 'admin' ? 'bg-[#E8590C] text-white hover:bg-[#d94c1d]' : 'text-[#E8590C] underline'}`}>
               {subscriptionLoaded && !paidActive && profile.role !== 'admin' ? 'Pay Now' : 'Subscription & Billing'}
             </a>
           </div>

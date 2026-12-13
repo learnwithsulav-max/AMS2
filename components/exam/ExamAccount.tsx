@@ -163,7 +163,7 @@ export function ExamAccount() {
 
   return (
     <Card className="mx-auto max-w-xl p-6 sm:p-8">
-      <h1 className="text-2xl font-black text-[#0A4F8A]">
+      <h1 className="text-2xl font-black text-[#0B4F8A]">
         Learn With Sulav · Exam Portal
       </h1>
       <p className="mt-1 text-sm text-slate-600">
@@ -178,7 +178,7 @@ export function ExamAccount() {
           type="button"
           onClick={() => { setMode('login'); setAuthMethod('password'); setMessage(''); }}
           className={`rounded-lg py-2 text-sm font-bold transition cursor-pointer ${
-            mode === 'login' ? 'bg-white text-[#0A4F8A] shadow-xs' : 'text-slate-600 hover:text-slate-900'
+            mode === 'login' ? 'bg-white text-[#0B4F8A] shadow-xs' : 'text-slate-600 hover:text-slate-900'
           }`}
         >
           Log in
@@ -187,7 +187,7 @@ export function ExamAccount() {
           type="button"
           onClick={() => { setMode('register'); setAuthMethod('password'); setMessage(''); }}
           className={`rounded-lg py-2 text-sm font-bold transition cursor-pointer ${
-            mode === 'register' ? 'bg-white text-[#0A4F8A] shadow-xs' : 'text-slate-600 hover:text-slate-900'
+            mode === 'register' ? 'bg-white text-[#0B4F8A] shadow-xs' : 'text-slate-600 hover:text-slate-900'
           }`}
         >
           Register
@@ -209,7 +209,7 @@ export function ExamAccount() {
                 setMessage('');
               }}
               className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
-                authMethod === method ? 'bg-[#0A4F8A] text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                authMethod === method ? 'bg-[#0B4F8A] text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
               }`}
             >
               {label}
@@ -251,7 +251,7 @@ export function ExamAccount() {
             <button
               type="button"
               onClick={() => { setForgotMode(true); setMessage(''); }}
-              className="text-xs font-bold text-[#0A4F8A] underline cursor-pointer"
+              className="text-xs font-bold text-[#0B4F8A] underline cursor-pointer"
             >
               Forgot Password?
             </button>
@@ -261,7 +261,7 @@ export function ExamAccount() {
       {mode === 'login' && authMethod === 'password' && forgotMode && (
         <form onSubmit={handleForgotPassword} className="mt-5 grid gap-4 rounded-xl border border-slate-200 bg-slate-50 p-4">
           <div className="flex items-center justify-between">
-            <h2 className="text-base font-extrabold text-[#0A4F8A]">Reset your password</h2>
+            <h2 className="text-base font-extrabold text-[#0B4F8A]">Reset your password</h2>
             <button type="button" onClick={() => { setForgotMode(false); setMessage(''); }} className="text-xs font-bold text-slate-600 underline cursor-pointer">
               Back to Log in
             </button>
@@ -283,7 +283,7 @@ export function ExamAccount() {
       )}
       <button
         type="button"
-        className="mt-4 text-sm font-semibold text-[#0A4F8A] underline"
+        className="mt-4 text-sm font-semibold text-[#0B4F8A] underline"
         onClick={() => {
           setMode(mode === 'register' ? 'login' : 'register');
           setAuthMethod('password');

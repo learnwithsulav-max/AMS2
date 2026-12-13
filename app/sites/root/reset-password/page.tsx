@@ -62,10 +62,10 @@ export default function ResetPasswordPage() {
             <div className="mt-4 space-y-4">
               <p className="text-sm text-emerald-700 font-medium">Your password has been updated.</p>
               <div className="flex flex-wrap gap-2">
-                <a className="inline-flex rounded-lg bg-[#0A4F8A] px-4 py-2 text-sm font-semibold text-white" href={siteUrl('agency')}>
+                <a className="inline-flex rounded-lg bg-[#0B4F8A] px-4 py-2 text-sm font-semibold text-white" href={siteUrl('agency')}>
                   Open Agency Portal
                 </a>
-                <a className="inline-flex rounded-lg bg-[#F15A24] px-4 py-2 text-sm font-semibold text-white" href={siteUrl('exam')}>
+                <a className="inline-flex rounded-lg bg-[#E8590C] px-4 py-2 text-sm font-semibold text-white" href={siteUrl('exam')}>
                   Open Exam Portal
                 </a>
                 <a className="inline-flex rounded-lg border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-700" href={siteUrl('root')}>

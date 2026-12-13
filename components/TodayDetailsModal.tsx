@@ -70,7 +70,7 @@ export function TodayDetailsModal({ onClose }: { onClose: () => void }) {
         onClick={(e) => e.stopPropagation()}
       >
         {/* Hamro Patro-inspired Header */}
-        <div className="bg-gradient-to-r from-[#0A4F8A] via-[#0d5fa6] to-[#134e85] px-6 py-5 text-white">
+        <div className="bg-gradient-to-r from-[#0B4F8A] via-[#0d5fa6] to-[#134e85] px-6 py-5 text-white">
           <div className="flex items-start justify-between gap-4">
             <div>
               <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-blue-100">
@@ -101,7 +101,7 @@ export function TodayDetailsModal({ onClose }: { onClose: () => void }) {
             <span className="inline-flex items-center gap-1.5 rounded-full bg-black/20 px-3 py-1 font-semibold">
               🌤️ {weather ? `${toNepaliNumber(weather.temp)}°C · ${weather.label} (काठमाडौँ)` : 'काठमाडौँ, नेपाल'}
             </span>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F15A24] px-3 py-1 font-bold text-white">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#E8590C] px-3 py-1 font-bold text-white">
               {greeting.badge}
             </span>
           </div>
@@ -111,7 +111,7 @@ export function TodayDetailsModal({ onClose }: { onClose: () => void }) {
           {/* Today's Parva / Special Observance */}
           {panchanga.parvaList.length > 0 && (
             <div className="rounded-xl border border-orange-200 bg-orange-50/80 p-3.5">
-              <p className="text-xs font-bold uppercase tracking-wide text-[#F15A24]">
+              <p className="text-xs font-bold uppercase tracking-wide text-[#E8590C]">
                 {lang === 'ne' ? 'आजको पर्व / विशेष दिवस' : "Today's Parva / Observance"}
               </p>
               <div className="mt-1.5 flex flex-wrap gap-2">
@@ -157,7 +157,7 @@ export function TodayDetailsModal({ onClose }: { onClose: () => void }) {
               <p className="mt-0.5 text-xs text-emerald-800">{panchanga.dinPhal}</p>
             </div>
             <div className="rounded-xl border border-blue-200 bg-blue-50/70 p-3.5">
-              <p className="text-xs font-bold text-[#0A4F8A]">आजको बीमा सन्देश (Agent Motivation)</p>
+              <p className="text-xs font-bold text-[#0B4F8A]">आजको बीमा सन्देश (Agent Motivation)</p>
               <p className="mt-1 text-xs leading-relaxed text-slate-700">{greeting.message}</p>
             </div>
           </div>

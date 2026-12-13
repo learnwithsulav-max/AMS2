@@ -12,7 +12,7 @@ export function BlogPostClient({ post }: { post: BlogPost }) {
 
   return (
     <Shell site="root">
-      <div className="border-b border-slate-200 bg-[#0A4F8A] text-white">
+      <div className="border-b border-slate-200 bg-[#0B4F8A] text-white">
         <div className="mx-auto flex max-w-4xl flex-wrap items-center justify-between gap-3 px-4 py-5">
           <a href="/blog" className="text-sm font-bold text-blue-100 hover:text-white hover:underline">
             ← {lang === 'ne' ? 'सबै ब्लग लेखहरू' : 'All Blog Articles'}
@@ -32,7 +32,7 @@ export function BlogPostClient({ post }: { post: BlogPost }) {
               {post.nepaliDate} · {post.date}
             </span>
           </div>
-          <h1 className="mt-3 text-3xl font-extrabold leading-tight text-[#0A4F8A] sm:text-4xl">
+          <h1 className="mt-3 text-3xl font-extrabold leading-tight text-[#0B4F8A] sm:text-4xl">
             {content.headline}
           </h1>
           <p className="mt-3 text-lg leading-relaxed text-slate-600">
@@ -51,7 +51,7 @@ export function BlogPostClient({ post }: { post: BlogPost }) {
           </div>
         )}
 
-        <Card className="border-slate-200 bg-white p-6 sm:p-8 space-y-5 text-base leading-relaxed text-[#2D3748]">
+        <Card className="border-slate-200 bg-white p-6 sm:p-8 space-y-5 text-base leading-relaxed text-[#1B2A3A]">
           {content.body.map((paragraph, idx) => (
             <p key={idx}>{paragraph}</p>
           ))}
@@ -67,20 +67,20 @@ export function BlogPostClient({ post }: { post: BlogPost }) {
         </Card>
 
         {/* Shareable Branded Blog Poster */}
-        <Card className="border-[#0A4F8A]/25 bg-slate-50 p-5 sm:p-6">
+        <Card className="border-[#0B4F8A]/25 bg-slate-50 p-5 sm:p-6">
           <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
             <div>
-              <p className="text-xs font-bold uppercase tracking-wider text-[#F15A24]">
+              <p className="text-xs font-bold uppercase tracking-wider text-[#E8590C]">
                 {lang === 'ne' ? 'साझा गर्न मिल्ने पोस्टर' : 'Shareable Blog Poster'}
               </p>
-              <h2 className="text-lg font-extrabold text-[#0A4F8A]">
+              <h2 className="text-lg font-extrabold text-[#0B4F8A]">
                 {lang === 'ne' ? 'Facebook / WhatsApp मा सेयर गर्न पोस्टर डाउनलोड गर्नुहोस्' : 'Download Official Learn With Sulav Poster'}
               </h2>
             </div>
             <a
               href={`/api/blog-poster?slug=${encodeURIComponent(post.slug)}&lang=${lang}`}
               download={`${post.slug}-${lang}-poster.png`}
-              className="rounded-lg bg-[#F15A24] px-4 py-2 text-xs font-extrabold text-white shadow-xs transition hover:bg-[#d94d1a]"
+              className="rounded-lg bg-[#E8590C] px-4 py-2 text-xs font-extrabold text-white shadow-xs transition hover:bg-[#d94d1a]"
             >
               ⬇ {lang === 'ne' ? 'पोस्टर डाउनलोड (PNG)' : 'Download Poster (PNG)'}
             </a>
@@ -95,7 +95,7 @@ export function BlogPostClient({ post }: { post: BlogPost }) {
 
         {content.faqs?.length > 0 && (
           <section aria-label="Frequently Asked Questions">
-            <h2 className="text-2xl font-extrabold text-[#0A4F8A]">
+            <h2 className="text-2xl font-extrabold text-[#0B4F8A]">
               {lang === 'ne' ? 'प्रायः सोधिने प्रश्नहरू (FAQs)' : 'Frequently Asked Questions'}
             </h2>
             <div className="mt-4 divide-y divide-slate-200 rounded-xl border border-slate-200 bg-white px-5">
@@ -104,10 +104,10 @@ export function BlogPostClient({ post }: { post: BlogPost }) {
                   <summary className="cursor-pointer list-none font-bold text-slate-900 marker:hidden">
                     <span className="flex items-center justify-between gap-4">
                       {item.q}
-                      <span aria-hidden="true" className="text-lg text-[#F15A24] group-open:rotate-45">+</span>
+                      <span aria-hidden="true" className="text-lg text-[#E8590C] group-open:rotate-45">+</span>
                     </span>
                   </summary>
-                  <p className="mt-2 text-sm leading-relaxed text-[#2D3748]">{item.a}</p>
+                  <p className="mt-2 text-sm leading-relaxed text-[#1B2A3A]">{item.a}</p>
                 </details>
               ))}
             </div>
@@ -115,19 +115,19 @@ export function BlogPostClient({ post }: { post: BlogPost }) {
         )}
 
         <div className="grid gap-4 sm:grid-cols-2">
-          <Card className="border-blue-200 bg-[#0A4F8A] p-5 text-white">
+          <Card className="border-blue-200 bg-[#0B4F8A] p-5 text-white">
             <p className="font-extrabold">
               {lang === 'ne' ? 'एजेन्सी पोर्टल' : 'Agency Portal'}
             </p>
             <p className="mt-1 text-xs text-blue-100">
               {lang === 'ne' ? 'लिड, पोलिसी र नवीकरण व्यवस्थापन।' : 'Leads, policy tracking & renewal reminders.'}
             </p>
-            <LinkBtn href={siteUrl('agency')} variant="cta" className="mt-3 bg-[#F15A24] hover:bg-[#d94d1a]">
+            <LinkBtn href={siteUrl('agency')} variant="cta" className="mt-3 bg-[#E8590C] hover:bg-[#d94d1a]">
               {lang === 'ne' ? '७-दिने निःशुल्क परीक्षण →' : 'Start Free Trial →'}
             </LinkBtn>
           </Card>
           <Card className="border-orange-200 bg-orange-50/70 p-5">
-            <p className="font-extrabold text-[#0A4F8A]">
+            <p className="font-extrabold text-[#0B4F8A]">
               {lang === 'ne' ? 'परीक्षा अभ्यास पोर्टल' : 'Exam Practice Hub'}
             </p>
             <p className="mt-1 text-xs text-slate-600">

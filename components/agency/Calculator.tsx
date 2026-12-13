@@ -206,8 +206,8 @@ export function Calculator({ uid }: { uid: string }) {
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-5 border-b pb-4">
           <div>
             <div className="flex items-center gap-2">
-              <span className="flex h-2 w-2 rounded-full bg-[#F15A24]" />
-              <h2 className="text-xl font-bold text-[#0A4F8A]">Official Client Quotation Generator</h2>
+              <span className="flex h-2 w-2 rounded-full bg-[#E8590C]" />
+              <h2 className="text-xl font-bold text-[#0B4F8A]">Official Client Quotation Generator</h2>
             </div>
             <p className="mt-1 text-sm text-slate-600">
               Generate and download formal client quotations stamped with the verified Learn With Sulav logo seal.
@@ -234,7 +234,7 @@ export function Calculator({ uid }: { uid: string }) {
             <CompanySelectRow company={quoteData.company}>
               <select
                 id="quote-company"
-                className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:border-[#0A4F8A] focus:outline-none"
+                className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:border-[#0B4F8A] focus:outline-none"
                 value={quoteData.company}
                 onChange={(e) => setQuoteData({ ...quoteData, company: e.target.value })}
               >
@@ -280,7 +280,7 @@ export function Calculator({ uid }: { uid: string }) {
             <Card key={k} className="p-5">
               <h3 className="font-bold text-slate-900">{name} ({k})</h3>
               <p className="mt-1 text-sm text-slate-600">Weighted premium {npr(r.totalWeighted)}</p>
-              <p className="mt-3 text-3xl font-black text-[#0A4F8A] tabular-nums">{npr(r.totalCredit)}</p>
+              <p className="mt-3 text-3xl font-black text-[#0B4F8A] tabular-nums">{npr(r.totalCredit)}</p>
               <p className="text-xs text-slate-500">Qualifying credit after layer credit rates</p>
               <table className="mt-4 w-full text-sm">
                 <thead className="text-left text-slate-500 border-b">
@@ -325,7 +325,7 @@ export function Calculator({ uid }: { uid: string }) {
                 <td className="py-1.5 font-medium">{a.name}</td>
                 <td>{a.layer}</td>
                 <td className="tabular-nums">{npr(a.raw)}</td>
-                <td className="tabular-nums font-bold text-[#0A4F8A]">{npr(a.w)}</td>
+                <td className="tabular-nums font-bold text-[#0B4F8A]">{npr(a.w)}</td>
               </tr>
             ))}
             {!rows.length && (
@@ -353,8 +353,8 @@ export function Calculator({ uid }: { uid: string }) {
           </Field>
           <Field label="Term (Years)" type="number" value={sim.term_years} onChange={(e: any) => setSim({ ...sim, term_years: e.target.value })} />
           <div className="self-end text-sm rounded-lg bg-slate-50 p-3 border">
-            <p>Weightage Count: <b className="text-[#0A4F8A]">{weightPct(sim.premium_mode, Number(sim.term_years)) * 100}%</b></p>
-            <p>Weighted Premium: <b className="text-[#F15A24]">{npr(weighted(sim))}</b></p>
+            <p>Weightage Count: <b className="text-[#0B4F8A]">{weightPct(sim.premium_mode, Number(sim.term_years)) * 100}%</b></p>
+            <p>Weighted Premium: <b className="text-[#E8590C]">{npr(weighted(sim))}</b></p>
           </div>
         </div>
       </Card>

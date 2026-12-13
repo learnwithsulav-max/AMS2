@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+    <rect width="1920" height="1080" fill="#0B4F8A" />
+    
+    
+      <g transform="translate(880,190) scale(2.4)">
+    <path d="M32 6 L52 12 C53.5 12.4 54 13.6 54 15.2 V31.5 C54 44.2 44.6 53.5 32 58 C19.4 53.5 10 44.2 10 31.5 V15.2 C10 13.6 10.5 12.4 12 12 Z" fill="#FFFFFF" />
+    <path d="M21 24.5 L29.5 14.5 L34.5 20.5 L38 16.5 L44 24.5 Z" fill="#E8590C" />
+    <path d="M17 28.5 C21.5 27.5 26.8 28.5 30.8 30.8 V45.2 C26.8 43 21.5 42 17 43 Z" fill="#0B4F8A" />
+    <path d="M47 28.5 C42.5 27.5 37.2 28.5 33.2 30.8 V45.2 C37.2 43 42.5 42 47 43 Z" fill="#0B4F8A" />
+  </g>
+      <text x="960" y="460" text-anchor="middle" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="68" font-weight="800" fill="#FFFFFF">Thank You · धन्यवाद!</text>
+      <text x="960" y="540" text-anchor="middle" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="28" fill="#CBD5E1">support@sulavs.com.np  ·  [PHONE NUMBER]  ·  sulavs.com.np</text>
+      <rect x="760" y="610" width="400" height="68" rx="12" fill="#E8590C" />
+      <text x="960" y="654" text-anchor="middle" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="24" font-weight="800" fill="#FFFFFF">Questions? Let's Connect →</text>
+    
+    <line x1="96" y1="992" x2="1824" y2="992" stroke="#FFFFFF" stroke-opacity="0.2" />
+    <text x="96" y="1032" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="18" font-weight="700" fill="#CBD5E1">Learn With Sulav · sulavs.com.np · Thank You &amp; Contact</text>
+    <text x="1824" y="1032" text-anchor="end" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="18" font-weight="700" fill="#FFFFFF">Slide 10</text>
+  </svg>

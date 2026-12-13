@@ -76,11 +76,11 @@ export function MarketingKit({ profile, url }: { profile: MarketingProfile; url:
     photo: HTMLImageElement | null,
     logo: HTMLImageElement | null
   ) {
-    // Card surface (#F7FAFC)
+    // Card surface (#F4F8FC)
     pdf.setFillColor(247, 250, 252);
     pdf.rect(x, y, 86, 54, 'F');
 
-    // Header band (#0A4F8A) + thin accent strip (#F15A24)
+    // Header band (#0B4F8A) + thin accent strip (#E8590C)
     pdf.setFillColor(10, 79, 138);
     pdf.rect(x, y, 86, 12.5, 'F');
     pdf.setFillColor(241, 90, 36);
@@ -120,7 +120,7 @@ export function MarketingKit({ profile, url }: { profile: MarketingProfile; url:
       pdf.text(initials || 'IA', x + 12.5, y + 30.2, { align: 'center' });
     }
 
-    // Advisor Details (#2D3748 ink)
+    // Advisor Details (#1B2A3A ink)
     const infoX = x + 24;
     const infoMaxW = 38;
     let cursorY = y + 20.5;
@@ -172,7 +172,7 @@ export function MarketingKit({ profile, url }: { profile: MarketingProfile; url:
     pdf.setFontSize(4.2);
     pdf.text('SCAN PROFILE', x + 73.25, y + 38.2, { align: 'center' });
 
-    // Bottom Footer Bar (#0A4F8A with white trustBadge text)
+    // Bottom Footer Bar (#0B4F8A with white trustBadge text)
     pdf.setFillColor(10, 79, 138);
     pdf.rect(x, y + 48, 86, 6, 'F');
     pdf.setTextColor(255, 255, 255);
@@ -180,7 +180,7 @@ export function MarketingKit({ profile, url }: { profile: MarketingProfile; url:
     pdf.setFontSize(4.6);
     pdf.text(BRAND.trustBadge, x + 43, y + 51.8, { align: 'center', maxWidth: 80 });
 
-    // Subtle Card Border (#0A4F8A)
+    // Subtle Card Border (#0B4F8A)
     pdf.setDrawColor(10, 79, 138);
     pdf.setLineWidth(0.35);
     pdf.rect(x, y, 86, 54, 'S');
@@ -246,15 +246,15 @@ export function MarketingKit({ profile, url }: { profile: MarketingProfile; url:
     if (!ctx) return;
 
     // Background
-    ctx.fillStyle = '#F7FAFC';
+    ctx.fillStyle = '#F4F8FC';
     ctx.fillRect(0, 0, 1200, 630);
 
     // Top Bar Navy
-    ctx.fillStyle = '#0A4F8A';
+    ctx.fillStyle = '#0B4F8A';
     ctx.fillRect(0, 0, 1200, 140);
 
     // Gold separator stripe
-    ctx.fillStyle = '#F15A24';
+    ctx.fillStyle = '#E8590C';
     ctx.fillRect(0, 140, 1200, 12);
 
     // Official Logo on Header
@@ -272,15 +272,15 @@ export function MarketingKit({ profile, url }: { profile: MarketingProfile; url:
     }
 
     // Occasion / Greeting Date Tag
-    ctx.fillStyle = '#F15A24';
+    ctx.fillStyle = '#E8590C';
     ctx.fillRect(72, 180, 10, 240);
 
-    ctx.fillStyle = '#0A4F8A';
+    ctx.fillStyle = '#0B4F8A';
     ctx.font = 'bold 22px sans-serif';
     ctx.fillText(`${bsToday.formattedBsNe} · ${todayGreeting.occasion}`, 96, 210);
 
     // Main Dynamic Greeting Title
-    ctx.fillStyle = '#2D3748';
+    ctx.fillStyle = '#1B2A3A';
     ctx.font = 'bold 44px sans-serif';
     ctx.fillText(customGreetingTitle || todayGreeting.title, 96, 270, 700);
 
@@ -290,18 +290,18 @@ export function MarketingKit({ profile, url }: { profile: MarketingProfile; url:
     ctx.fillText(customGreetingMsg || todayGreeting.message, 96, 330, 680);
 
     // Advisor Info Block
-    ctx.fillStyle = '#0A4F8A';
+    ctx.fillStyle = '#0B4F8A';
     ctx.font = 'bold 34px sans-serif';
     ctx.fillText(profile.name || 'Your Certified Insurance Advisor', 96, 420, 680);
 
-    ctx.fillStyle = '#2D3748';
+    ctx.fillStyle = '#1B2A3A';
     ctx.font = '22px sans-serif';
     if (profile.branch) ctx.fillText(`Branch: ${profile.branch}`, 96, 460);
     if (profile.phone) ctx.fillText(`Mobile: ${profile.phone}`, 96, 495);
     if (profile.email) ctx.fillText(`Email: ${profile.email}`, 96, 530, 680);
 
     // Bottom gold stripe & trust badge
-    ctx.fillStyle = '#F15A24';
+    ctx.fillStyle = '#E8590C';
     ctx.fillRect(72, 575, 1056, 4);
     ctx.fillStyle = '#718096';
     ctx.font = '16px sans-serif';
@@ -322,7 +322,7 @@ export function MarketingKit({ profile, url }: { profile: MarketingProfile; url:
       ctx.beginPath();
       ctx.arc(960, 360, 154, 0, Math.PI * 2);
       ctx.lineWidth = 8;
-      ctx.strokeStyle = '#F15A24';
+      ctx.strokeStyle = '#E8590C';
       ctx.stroke();
     }
 
@@ -335,12 +335,12 @@ export function MarketingKit({ profile, url }: { profile: MarketingProfile; url:
   return (
     <Card className="grid gap-6 p-6">
       <div>
-        <h2 className="text-xl font-bold text-[#0A4F8A]">Advisor Marketing & Branding Kit</h2>
+        <h2 className="text-xl font-bold text-[#0B4F8A]">Advisor Marketing & Branding Kit</h2>
         <p className="mt-1 text-sm text-slate-600">
           Generate branded ID cards, vCard contacts, NFC links, and real-time Nepali festival & daily greeting banners with official Learn With Sulav branding.
         </p>
         {!profile.avatar_url && (
-          <p className="mt-2 text-sm font-semibold text-[#F15A24]">
+          <p className="mt-2 text-sm font-semibold text-[#E8590C]">
             Note: Upload your advisor photo in Profile to automatically embed it in all marketing materials.
           </p>
         )}
@@ -349,7 +349,7 @@ export function MarketingKit({ profile, url }: { profile: MarketingProfile; url:
       {/* Dynamic Festival / Daily Greeting Setup */}
       <div className="rounded-xl border border-orange-200 bg-orange-50/60 p-5">
         <div className="flex items-center gap-2 mb-2">
-          <span className="rounded bg-[#F15A24] px-2 py-0.5 text-xs font-bold text-white uppercase">
+          <span className="rounded bg-[#E8590C] px-2 py-0.5 text-xs font-bold text-white uppercase">
             {todayGreeting.badge}
           </span>
           <span className="text-xs font-medium text-slate-600">
@@ -416,7 +416,7 @@ export function MarketingKit({ profile, url }: { profile: MarketingProfile; url:
           <h3 className="font-bold text-slate-900">WhatsApp Commission Estimate</h3>
           <Field label="Premium Basis (NPR)" type="number" min="0" value={commission.premium} onChange={(e: any) => setCommission({ ...commission, premium: e.target.value })} />
           <Field label="Illustrative Commission Rate (%)" type="number" min="0" max="100" step="0.01" value={commission.rate} onChange={(e: any) => setCommission({ ...commission, rate: e.target.value })} />
-          <p className="text-sm font-semibold text-[#0A4F8A]">
+          <p className="text-sm font-semibold text-[#0B4F8A]">
             Gross Estimate: NPR {((Number(commission.premium || 0) * Number(commission.rate || 0)) / 100).toLocaleString()}
           </p>
           <Btn variant="ghost" onClick={shareCommission}>Share Estimate on WhatsApp</Btn>

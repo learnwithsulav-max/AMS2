@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="1000" height="1000">
+      <rect width="1000" height="1000" fill="#F4F8FC" />
+      <rect x="270" y="140" width="460" height="660" rx="20" fill="#0B4F8A" />
+      <rect x="670" y="140" width="18" height="660" fill="#E8590C" />
+      <g transform="translate(436,310) scale(2)">
+    <path d="M32 6 L52 12 C53.5 12.4 54 13.6 54 15.2 V31.5 C54 44.2 44.6 53.5 32 58 C19.4 53.5 10 44.2 10 31.5 V15.2 C10 13.6 10.5 12.4 12 12 Z" fill="#FFFFFF" />
+    <path d="M21 24.5 L29.5 14.5 L34.5 20.5 L38 16.5 L44 24.5 Z" fill="#E8590C" />
+    <path d="M17 28.5 C21.5 27.5 26.8 28.5 30.8 30.8 V45.2 C26.8 43 21.5 42 17 43 Z" fill="#0B4F8A" />
+    <path d="M47 28.5 C42.5 27.5 37.2 28.5 33.2 30.8 V45.2 C37.2 43 42.5 42 47 43 Z" fill="#0B4F8A" />
+  </g>
+      <text x="500" y="490" text-anchor="middle" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="28" font-weight="800" fill="#FFFFFF">Learn With Sulav</text>
+      <text x="500" y="920" text-anchor="middle" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="24" font-weight="800" fill="#0B4F8A">A5 HARDCOVER DIARY MOCKUP</text>
+    </svg>

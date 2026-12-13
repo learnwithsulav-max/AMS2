@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" width="1080" height="1350">
+  <rect width="1080" height="1350" fill="#F4F8FC" />
+  <rect x="0" y="0" width="1080" height="290" fill="#0B4F8A" />
+  <g transform="translate(80,76) scale(1.6)">
+    <path d="M32 6 L52 12 C53.5 12.4 54 13.6 54 15.2 V31.5 C54 44.2 44.6 53.5 32 58 C19.4 53.5 10 44.2 10 31.5 V15.2 C10 13.6 10.5 12.4 12 12 Z" fill="#FFFFFF" />
+    <path d="M21 24.5 L29.5 14.5 L34.5 20.5 L38 16.5 L44 24.5 Z" fill="#E8590C" />
+    <path d="M17 28.5 C21.5 27.5 26.8 28.5 30.8 30.8 V45.2 C26.8 43 21.5 42 17 43 Z" fill="#0B4F8A" />
+    <path d="M47 28.5 C42.5 27.5 37.2 28.5 33.2 30.8 V45.2 C37.2 43 42.5 42 47 43 Z" fill="#0B4F8A" />
+  </g>
+  <text x="206" y="132" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="38" font-weight="800" fill="#FFFFFF">Learn With Sulav</text>
+  <text x="206" y="172" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="18" font-weight="700" fill="#E8590C">DIGITAL ADVISOR PROFILE CARD</text>
+
+  <rect x="70" y="220" width="940" height="1040" rx="24" fill="#FFFFFF" stroke="#CBD5E1" />
+  <rect x="390" y="280" width="300" height="300" rx="20" fill="#F4F8FC" stroke="#0B4F8A" stroke-width="4" />
+  <text x="540" y="440" text-anchor="middle" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="22" font-weight="700" fill="#64748B">[ADVISOR PHOTO]</text>
+
+  <text x="540" y="655" text-anchor="middle" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="44" font-weight="800" fill="#0B4F8A">[ADVISOR FULL NAME]</text>
+  <text x="540" y="708" text-anchor="middle" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="24" font-weight="700" fill="#E8590C">[INSURANCE ADVISOR · CITY, NEPAL]</text>
+  <text x="540" y="766" text-anchor="middle" font-family="'Noto Sans Devanagari', 'Nirmala UI', sans-serif" font-size="26" font-weight="600" fill="#1B2A3A">[नेपाली नाम · बीमा सल्लाहकार]</text>
+
+  <text x="540" y="850" text-anchor="middle" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="24" fill="#1B2A3A">Phone / WhatsApp: [PHONE NUMBER]</text>
+  <text x="540" y="894" text-anchor="middle" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="22" fill="#1B2A3A">Public Profile: sulavs.com.np/a/[SLUG]</text>
+  <g transform="translate(455,945)">
+    <rect width="170" height="170" rx="8" fill="#FFFFFF" stroke="#0B4F8A" stroke-width="2" />
+    <rect x="8" y="8" width="47.6" height="47.6" fill="#0B4F8A" />
+    <rect x="114.4" y="8" width="47.6" height="47.6" fill="#0B4F8A" />
+    <rect x="8" y="114.4" width="47.6" height="47.6" fill="#0B4F8A" />
+    <rect x="71.39999999999999" y="71.39999999999999" width="27.2" height="27.2" fill="#E8590C" />
+    <text x="85" y="184" text-anchor="middle" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="10" font-weight="700" fill="#1B2A3A">SCAN PROFILE</text>
+  </g>
+  <text x="540" y="1210" text-anchor="middle" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="14" fill="#64748B">Powered by Learn With Sulav · Independent Platform · Not affiliated with NIA</text>
+</svg>

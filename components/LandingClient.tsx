@@ -231,9 +231,9 @@ export function LandingClient({ insurerCount, stats, demoQuestions }: LandingCli
   return (
     <Shell site="root">
       {/* 1. HERO SECTION */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-[#073B68] via-[#0A4F8A] to-[#0E63AD] text-white">
+      <section className="relative overflow-hidden bg-gradient-to-br from-[#073B68] via-[#0B4F8A] to-[#0E63AD] text-white">
         <div className="mx-auto max-w-5xl px-4 py-12 text-center sm:px-6 sm:py-16 lg:py-20">
-          <Badge tone="orange" className="bg-[#F15A24]/20 text-orange-100 ring-1 ring-orange-300/40">
+          <Badge tone="orange" className="bg-[#E8590C]/20 text-orange-100 ring-1 ring-orange-300/40">
             {lang === 'ne'
               ? 'नेपालका बीमा अभिकर्ता र लाइसेन्स परीक्षार्थीका लागि'
               : 'BUILT FOR NEPAL INSURANCE AGENTS & EXAM CANDIDATES'}
@@ -298,7 +298,7 @@ export function LandingClient({ insurerCount, stats, demoQuestions }: LandingCli
           <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-center gap-6 px-4 sm:gap-12 sm:px-6">
             {socialItems.map((item) => (
               <div key={item.label} className="text-center">
-                <div className="text-xl font-extrabold text-[#0A4F8A] sm:text-2xl">{item.value}</div>
+                <div className="text-xl font-extrabold text-[#0B4F8A] sm:text-2xl">{item.value}</div>
                 <div className="text-sm font-medium text-slate-600">{item.label}</div>
               </div>
             ))}
@@ -313,13 +313,13 @@ export function LandingClient({ insurerCount, stats, demoQuestions }: LandingCli
             <Badge tone="orange">
               {lang === 'ne' ? 'एजेन्सी पोर्टलका फाइदा' : 'FOR INSURANCE AGENTS'}
             </Badge>
-            <h2 className="mt-3 text-2xl font-bold text-[#0A4F8A]">
+            <h2 className="mt-3 text-2xl font-bold text-[#0B4F8A]">
               {lang === 'ne' ? 'अभिकर्ताको समय बचाउने सरल प्रणाली' : 'Manage your agency without scattered files'}
             </h2>
             <ul className="mt-5 space-y-4">
               {agencyBenefits.map((b) => (
                 <li key={b.title} className="flex gap-3">
-                  <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#F15A24]/15 text-sm font-bold text-[#F15A24]">
+                  <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#E8590C]/15 text-sm font-bold text-[#E8590C]">
                     ✓
                   </span>
                   <div>
@@ -335,7 +335,7 @@ export function LandingClient({ insurerCount, stats, demoQuestions }: LandingCli
             <Badge tone="green">
               {lang === 'ne' ? 'परीक्षा अभ्यास हबका फाइदा' : 'FOR EXAM CANDIDATES'}
             </Badge>
-            <h2 className="mt-3 text-2xl font-bold text-[#0A4F8A]">
+            <h2 className="mt-3 text-2xl font-bold text-[#0B4F8A]">
               {lang === 'ne' ? 'आत्मविश्वासका साथ लाइसेन्स परीक्षाको तयारी' : 'Practise smart for your licensing exam'}
             </h2>
             <ul className="mt-5 space-y-4">
@@ -359,7 +359,7 @@ export function LandingClient({ insurerCount, stats, demoQuestions }: LandingCli
       <section id="pricing" className="border-y border-slate-200 bg-white py-12 sm:py-16">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="text-center">
-            <h2 className="text-2xl font-extrabold text-[#0A4F8A] sm:text-3xl">
+            <h2 className="text-2xl font-extrabold text-[#0B4F8A] sm:text-3xl">
               {lang === 'ne' ? 'सरल र पारदर्शी शुल्क प्याकेजहरू' : 'Simple, transparent plans'}
             </h2>
             <p className="mx-auto mt-2 max-w-2xl text-sm text-slate-600 sm:text-base">
@@ -382,8 +382,8 @@ export function LandingClient({ insurerCount, stats, demoQuestions }: LandingCli
                 className={cx(
                   'min-h-[44px] rounded-lg px-5 py-2 text-sm font-bold transition',
                   pricingTab === 'agent'
-                    ? 'bg-[#0A4F8A] text-white shadow-sm'
-                    : 'text-slate-700 hover:text-[#0A4F8A]'
+                    ? 'bg-[#0B4F8A] text-white shadow-sm'
+                    : 'text-slate-700 hover:text-[#0B4F8A]'
                 )}
               >
                 {lang === 'ne' ? 'अभिकर्ताका लागि' : 'For Agents'}
@@ -396,8 +396,8 @@ export function LandingClient({ insurerCount, stats, demoQuestions }: LandingCli
                 className={cx(
                   'min-h-[44px] rounded-lg px-5 py-2 text-sm font-bold transition',
                   pricingTab === 'exam'
-                    ? 'bg-[#0A4F8A] text-white shadow-sm'
-                    : 'text-slate-700 hover:text-[#0A4F8A]'
+                    ? 'bg-[#0B4F8A] text-white shadow-sm'
+                    : 'text-slate-700 hover:text-[#0B4F8A]'
                 )}
               >
                 {lang === 'ne' ? 'परीक्षार्थीका लागि' : 'For Exam Candidates'}
@@ -414,12 +414,12 @@ export function LandingClient({ insurerCount, stats, demoQuestions }: LandingCli
                   key={pkg.code}
                   className={cx(
                     'flex flex-col justify-between p-6',
-                    isBestValue ? 'border-[#F15A24] ring-2 ring-[#F15A24]/25' : 'border-slate-200'
+                    isBestValue ? 'border-[#E8590C] ring-2 ring-[#E8590C]/25' : 'border-slate-200'
                   )}
                 >
                   <div>
                     <div className="flex items-center justify-between gap-2">
-                      <h3 className="text-lg font-bold text-[#0A4F8A]">
+                      <h3 className="text-lg font-bold text-[#0B4F8A]">
                         {pkg.name[lang]}
                       </h3>
                       {isBestValue && (
@@ -498,7 +498,7 @@ export function LandingClient({ insurerCount, stats, demoQuestions }: LandingCli
       <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
         <div className="text-center">
           <Badge tone="blue">{lang === 'ne' ? 'प्रयोगका क्षेत्रहरू' : 'USE CASES'}</Badge>
-          <h2 className="mt-2 text-2xl font-extrabold text-[#0A4F8A] sm:text-3xl">
+          <h2 className="mt-2 text-2xl font-extrabold text-[#0B4F8A] sm:text-3xl">
             {lang === 'ne' ? 'हामी कसका लागि बनाउँदैछौँ' : "What we're building for"}
           </h2>
           <p className="mx-auto mt-2 max-w-2xl text-sm text-slate-600 sm:text-base">
@@ -511,7 +511,7 @@ export function LandingClient({ insurerCount, stats, demoQuestions }: LandingCli
         <div className="mt-8 grid gap-6 md:grid-cols-3">
           {useCases.map((u) => (
             <Card key={u.title} className="p-6">
-              <span className="inline-block rounded-full bg-sky-50 px-3 py-1 text-xs font-bold text-[#0A4F8A]">
+              <span className="inline-block rounded-full bg-sky-50 px-3 py-1 text-xs font-bold text-[#0B4F8A]">
                 {u.tag}
               </span>
               <h3 className="mt-3 text-lg font-bold text-slate-900">{u.title}</h3>
@@ -524,7 +524,7 @@ export function LandingClient({ insurerCount, stats, demoQuestions }: LandingCli
       {/* 7. FAQ */}
       <section id="faq" className="border-y border-slate-200 bg-white py-12 sm:py-16">
         <div className="mx-auto max-w-3xl px-4 sm:px-6">
-          <h2 className="text-center text-2xl font-extrabold text-[#0A4F8A] sm:text-3xl">
+          <h2 className="text-center text-2xl font-extrabold text-[#0B4F8A] sm:text-3xl">
             {lang === 'ne' ? 'बारम्बार सोधिने प्रश्नहरू' : 'Frequently Asked Questions'}
           </h2>
           <div className="mt-8 space-y-3">
@@ -539,7 +539,7 @@ export function LandingClient({ insurerCount, stats, demoQuestions }: LandingCli
                     className="flex min-h-[48px] w-full items-center justify-between gap-4 px-5 py-3.5 text-left text-base font-bold text-slate-900 hover:bg-slate-100/70"
                   >
                     <span>{item.q}</span>
-                    <span className="shrink-0 text-lg text-[#0A4F8A]">{isOpen ? '−' : '+'}</span>
+                    <span className="shrink-0 text-lg text-[#0B4F8A]">{isOpen ? '−' : '+'}</span>
                   </button>
                   {isOpen && (
                     <div className="border-t border-slate-200 bg-white px-5 py-4 text-sm leading-relaxed text-slate-700">
@@ -559,7 +559,7 @@ export function LandingClient({ insurerCount, stats, demoQuestions }: LandingCli
         <div className="mt-4 text-right">
           <Link
             href="/blog"
-            className="inline-flex min-h-[44px] items-center text-sm font-bold text-[#0A4F8A] hover:underline"
+            className="inline-flex min-h-[44px] items-center text-sm font-bold text-[#0B4F8A] hover:underline"
           >
             {lang === 'ne' ? 'सबै दैनिक बीमा ब्लगहरू पढ्नुहोस् →' : 'Read all daily insurance briefs →'}
           </Link>
@@ -571,7 +571,7 @@ export function LandingClient({ insurerCount, stats, demoQuestions }: LandingCli
         <div className="mx-auto grid max-w-6xl gap-8 px-4 sm:px-6 lg:grid-cols-2">
           <div>
             <Badge tone="blue">{lang === 'ne' ? 'सम्पर्क र सहयोग' : 'CONTACT & SUPPORT'}</Badge>
-            <h2 className="mt-3 text-2xl font-extrabold text-[#0A4F8A] sm:text-3xl">
+            <h2 className="mt-3 text-2xl font-extrabold text-[#0B4F8A] sm:text-3xl">
               {lang === 'ne' ? 'कुनै प्रश्न वा सहयोग चाहिन्छ?' : 'Have questions before starting?'}
             </h2>
             <p className="mt-2 text-sm leading-relaxed text-slate-600 sm:text-base">
@@ -602,7 +602,7 @@ export function LandingClient({ insurerCount, stats, demoQuestions }: LandingCli
                   required
                   value={contactForm.name}
                   onChange={(e) => setContactForm((p) => ({ ...p, name: e.target.value }))}
-                  className="mt-1 min-h-[44px] w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-[#0A4F8A] focus:outline-none"
+                  className="mt-1 min-h-[44px] w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-[#0B4F8A] focus:outline-none"
                 />
               </div>
               <div className="grid gap-4 sm:grid-cols-2">
@@ -616,7 +616,7 @@ export function LandingClient({ insurerCount, stats, demoQuestions }: LandingCli
                     required
                     value={contactForm.email}
                     onChange={(e) => setContactForm((p) => ({ ...p, email: e.target.value }))}
-                    className="mt-1 min-h-[44px] w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-[#0A4F8A] focus:outline-none"
+                    className="mt-1 min-h-[44px] w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-[#0B4F8A] focus:outline-none"
                   />
                 </div>
                 <div>
@@ -628,7 +628,7 @@ export function LandingClient({ insurerCount, stats, demoQuestions }: LandingCli
                     type="tel"
                     value={contactForm.phone}
                     onChange={(e) => setContactForm((p) => ({ ...p, phone: e.target.value }))}
-                    className="mt-1 min-h-[44px] w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-[#0A4F8A] focus:outline-none"
+                    className="mt-1 min-h-[44px] w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-[#0B4F8A] focus:outline-none"
                   />
                 </div>
               </div>
@@ -642,7 +642,7 @@ export function LandingClient({ insurerCount, stats, demoQuestions }: LandingCli
                   required
                   value={contactForm.message}
                   onChange={(e) => setContactForm((p) => ({ ...p, message: e.target.value }))}
-                  className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-[#0A4F8A] focus:outline-none"
+                  className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-[#0B4F8A] focus:outline-none"
                 />
               </div>
               {contactMsg && (

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1754 1240" width="1754" height="1240">
+  <rect width="1754" height="1240" fill="#FFFFFF" />
+  <rect x="0" y="0" width="1754" height="150" fill="#0B4F8A" />
+  <g transform="translate(70,36) scale(1.25)">
+    <path d="M32 6 L52 12 C53.5 12.4 54 13.6 54 15.2 V31.5 C54 44.2 44.6 53.5 32 58 C19.4 53.5 10 44.2 10 31.5 V15.2 C10 13.6 10.5 12.4 12 12 Z" fill="#FFFFFF" />
+    <path d="M21 24.5 L29.5 14.5 L34.5 20.5 L38 16.5 L44 24.5 Z" fill="#E8590C" />
+    <path d="M17 28.5 C21.5 27.5 26.8 28.5 30.8 30.8 V45.2 C26.8 43 21.5 42 17 43 Z" fill="#0B4F8A" />
+    <path d="M47 28.5 C42.5 27.5 37.2 28.5 33.2 30.8 V45.2 C37.2 43 42.5 42 47 43 Z" fill="#0B4F8A" />
+  </g>
+  <text x="170" y="80" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="30" font-weight="800" fill="#FFFFFF">OFFICIAL PRACTICE EXAM SCORECARD</text>
+  <text x="170" y="114" font-family="'Noto Sans Devanagari', 'Nirmala UI', sans-serif" font-size="20" font-weight="600" fill="#E2E8F0">अभ्यास परीक्षा नतिजा विवरण (Scorecard)</text>
+  <text x="1684" y="94" text-anchor="end" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="22" font-weight="800" fill="#E8590C">PASS · [SCORE]%</text>
+
+  <rect x="70" y="190" width="1614" height="160" rx="12" fill="#F4F8FC" stroke="#CBD5E1" />
+  <text x="100" y="240" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="20" font-weight="800" fill="#1B2A3A">Candidate: [CANDIDATE NAME]    |    Roll / Attempt ID: [ATTEMPT-ID]    |    Date: [DATE]</text>
+  <text x="100" y="286" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="18" fill="#1B2A3A">Total Questions: 50  ·  Correct: [CORRECT]  ·  Incorrect: [WRONG]  ·  Time Taken: [MINUTES] min</text>
+
+  <rect x="70" y="390" width="1614" height="470" rx="12" fill="#FFFFFF" stroke="#CBD5E1" />
+  <text x="100" y="440" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="18" font-weight="800" fill="#0B4F8A">TOPIC-WISE PERFORMANCE BREAKDOWN</text>
+  <text x="100" y="500" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="17" fill="#1B2A3A">1. Insurance Principles &amp; Basics: [XX / XX]</text>
+  <text x="100" y="560" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="17" fill="#1B2A3A">2. Nepal Insurance Authority (NIA) Act &amp; Agent Rules: [XX / XX]</text>
+  <text x="100" y="620" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="17" fill="#1B2A3A">3. Life &amp; Non-Life Policy Mechanics: [XX / XX]</text>
+  <text x="100" y="680" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="17" fill="#1B2A3A">4. Ethics, Claims &amp; Basic Digital/IT Literacy: [XX / XX]</text>
+
+  <g transform="translate(1490,910)">
+    <rect width="150" height="150" rx="8" fill="#FFFFFF" stroke="#0B4F8A" stroke-width="2" />
+    <rect x="8" y="8" width="42.00000000000001" height="42.00000000000001" fill="#0B4F8A" />
+    <rect x="100" y="8" width="42.00000000000001" height="42.00000000000001" fill="#0B4F8A" />
+    <rect x="8" y="100" width="42.00000000000001" height="42.00000000000001" fill="#0B4F8A" />
+    <rect x="63" y="63" width="24" height="24" fill="#E8590C" />
+    <text x="75" y="164" text-anchor="middle" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="10" font-weight="700" fill="#1B2A3A">QR VERIFY</text>
+  </g>
+  <text x="70" y="1140" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="14" font-weight="600" fill="#475569">Disclaimer: Learn With Sulav is an independent educational platform and is not affiliated with or endorsed by the Nepal Insurance Authority (NIA).</text>
+</svg>

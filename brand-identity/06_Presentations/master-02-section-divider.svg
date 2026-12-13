@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+    <rect width="1920" height="1080" fill="#0B4F8A" />
+    
+    
+      <rect x="140" y="340" width="120" height="12" rx="6" fill="#E8590C" />
+      <text x="140" y="440" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="68" font-weight="800" fill="#FFFFFF">01. [SECTION TITLE]</text>
+      <text x="140" y="520" font-family="'Noto Sans Devanagari', 'Nirmala UI', sans-serif" font-size="36" fill="#CBD5E1">[नेपाली खण्ड शीर्षक]</text>
+    
+    <line x1="96" y1="992" x2="1824" y2="992" stroke="#FFFFFF" stroke-opacity="0.2" />
+    <text x="96" y="1032" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="18" font-weight="700" fill="#CBD5E1">Learn With Sulav · sulavs.com.np · Section Divider</text>
+    <text x="1824" y="1032" text-anchor="end" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="18" font-weight="700" fill="#FFFFFF">Slide 2</text>
+  </svg>

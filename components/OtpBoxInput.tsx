@@ -113,7 +113,7 @@ export function OtpBoxInput({
           type="button"
           disabled={disabled}
           onClick={() => void handleClipboardButton()}
-          className="rounded-md bg-blue-50 px-2.5 py-1 text-xs font-bold text-[#0A4F8A] transition hover:bg-blue-100 cursor-pointer disabled:opacity-50"
+          className="rounded-md bg-blue-50 px-2.5 py-1 text-xs font-bold text-[#0B4F8A] transition hover:bg-blue-100 cursor-pointer disabled:opacity-50"
         >
           📋 Paste Copied OTP
         </button>
@@ -137,10 +137,10 @@ export function OtpBoxInput({
             onKeyDown={(e) => handleKeyDown(index, e)}
             onPaste={handlePaste}
             className={cx(
-              'h-12 w-full max-w-[48px] rounded-xl border-2 bg-white text-center text-lg font-extrabold text-[#0A4F8A] outline-none transition tabular-nums',
+              'h-12 w-full max-w-[48px] rounded-xl border-2 bg-white text-center text-lg font-extrabold text-[#0B4F8A] outline-none transition tabular-nums',
               char
-                ? 'border-[#F15A24] bg-orange-50/30'
-                : 'border-slate-300 focus:border-[#0A4F8A] focus:ring-2 focus:ring-[#0A4F8A]/20'
+                ? 'border-[#E8590C] bg-orange-50/30'
+                : 'border-slate-300 focus:border-[#0B4F8A] focus:ring-2 focus:ring-[#0B4F8A]/20'
             )}
           />
         ))}

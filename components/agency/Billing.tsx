@@ -209,10 +209,10 @@ export function Billing() {
   return (
     <div className="mx-auto grid max-w-5xl gap-6 px-4 py-8">
       <header>
-        <h1 className="text-3xl font-extrabold text-[#0A4F8A]">Agency Subscription & Billing</h1>
+        <h1 className="text-3xl font-extrabold text-[#0B4F8A]">Agency Subscription & Billing</h1>
         <p className="mt-2 text-slate-600">{profile?.name} · Upgrade or renew your agency portal access.</p>
         <p className="mt-1 text-sm text-slate-600">
-          Billing questions? <a className="font-semibold text-[#0A4F8A] underline" href={`mailto:${BRAND.contact.emails.billing}`}>{BRAND.contact.emails.billing}</a>
+          Billing questions? <a className="font-semibold text-[#0B4F8A] underline" href={`mailto:${BRAND.contact.emails.billing}`}>{BRAND.contact.emails.billing}</a>
         </p>
       </header>
       <p className="text-xs text-slate-500">
@@ -220,7 +220,7 @@ export function Billing() {
       </p>
 
       <Card className="p-4 bg-blue-50/50 border border-blue-200">
-        <h2 className="font-bold text-[#0A4F8A]">7-Day Free Trial Available</h2>
+        <h2 className="font-bold text-[#0B4F8A]">7-Day Free Trial Available</h2>
         <p className="mt-1 text-sm text-slate-600">
           Full agency dashboard, vCard tools, and commission calculator with up to five client policies. Upgrade any time to unlock unlimited policies and downline management.
         </p>
@@ -236,15 +236,15 @@ export function Billing() {
               setQuote(null);
             }}
             className={`relative rounded-2xl border-2 bg-white p-5 text-left transition shadow-sm ${
-              chosen === p.code ? 'border-[#F15A24] ring-1 ring-[#F15A24]' : 'border-slate-200 hover:border-slate-300'
+              chosen === p.code ? 'border-[#E8590C] ring-1 ring-[#E8590C]' : 'border-slate-200 hover:border-slate-300'
             }`}
           >
             {p.featured && (
-              <span className="absolute right-4 top-4 rounded-full bg-[#F15A24] px-2.5 py-1 text-xs font-bold text-white">
+              <span className="absolute right-4 top-4 rounded-full bg-[#E8590C] px-2.5 py-1 text-xs font-bold text-white">
                 Best value
               </span>
             )}
-            <h2 className="text-xl font-bold text-[#0A4F8A]">{p.name.en}</h2>
+            <h2 className="text-xl font-bold text-[#0B4F8A]">{p.name.en}</h2>
             <p className="mt-1 text-3xl font-black text-slate-900 tabular-nums">
               Rs {p.amount}
               <span className="text-sm font-normal text-slate-500"> / {p.days} days</span>
@@ -259,7 +259,7 @@ export function Billing() {
       </div>
 
       <Card className="grid gap-4 p-6">
-        <h2 className="font-bold text-[#0A4F8A] text-lg">Choose a payment method</h2>
+        <h2 className="font-bold text-[#0B4F8A] text-lg">Choose a payment method</h2>
         <p className="text-sm text-slate-600">
           Pay online with eSewa or Khalti, or choose a QR payment and upload its voucher for review.
         </p>
@@ -343,7 +343,7 @@ export function Billing() {
             <div className="flex items-center justify-between">
               <span>
                 Order Ref: <b className="font-mono">{status.id}</b> · Status:{' '}
-                <b className="capitalize text-[#0A4F8A]">{invoiceStatusLabel}</b>
+                <b className="capitalize text-[#0B4F8A]">{invoiceStatusLabel}</b>
               </span>
             </div>
 
@@ -367,7 +367,7 @@ export function Billing() {
                 <div className="flex flex-wrap gap-2.5">
                   <a
                     href="/"
-                    className="inline-flex items-center rounded-lg bg-[#0A4F8A] px-4 py-2 text-xs font-bold text-white hover:bg-[#073B68] transition"
+                    className="inline-flex items-center rounded-lg bg-[#0B4F8A] px-4 py-2 text-xs font-bold text-white hover:bg-[#073B68] transition"
                   >
                     Proceed to Agent Dashboard →
                   </a>

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" width="1440" height="630" role="img" aria-label="Clear Space and Minimum Size Rules">
+  <rect width="960" height="420" fill="#FFFFFF" />
+  <text x="40" y="46" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="20" font-weight="800" fill="#0B4F8A">CLEAR SPACE &amp; MINIMUM SIZE RULES</text>
+  <text x="40" y="70" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="13" fill="#1B2A3A">Clear space unit (X) = height of the orange mountain peak (10 units on a 64-unit grid). Maintain at least 1X padding on all sides.</text>
+
+  <!-- Clear space diagram -->
+  <rect x="40" y="100" width="440" height="270" rx="12" fill="#F4F8FC" stroke="#CBD5E1" />
+  <rect x="120" y="140" width="280" height="190" fill="none" stroke="#E8590C" stroke-dasharray="5 5" stroke-width="1.5" />
+  <rect x="150" y="170" width="220" height="130" fill="#FFFFFF" stroke="#0B4F8A" stroke-width="1" />
+  <g transform="translate(196,171) scale(2)">
+    
+    <path d="M32 6 L52 12 C53.5 12.4 54 13.6 54 15.2 V31.5 C54 44.2 44.6 53.5 32 58 C19.4 53.5 10 44.2 10 31.5 V15.2 C10 13.6 10.5 12.4 12 12 Z" fill="#0B4F8A" />
+    <path d="M21 24.5 L29.5 14.5 L34.5 20.5 L38 16.5 L44 24.5 Z" fill="#E8590C" />
+    <path d="M17 28.5 C21.5 27.5 26.8 28.5 30.8 30.8 V45.2 C26.8 43 21.5 42 17 43 Z" fill="#FFFFFF" />
+    <path d="M47 28.5 C42.5 27.5 37.2 28.5 33.2 30.8 V45.2 C37.2 43 42.5 42 47 43 Z" fill="#FFFFFF" />
+  
+  </g>
+  <text x="260" y="160" text-anchor="middle" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="12" font-weight="700" fill="#E8590C">X</text>
+  <text x="260" y="320" text-anchor="middle" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="12" font-weight="700" fill="#E8590C">X</text>
+  <text x="135" y="240" text-anchor="middle" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="12" font-weight="700" fill="#E8590C">X</text>
+  <text x="385" y="240" text-anchor="middle" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="12" font-weight="700" fill="#E8590C">X</text>
+
+  <!-- Minimum size panel -->
+  <rect x="510" y="100" width="410" height="270" rx="12" fill="#F4F8FC" stroke="#CBD5E1" />
+  <text x="536" y="136" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="15" font-weight="800" fill="#0B4F8A">MINIMUM SIZES</text>
+  <text x="536" y="170" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="13" font-weight="700" fill="#1B2A3A">Icon-Only Mark (Favicon Test):</text>
+  <text x="536" y="190" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="13" fill="#1B2A3A">Digital: 16 x 16 px  |  Print: 6 mm height</text>
+  <text x="536" y="232" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="13" font-weight="700" fill="#1B2A3A">Horizontal Lockup:</text>
+  <text x="536" y="252" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="13" fill="#1B2A3A">Digital: 120 px width  |  Print: 30 mm width</text>
+  <text x="536" y="294" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="13" font-weight="700" fill="#1B2A3A">Stacked Lockup:</text>
+  <text x="536" y="314" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="13" fill="#1B2A3A">Digital: 80 px width  |  Print: 22 mm width</text>
+</svg>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 312" width="820" height="312">
+    <defs>
+      <linearGradient id="heroGrad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#0B4F8A" />
+        <stop offset="100%" stop-color="#073660" />
+      </linearGradient>
+    </defs>
+    <rect width="820" height="312" fill="url(#heroGrad)" />
+    <g transform="translate(49,34) scale(1.15)">
+      
+    <path d="M32 6 L52 12 C53.5 12.4 54 13.6 54 15.2 V31.5 C54 44.2 44.6 53.5 32 58 C19.4 53.5 10 44.2 10 31.5 V15.2 C10 13.6 10.5 12.4 12 12 Z" fill="#FFFFFF" />
+    <path d="M21 24.5 L29.5 14.5 L34.5 20.5 L38 16.5 L44 24.5 Z" fill="#E8590C" />
+    <path d="M17 28.5 C21.5 27.5 26.8 28.5 30.8 30.8 V45.2 C26.8 43 21.5 42 17 43 Z" fill="#0B4F8A" />
+    <path d="M47 28.5 C42.5 27.5 37.2 28.5 33.2 30.8 V45.2 C37.2 43 42.5 42 47 43 Z" fill="#0B4F8A" />
+  
+    </g>
+    <text x="135" y="76" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="24" font-weight="800" fill="#FFFFFF">Learn With Sulav</text>
+    <rect x="49" y="114" width="276" height="32" rx="8" fill="#FFFFFF" fill-opacity="0.14" />
+    <text x="65" y="135" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="13" font-weight="700" fill="#E2E8F0">AGENCY PORTAL &amp; EXAM HUB</text>
+    <text x="49" y="190" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="30" font-weight="800" fill="#FFFFFF">Learn. Protect. Grow.</text>
+    <text x="49" y="228" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="15" fill="#CBD5E1">Tools for agents &amp; licensing candidates in Nepal</text>
+    <text x="49" y="260" font-family="'Noto Sans Devanagari', 'Nirmala UI', sans-serif" font-size="17" font-weight="600" fill="#FFFFFF">सिक्नुस्. सुरक्षित हुनुस्. अघि बढ्नुस्.</text>
+    
+    <text x="771" y="290" text-anchor="end" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="12" fill="#CBD5E1">sulavs.com.np · Independent educational platform (Not affiliated with NIA)</text>
+  </svg>

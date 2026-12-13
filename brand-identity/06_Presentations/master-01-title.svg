@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+    <rect width="1920" height="1080" fill="#0B4F8A" />
+    
+    
+      <g transform="translate(140,180) scale(2.1)">
+    <path d="M32 6 L52 12 C53.5 12.4 54 13.6 54 15.2 V31.5 C54 44.2 44.6 53.5 32 58 C19.4 53.5 10 44.2 10 31.5 V15.2 C10 13.6 10.5 12.4 12 12 Z" fill="#FFFFFF" />
+    <path d="M21 24.5 L29.5 14.5 L34.5 20.5 L38 16.5 L44 24.5 Z" fill="#E8590C" />
+    <path d="M17 28.5 C21.5 27.5 26.8 28.5 30.8 30.8 V45.2 C26.8 43 21.5 42 17 43 Z" fill="#0B4F8A" />
+    <path d="M47 28.5 C42.5 27.5 37.2 28.5 33.2 30.8 V45.2 C37.2 43 42.5 42 47 43 Z" fill="#0B4F8A" />
+  </g>
+      <text x="140" y="420" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="72" font-weight="800" fill="#FFFFFF">[PRESENTATION TITLE HERE]</text>
+      <text x="140" y="490" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="32" fill="#CBD5E1">[Subtitle · Date · Presenter Name]</text>
+      <text x="140" y="560" font-family="'Noto Sans Devanagari', 'Nirmala UI', sans-serif" font-size="36" font-weight="600" fill="#FFFFFF">[नेपाली शीर्षक वा ट्यागलाइन: सिक्नुस्. सुरक्षित हुनुस्. अघि बढ्नुस्.]</text>
+      <rect x="140" y="640" width="340" height="68" rx="12" fill="#E8590C" />
+      <text x="310" y="684" text-anchor="middle" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="24" font-weight="800" fill="#FFFFFF">Learn. Protect. Grow.</text>
+    
+    <line x1="96" y1="992" x2="1824" y2="992" stroke="#FFFFFF" stroke-opacity="0.2" />
+    <text x="96" y="1032" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="18" font-weight="700" fill="#CBD5E1">Learn With Sulav · sulavs.com.np · Title Slide</text>
+    <text x="1824" y="1032" text-anchor="end" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="18" font-weight="700" fill="#FFFFFF">Slide 1</text>
+  </svg>

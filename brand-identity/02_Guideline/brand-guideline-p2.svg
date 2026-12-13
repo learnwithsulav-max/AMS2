@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 1754" width="1240" height="1754">
+  <rect width="1240" height="1754" fill="#FFFFFF" />
+
+  <!-- Top Bar -->
+  <rect x="0" y="0" width="1240" height="100" fill="#0B4F8A" />
+  <text x="64" y="58" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="24" font-weight="800" fill="#FFFFFF">LEARN WITH SULAV — BRAND GUIDELINE (PAGE 2 OF 2)</text>
+  <text x="1176" y="58" text-anchor="end" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="14" font-weight="600" fill="#E2E8F0">Layout Grid · Do / Don't · Photography &amp; Icon Style</text>
+
+  <!-- Section 4: Layout Grid & Radius -->
+  <text x="64" y="168" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="22" font-weight="800" fill="#0B4F8A">4. LAYOUT GRID, CORNERS &amp; FOCAL HIERARCHY</text>
+  <text x="64" y="196" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="14" fill="#1B2A3A">Digital: 12-column grid (max 1200px), 24px gutters, 8–12px rounded corners. Print: A4 (210×297mm), 15mm margins, 3mm bleed.</text>
+
+  <rect x="64" y="220" width="1112" height="230" rx="12" fill="#F4F8FC" stroke="#CBD5E1" />
+  <!-- 12 column visual -->
+  <rect x="96" y="246" width="72" height="110" rx="8" fill="#0B4F8A" fill-opacity="0.12" stroke="#0B4F8A" stroke-opacity="0.3" /><rect x="184" y="246" width="72" height="110" rx="8" fill="#0B4F8A" fill-opacity="0.12" stroke="#0B4F8A" stroke-opacity="0.3" /><rect x="272" y="246" width="72" height="110" rx="8" fill="#0B4F8A" fill-opacity="0.12" stroke="#0B4F8A" stroke-opacity="0.3" /><rect x="360" y="246" width="72" height="110" rx="8" fill="#0B4F8A" fill-opacity="0.12" stroke="#0B4F8A" stroke-opacity="0.3" /><rect x="448" y="246" width="72" height="110" rx="8" fill="#0B4F8A" fill-opacity="0.12" stroke="#0B4F8A" stroke-opacity="0.3" /><rect x="536" y="246" width="72" height="110" rx="8" fill="#0B4F8A" fill-opacity="0.12" stroke="#0B4F8A" stroke-opacity="0.3" /><rect x="624" y="246" width="72" height="110" rx="8" fill="#0B4F8A" fill-opacity="0.12" stroke="#0B4F8A" stroke-opacity="0.3" /><rect x="712" y="246" width="72" height="110" rx="8" fill="#0B4F8A" fill-opacity="0.12" stroke="#0B4F8A" stroke-opacity="0.3" /><rect x="800" y="246" width="72" height="110" rx="8" fill="#0B4F8A" fill-opacity="0.12" stroke="#0B4F8A" stroke-opacity="0.3" /><rect x="888" y="246" width="72" height="110" rx="8" fill="#0B4F8A" fill-opacity="0.12" stroke="#0B4F8A" stroke-opacity="0.3" /><rect x="976" y="246" width="72" height="110" rx="8" fill="#0B4F8A" fill-opacity="0.12" stroke="#0B4F8A" stroke-opacity="0.3" /><rect x="1064" y="246" width="72" height="110" rx="8" fill="#0B4F8A" fill-opacity="0.12" stroke="#0B4F8A" stroke-opacity="0.3" />
+  <rect x="96" y="376" width="240" height="48" rx="10" fill="#E8590C" />
+  <text x="216" y="406" text-anchor="middle" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">1 Primary Orange CTA</text>
+  <rect x="360" y="376" width="240" height="48" rx="10" fill="#0B4F8A" />
+  <text x="480" y="406" text-anchor="middle" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">Secondary Blue Action</text>
+  <rect x="624" y="376" width="520" height="48" rx="10" fill="#FFFFFF" stroke="#CBD5E1" />
+  <text x="884" y="406" text-anchor="middle" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="13" font-weight="600" fill="#1B2A3A">Generous white space · Flat cards (no heavy shadows)</text>
+
+  <!-- Section 5: Do & Don't Examples -->
+  <text x="64" y="518" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="22" font-weight="800" fill="#0B4F8A">5. DO &amp; DON'T EXAMPLES</text>
+
+  <!-- DO Card -->
+  <rect x="64" y="544" width="540" height="430" rx="12" fill="#F4F8FC" stroke="#16A34A" stroke-width="2" />
+  <rect x="64" y="544" width="540" height="44" rx="12" fill="#16A34A" />
+  <text x="88" y="572" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="15" font-weight="800" fill="#FFFFFF">✓ DO THIS</text>
+  <text x="88" y="624" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="14" font-weight="700" fill="#1B2A3A">• Use official 01_Logo SVG/PNG files with X clear space.</text>
+  <text x="88" y="656" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="14" font-weight="700" fill="#1B2A3A">• Keep Orange (#E8590C) to ONE focal CTA per screen.</text>
+  <text x="88" y="688" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="14" font-weight="700" fill="#1B2A3A">• Set Nepali Noto Sans Devanagari at +2pt vs English.</text>
+  <text x="88" y="720" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="14" font-weight="700" fill="#1B2A3A">• Include the NIA non-affiliation disclaimer on exam/public</text>
+  <text x="102" y="742" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="14" fill="#1B2A3A">certificates, member cards, and marketing materials.</text>
+  <rect x="88" y="776" width="492" height="170" rx="10" fill="#FFFFFF" stroke="#CBD5E1" />
+  <g transform="translate(112,812) scale(1.25)">
+    
+    <path d="M32 6 L52 12 C53.5 12.4 54 13.6 54 15.2 V31.5 C54 44.2 44.6 53.5 32 58 C19.4 53.5 10 44.2 10 31.5 V15.2 C10 13.6 10.5 12.4 12 12 Z" fill="#0B4F8A" />
+    <path d="M21 24.5 L29.5 14.5 L34.5 20.5 L38 16.5 L44 24.5 Z" fill="#E8590C" />
+    <path d="M17 28.5 C21.5 27.5 26.8 28.5 30.8 30.8 V45.2 C26.8 43 21.5 42 17 43 Z" fill="#FFFFFF" />
+    <path d="M47 28.5 C42.5 27.5 37.2 28.5 33.2 30.8 V45.2 C37.2 43 42.5 42 47 43 Z" fill="#FFFFFF" />
+  
+  </g>
+  <text x="208" y="848" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="22" font-weight="800" fill="#0B4F8A">Learn With Sulav</text>
+  <rect x="208" y="868" width="164" height="36" rx="8" fill="#E8590C" />
+  <text x="290" y="891" text-anchor="middle" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">Start Free Trial</text>
+
+  <!-- DON'T Card -->
+  <rect x="636" y="544" width="540" height="430" rx="12" fill="#FEF2F2" stroke="#DC2626" stroke-width="2" />
+  <rect x="636" y="544" width="540" height="44" rx="12" fill="#DC2626" />
+  <text x="660" y="572" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="15" font-weight="800" fill="#FFFFFF">✕ NEVER DO THIS</text>
+  <text x="660" y="624" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="14" font-weight="700" fill="#1B2A3A">• Never stretch, squish, outline, or recolor the shield/peak.</text>
+  <text x="660" y="656" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="14" font-weight="700" fill="#1B2A3A">• Never add rainbow gradients, drop shadows, or glow effects.</text>
+  <text x="660" y="688" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="14" font-weight="700" fill="#1B2A3A">• Never place NIA or insurer logos on LWS cards/stationery.</text>
+  <text x="660" y="720" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="14" font-weight="700" fill="#1B2A3A">• Never make member IDs look like government/NIA licenses.</text>
+  <rect x="660" y="776" width="492" height="170" rx="10" fill="#FFFFFF" stroke="#FCA5A5" />
+  <g transform="translate(690,818) scale(1.8, 0.9)">
+    
+    <path d="M32 6 L52 12 C53.5 12.4 54 13.6 54 15.2 V31.5 C54 44.2 44.6 53.5 32 58 C19.4 53.5 10 44.2 10 31.5 V15.2 C10 13.6 10.5 12.4 12 12 Z" fill="#9333EA" />
+    <path d="M21 24.5 L29.5 14.5 L34.5 20.5 L38 16.5 L44 24.5 Z" fill="#22C55E" />
+    <path d="M17 28.5 C21.5 27.5 26.8 28.5 30.8 30.8 V45.2 C26.8 43 21.5 42 17 43 Z" fill="#FFFFFF" />
+    <path d="M47 28.5 C42.5 27.5 37.2 28.5 33.2 30.8 V45.2 C37.2 43 42.5 42 47 43 Z" fill="#FFFFFF" />
+  
+  </g>
+  <text x="820" y="862" font-family="Georgia, serif" font-size="22" font-style="italic" fill="#9333EA">Stretched &amp; Recolored</text>
+  <line x1="675" y1="930" x2="1135" y2="790" stroke="#DC2626" stroke-width="3" />
+
+  <!-- Section 6: Photography & Icon Style -->
+  <text x="64" y="1044" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="22" font-weight="800" fill="#0B4F8A">6. PHOTOGRAPHY &amp; ICONOGRAPHY STYLE</text>
+
+  <rect x="64" y="1070" width="540" height="320" rx="12" fill="#F4F8FC" stroke="#CBD5E1" />
+  <text x="88" y="1108" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="16" font-weight="800" fill="#0B4F8A">PHOTOGRAPHY DIRECTION</text>
+  <text x="88" y="1142" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="14" fill="#1B2A3A">• Authentic Nepali insurance agents, mentors, and students.</text>
+  <text x="88" y="1172" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="14" fill="#1B2A3A">• Bright natural daylight, crisp focus, uncluttered office/study desks.</text>
+  <text x="88" y="1202" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="14" fill="#1B2A3A">• No cheesy stock handshakes or overly dark filters.</text>
+  <text x="88" y="1232" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="14" fill="#1B2A3A">• When placing white text over photos, apply a flat #0B4F8A</text>
+  <text x="102" y="1254" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="14" fill="#1B2A3A">scrim at 80–85% opacity for WCAG AA contrast.</text>
+  <text x="88" y="1296" font-family="'Noto Sans Devanagari', 'Nirmala UI', sans-serif" font-size="16" font-weight="600" fill="#0B4F8A">नेपाली अभिकर्ता र विद्यार्थीहरूको वास्तविक र स्पष्ट तस्बिर मात्र प्रयोग गर्नुहोस्।</text>
+
+  <rect x="636" y="1070" width="540" height="320" rx="12" fill="#F4F8FC" stroke="#CBD5E1" />
+  <text x="660" y="1108" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="16" font-weight="800" fill="#0B4F8A">ICONOGRAPHY RULES</text>
+  <text x="660" y="1142" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="14" fill="#1B2A3A">• Uniform 2px stroke weight, rounded line caps and joins.</text>
+  <text x="660" y="1172" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="14" fill="#1B2A3A">• Place inside 40×40px or 48×48px tiles (8–12px radius) on #FFFFFF.</text>
+  <text x="660" y="1202" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="14" fill="#1B2A3A">• Primary icon stroke: #0B4F8A; active highlight: #E8590C.</text>
+  <!-- Sample flat icons -->
+  <rect x="660" y="1240" width="64" height="64" rx="12" fill="#FFFFFF" stroke="#CBD5E1" />
+  <path d="M692 1254 L710 1261 V1275 C710 1285 702 1291 692 1295 C682 1291 674 1285 674 1275 V1261 Z" fill="none" stroke="#0B4F8A" stroke-width="2.5" stroke-linejoin="round" />
+  <rect x="744" y="1240" width="64" height="64" rx="12" fill="#FFFFFF" stroke="#CBD5E1" />
+  <rect x="760" y="1256" width="32" height="32" rx="4" fill="none" stroke="#0B4F8A" stroke-width="2.5" />
+  <line x1="768" y1="1268" x2="784" y2="1268" stroke="#E8590C" stroke-width="2.5" stroke-linecap="round" />
+  <line x1="768" y1="1276" x2="780" y2="1276" stroke="#0B4F8A" stroke-width="2.5" stroke-linecap="round" />
+  <rect x="828" y="1240" width="64" height="64" rx="12" fill="#FFFFFF" stroke="#CBD5E1" />
+  <circle cx="860" cy="1272" r="14" fill="none" stroke="#0B4F8A" stroke-width="2.5" />
+  <path d="M854 1272 L858 1276 L867 1267" fill="none" stroke="#E8590C" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+
+  <!-- Section 7: Mandatory Disclaimer -->
+  <rect x="64" y="1430" width="1112" height="160" rx="12" fill="#0B4F8A" />
+  <text x="96" y="1474" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="14" font-weight="800" fill="#E8590C">MANDATORY INDEPENDENCE DISCLAIMER</text>
+  <text x="96" y="1508" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="15" font-weight="600" fill="#FFFFFF">Learn With Sulav is an independent educational platform and is not affiliated with or endorsed by the Nepal Insurance Authority (NIA).</text>
+  <text x="96" y="1544" font-family="'Noto Sans Devanagari', 'Nirmala UI', sans-serif" font-size="17" font-weight="600" fill="#E2E8F0">Learn With Sulav एक स्वतन्त्र शैक्षिक प्लेटफर्म हो र नेपाल बीमा प्राधिकरण (NIA) सँग आबद्ध वा स्वीकृत छैन।</text>
+
+  <!-- Footer -->
+  <text x="64" y="1700" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="12" font-weight="600" fill="#64748B">Learn With Sulav · sulavs.com.np · Corporate Brand Identity System</text>
+  <text x="1176" y="1700" text-anchor="end" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="12" font-weight="700" fill="#0B4F8A">Page 2 of 2</text>
+</svg>

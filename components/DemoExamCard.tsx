@@ -49,13 +49,13 @@ export function DemoExamCard({ questions }: { questions: DemoQuestion[] }) {
 
   if (!started) {
     return (
-      <Card className="border-[#0A4F8A]/20 bg-gradient-to-br from-white to-sky-50/60 p-6 sm:p-8">
+      <Card className="border-[#0B4F8A]/20 bg-gradient-to-br from-white to-sky-50/60 p-6 sm:p-8">
         <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
           <div className="max-w-xl">
             <Badge tone="blue">
               {lang === 'ne' ? 'निःशुल्क नमुना परीक्षा · लगइन आवश्यक छैन' : 'FREE DEMO EXAM · NO LOGIN REQUIRED'}
             </Badge>
-            <h3 className="mt-2.5 text-xl font-bold text-[#0A4F8A]">
+            <h3 className="mt-2.5 text-xl font-bold text-[#0B4F8A]">
               {lang === 'ne'
                 ? 'पहिले ५ नमुना प्रश्न निःशुल्क अभ्यास गर्नुहोस्'
                 : 'Try 5 sample licensing questions free right now'}
@@ -84,12 +84,12 @@ export function DemoExamCard({ questions }: { questions: DemoQuestion[] }) {
   if (finished) {
     const score = sample.reduce((acc, q) => (answers[q.id] === q.ans ? acc + 1 : acc), 0);
     return (
-      <Card className="border-[#0A4F8A]/20 bg-white p-6 sm:p-8">
+      <Card className="border-[#0B4F8A]/20 bg-white p-6 sm:p-8">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <Badge tone="green">
             {lang === 'ne' ? 'नमुना परीक्षा पूरा भयो' : 'DEMO COMPLETED'}
           </Badge>
-          <span className="text-sm font-bold text-[#0A4F8A]">
+          <span className="text-sm font-bold text-[#0B4F8A]">
             {lang === 'ne' ? `स्कोर: ${score} / ${sample.length}` : `Score: ${score} / ${sample.length}`}
           </span>
         </div>
@@ -162,7 +162,7 @@ export function DemoExamCard({ questions }: { questions: DemoQuestion[] }) {
   const selected = answers[current.id];
 
   return (
-    <Card className="border-[#0A4F8A]/20 bg-white p-6 sm:p-8">
+    <Card className="border-[#0B4F8A]/20 bg-white p-6 sm:p-8">
       <div className="flex items-center justify-between gap-3">
         <Badge tone="blue">
           {lang === 'ne'
@@ -193,14 +193,14 @@ export function DemoExamCard({ questions }: { questions: DemoQuestion[] }) {
               className={cx(
                 'flex min-h-[44px] w-full items-center gap-3 rounded-xl border px-4 py-2.5 text-left text-sm font-medium transition',
                 active
-                  ? 'border-[#0A4F8A] bg-[#0A4F8A]/10 text-[#0A4F8A] font-semibold'
+                  ? 'border-[#0B4F8A] bg-[#0B4F8A]/10 text-[#0B4F8A] font-semibold'
                   : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:bg-slate-50'
               )}
             >
               <span
                 className={cx(
                   'flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-bold',
-                  active ? 'bg-[#0A4F8A] text-white' : 'bg-slate-100 text-slate-700'
+                  active ? 'bg-[#0B4F8A] text-white' : 'bg-slate-100 text-slate-700'
                 )}
               >
                 {opt.k}

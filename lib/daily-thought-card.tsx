@@ -20,7 +20,7 @@ export function DailyThoughtCardElement({
         display: 'flex',
         flexDirection: 'column',
         padding: '48px',
-        background: 'linear-gradient(135deg, #072448 0%, #0A4F8A 55%, #061D3B 100%)',
+        background: 'linear-gradient(135deg, #072448 0%, #0B4F8A 55%, #061D3B 100%)',
         fontFamily: '"Plus Jakarta Sans", "Noto Sans Devanagari", sans-serif',
       }}
     >
@@ -79,7 +79,7 @@ export function DailyThoughtCardElement({
               width: '320px',
               height: '6px',
               borderRadius: '99px',
-              background: 'linear-gradient(90deg, #0A4F8A 0%, #D4A037 50%, #F15A24 100%)',
+              background: 'linear-gradient(90deg, #0B4F8A 0%, #D4A037 50%, #E8590C 100%)',
             }}
           />
 

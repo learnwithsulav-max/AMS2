@@ -82,7 +82,7 @@ export function TeamNetwork({ uid }: { uid: string }) {
   return (
     <div className="grid gap-5">
       <header>
-        <h1 className="text-2xl font-extrabold text-[#0A4F8A]">Team Network & Cadre Hierarchy</h1>
+        <h1 className="text-2xl font-extrabold text-[#0B4F8A]">Team Network & Cadre Hierarchy</h1>
         <p className="mt-1 text-sm text-slate-600">
           Downline production from the recorded upline tree with instant WhatsApp connection and official title designations.
         </p>
@@ -112,7 +112,7 @@ export function TeamNetwork({ uid }: { uid: string }) {
         </Card>
         <Card className="p-4">
           <p className="text-sm text-slate-500">Total Team Premium</p>
-          <b className="text-2xl text-[#0A4F8A] tabular-nums">{npr(total)}</b>
+          <b className="text-2xl text-[#0B4F8A] tabular-nums">{npr(total)}</b>
         </Card>
       </div>
 
@@ -172,14 +172,14 @@ export function TeamNetwork({ uid }: { uid: string }) {
                     {a.phone && <ContactPhone phone={a.phone} name={a.name} />}
                   </td>
                   <td className="px-3 py-2">
-                    <span className="inline-flex rounded-md bg-blue-50 px-2 py-0.5 text-xs font-bold text-[#0A4F8A]">
+                    <span className="inline-flex rounded-md bg-blue-50 px-2 py-0.5 text-xs font-bold text-[#0B4F8A]">
                       {titleInfo.name}
                     </span>
                   </td>
                   <td className="px-3 py-2">{LAYER_LABEL[a.layer as keyof typeof LAYER_LABEL] || a.layer}</td>
                   <td className="px-3 py-2 tabular-nums font-bold text-slate-900">{a.policies}</td>
                   <td className="px-3 py-2 tabular-nums">{npr(a.premium)}</td>
-                  <td className="px-3 py-2 tabular-nums font-bold text-[#0A4F8A]">{npr(a.weighted)}</td>
+                  <td className="px-3 py-2 tabular-nums font-bold text-[#0B4F8A]">{npr(a.weighted)}</td>
                   <td className="px-3 py-2 text-xs">{[...a.companies].join(', ') || '—'}</td>
                 </tr>
               );

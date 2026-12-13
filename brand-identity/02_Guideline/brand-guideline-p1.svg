@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 1754" width="1240" height="1754">
+  <rect width="1240" height="1754" fill="#FFFFFF" />
+
+  <!-- Header Banner -->
+  <rect x="0" y="0" width="1240" height="190" fill="#0B4F8A" />
+  <g transform="translate(64,46) scale(1.45)">
+    
+    <path d="M32 6 L52 12 C53.5 12.4 54 13.6 54 15.2 V31.5 C54 44.2 44.6 53.5 32 58 C19.4 53.5 10 44.2 10 31.5 V15.2 C10 13.6 10.5 12.4 12 12 Z" fill="#FFFFFF" />
+    <path d="M21 24.5 L29.5 14.5 L34.5 20.5 L38 16.5 L44 24.5 Z" fill="#E8590C" />
+    <path d="M17 28.5 C21.5 27.5 26.8 28.5 30.8 30.8 V45.2 C26.8 43 21.5 42 17 43 Z" fill="#0B4F8A" />
+    <path d="M47 28.5 C42.5 27.5 37.2 28.5 33.2 30.8 V45.2 C37.2 43 42.5 42 47 43 Z" fill="#0B4F8A" />
+  
+  </g>
+  <text x="174" y="92" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="36" font-weight="800" fill="#FFFFFF">Learn With Sulav</text>
+  <text x="174" y="126" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="16" font-weight="600" fill="#E2E8F0">CORPORATE BRAND GUIDELINE · PAGE 1 OF 2</text>
+  <text x="1176" y="92" text-anchor="end" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF">Learn. Protect. Grow.</text>
+  <text x="1176" y="122" text-anchor="end" font-family="'Noto Sans Devanagari', 'Nirmala UI', sans-serif" font-size="18" font-weight="600" fill="#E2E8F0">सिक्नुस्. सुरक्षित हुनुस्. अघि बढ्नुस्.</text>
+
+  <!-- Section 1: Brand Overview & Logo Usage -->
+  <text x="64" y="254" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="22" font-weight="800" fill="#0B4F8A">1. LOGO SYSTEM &amp; CLEAR SPACE</text>
+  <text x="64" y="282" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="14" fill="#1B2A3A">Always use approved vector/PNG master files from 01_Logo. Never redraw, stretch, rotate, or recolor the mark.</text>
+
+  <!-- Logo Showcase Grid -->
+  <rect x="64" y="306" width="540" height="160" rx="12" fill="#F4F8FC" stroke="#CBD5E1" />
+  <text x="86" y="334" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="12" font-weight="700" fill="#64748B">PRIMARY HORIZONTAL LOCKUP</text>
+  <g transform="translate(86,356) scale(1.1)">
+    
+    <path d="M32 6 L52 12 C53.5 12.4 54 13.6 54 15.2 V31.5 C54 44.2 44.6 53.5 32 58 C19.4 53.5 10 44.2 10 31.5 V15.2 C10 13.6 10.5 12.4 12 12 Z" fill="#0B4F8A" />
+    <path d="M21 24.5 L29.5 14.5 L34.5 20.5 L38 16.5 L44 24.5 Z" fill="#E8590C" />
+    <path d="M17 28.5 C21.5 27.5 26.8 28.5 30.8 30.8 V45.2 C26.8 43 21.5 42 17 43 Z" fill="#FFFFFF" />
+    <path d="M47 28.5 C42.5 27.5 37.2 28.5 33.2 30.8 V45.2 C37.2 43 42.5 42 47 43 Z" fill="#FFFFFF" />
+  
+  </g>
+  <text x="170" y="394" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="26" font-weight="800" fill="#0B4F8A">Learn With Sulav</text>
+  <text x="170" y="420" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="13" font-weight="600" fill="#1B2A3A">Learn. Protect. Grow.</text>
+
+  <rect x="636" y="306" width="540" height="160" rx="12" fill="#0B4F8A" />
+  <text x="658" y="334" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="12" font-weight="700" fill="#CBD5E1">REVERSE ON DEEP BLUE (#0B4F8A)</text>
+  <g transform="translate(658,356) scale(1.1)">
+    
+    <path d="M32 6 L52 12 C53.5 12.4 54 13.6 54 15.2 V31.5 C54 44.2 44.6 53.5 32 58 C19.4 53.5 10 44.2 10 31.5 V15.2 C10 13.6 10.5 12.4 12 12 Z" fill="#FFFFFF" />
+    <path d="M21 24.5 L29.5 14.5 L34.5 20.5 L38 16.5 L44 24.5 Z" fill="#E8590C" />
+    <path d="M17 28.5 C21.5 27.5 26.8 28.5 30.8 30.8 V45.2 C26.8 43 21.5 42 17 43 Z" fill="#0B4F8A" />
+    <path d="M47 28.5 C42.5 27.5 37.2 28.5 33.2 30.8 V45.2 C37.2 43 42.5 42 47 43 Z" fill="#0B4F8A" />
+  
+  </g>
+  <text x="742" y="394" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="26" font-weight="800" fill="#FFFFFF">Learn With Sulav</text>
+  <text x="742" y="420" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="13" font-weight="600" fill="#E2E8F0">Learn. Protect. Grow.</text>
+
+  <!-- Clear Space & Minimum Size -->
+  <rect x="64" y="488" width="1112" height="190" rx="12" fill="#F4F8FC" stroke="#CBD5E1" />
+  <rect x="96" y="516" width="170" height="134" fill="#FFFFFF" stroke="#E8590C" stroke-dasharray="5 5" stroke-width="1.5" />
+  <g transform="translate(133,535) scale(1.5)">
+    
+    <path d="M32 6 L52 12 C53.5 12.4 54 13.6 54 15.2 V31.5 C54 44.2 44.6 53.5 32 58 C19.4 53.5 10 44.2 10 31.5 V15.2 C10 13.6 10.5 12.4 12 12 Z" fill="#0B4F8A" />
+    <path d="M21 24.5 L29.5 14.5 L34.5 20.5 L38 16.5 L44 24.5 Z" fill="#E8590C" />
+    <path d="M17 28.5 C21.5 27.5 26.8 28.5 30.8 30.8 V45.2 C26.8 43 21.5 42 17 43 Z" fill="#FFFFFF" />
+    <path d="M47 28.5 C42.5 27.5 37.2 28.5 33.2 30.8 V45.2 C37.2 43 42.5 42 47 43 Z" fill="#FFFFFF" />
+  
+  </g>
+  <text x="181" y="534" text-anchor="middle" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="12" font-weight="700" fill="#E8590C">X = Peak Height</text>
+
+  <text x="304" y="534" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="15" font-weight="800" fill="#0B4F8A">CLEAR SPACE &amp; MINIMUM SIZE RULES</text>
+  <text x="304" y="562" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="14" fill="#1B2A3A">• Clear Space (X): Equal to the height of the orange mountain peak on all 4 sides.</text>
+  <text x="304" y="590" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="14" fill="#1B2A3A">• Icon Minimum: 16 × 16 px (digital) / 6 mm (print)  |  Horizontal Minimum: 120 px / 30 mm.</text>
+  <text x="304" y="618" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="14" fill="#1B2A3A">• Stacked Minimum: 80 px / 22 mm  |  Monochrome: Use 1-color black or white on busy surfaces.</text>
+  <text x="304" y="646" font-family="'Noto Sans Devanagari', 'Nirmala UI', sans-serif" font-size="16" font-weight="600" fill="#1B2A3A">नेपाली ट्यागलाइन: सिक्नुस्. सुरक्षित हुनुस्. अघि बढ्नुस्.</text>
+
+  <!-- Section 2: Locked Color Palette -->
+  <text x="64" y="742" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="22" font-weight="800" fill="#0B4F8A">2. LOCKED COLOR PALETTE (HEX · RGB · CMYK)</text>
+  <text x="64" y="770" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="14" fill="#1B2A3A">Flat design only. Use Orange (#E8590C) for only ONE focal CTA or highlight per layout.</text>
+
+  <!-- 5 Color Swatches -->
+  <g transform="translate(64,796)">
+    <rect width="208" height="230" rx="12" fill="#FFFFFF" stroke="#CBD5E1" />
+    <rect width="208" height="110" rx="12" fill="#0B4F8A" />
+    <text x="16" y="138" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="15" font-weight="800" fill="#1B2A3A">Deep Blue (Primary)</text>
+    <text x="16" y="164" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="13" font-weight="700" fill="#0B4F8A">HEX: #0B4F8A</text>
+    <text x="16" y="186" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="12" fill="#1B2A3A">RGB: 11, 79, 138</text>
+    <text x="16" y="208" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="12" fill="#1B2A3A">CMYK: 92, 43, 0, 46</text>
+  </g>
+  <g transform="translate(290,796)">
+    <rect width="208" height="230" rx="12" fill="#FFFFFF" stroke="#CBD5E1" />
+    <rect width="208" height="110" rx="12" fill="#E8590C" />
+    <text x="16" y="138" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="15" font-weight="800" fill="#1B2A3A">Orange (Focal Accent)</text>
+    <text x="16" y="164" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="13" font-weight="700" fill="#E8590C">HEX: #E8590C</text>
+    <text x="16" y="186" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="12" fill="#1B2A3A">RGB: 232, 89, 12</text>
+    <text x="16" y="208" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="12" fill="#1B2A3A">CMYK: 0, 62, 95, 9</text>
+  </g>
+  <g transform="translate(516,796)">
+    <rect width="208" height="230" rx="12" fill="#FFFFFF" stroke="#CBD5E1" />
+    <rect width="208" height="110" rx="12" fill="#1B2A3A" />
+    <text x="16" y="138" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="15" font-weight="800" fill="#1B2A3A">Navy (Body Text)</text>
+    <text x="16" y="164" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="13" font-weight="700" fill="#1B2A3A">HEX: #1B2A3A</text>
+    <text x="16" y="186" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="12" fill="#1B2A3A">RGB: 27, 42, 58</text>
+    <text x="16" y="208" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="12" fill="#1B2A3A">CMYK: 53, 28, 0, 77</text>
+  </g>
+  <g transform="translate(742,796)">
+    <rect width="208" height="230" rx="12" fill="#FFFFFF" stroke="#CBD5E1" />
+    <rect width="208" height="110" rx="12" fill="#F4F8FC" stroke="#E2E8F0" />
+    <text x="16" y="138" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="15" font-weight="800" fill="#1B2A3A">Light Surface</text>
+    <text x="16" y="164" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="13" font-weight="700" fill="#0B4F8A">HEX: #F4F8FC</text>
+    <text x="16" y="186" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="12" fill="#1B2A3A">RGB: 244, 248, 252</text>
+    <text x="16" y="208" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="12" fill="#1B2A3A">CMYK: 3, 2, 0, 1</text>
+  </g>
+  <g transform="translate(968,796)">
+    <rect width="208" height="230" rx="12" fill="#FFFFFF" stroke="#CBD5E1" />
+    <rect width="208" height="110" rx="12" fill="#FFFFFF" stroke="#E2E8F0" />
+    <text x="16" y="138" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="15" font-weight="800" fill="#1B2A3A">Pure White</text>
+    <text x="16" y="164" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="13" font-weight="700" fill="#1B2A3A">HEX: #FFFFFF</text>
+    <text x="16" y="186" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="12" fill="#1B2A3A">RGB: 255, 255, 255</text>
+    <text x="16" y="208" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="12" fill="#1B2A3A">CMYK: 0, 0, 0, 0</text>
+  </g>
+
+  <!-- Section 3: Bilingual Typography Scale -->
+  <text x="64" y="1094" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="22" font-weight="800" fill="#0B4F8A">3. BILINGUAL TYPOGRAPHY SCALE (MAX 2 FAMILIES)</text>
+  <text x="64" y="1122" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="14" fill="#1B2A3A">English: Plus Jakarta Sans  |  Nepali: Noto Sans Devanagari (always +2pt larger than English for equal visual weight).</text>
+
+  <rect x="64" y="1146" width="1112" height="476" rx="12" fill="#F4F8FC" stroke="#CBD5E1" />
+  <text x="96" y="1192" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="12" font-weight="700" fill="#64748B">H1 DISPLAY · 36px EN / 38px NE</text>
+  <text x="96" y="1234" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="34" font-weight="800" fill="#0B4F8A">Learn. Protect. Grow.</text>
+  <text x="560" y="1236" font-family="'Noto Sans Devanagari', 'Nirmala UI', sans-serif" font-size="36" font-weight="700" fill="#0B4F8A">सिक्नुस्. सुरक्षित हुनुस्. अघि बढ्नुस्.</text>
+
+  <line x1="96" y1="1262" x2="1144" y2="1262" stroke="#CBD5E1" />
+  <text x="96" y="1300" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="12" font-weight="700" fill="#64748B">H2 SECTION HEADING · 24px EN / 26px NE</text>
+  <text x="96" y="1334" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="24" font-weight="700" fill="#1B2A3A">Insurance Career &amp; Exam Practice</text>
+  <text x="560" y="1336" font-family="'Noto Sans Devanagari', 'Nirmala UI', sans-serif" font-size="26" font-weight="700" fill="#1B2A3A">बीमा करियर र परीक्षा अभ्यास</text>
+
+  <line x1="96" y1="1364" x2="1144" y2="1364" stroke="#CBD5E1" />
+  <text x="96" y="1402" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="12" font-weight="700" fill="#64748B">BODY COPY · 16px EN / 18px NE (1.5x LINE HEIGHT)</text>
+  <text x="96" y="1434" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="16" fill="#1B2A3A">Manage policies, renewals, and timed mock exams.</text>
+  <text x="560" y="1436" font-family="'Noto Sans Devanagari', 'Nirmala UI', sans-serif" font-size="18" fill="#1B2A3A">पोलिसी, नवीकरण र समयबद्ध परीक्षा अभ्यास गर्नुहोस्।</text>
+
+  <line x1="96" y1="1464" x2="1144" y2="1464" stroke="#CBD5E1" />
+  <text x="96" y="1502" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="12" font-weight="700" fill="#64748B">CAPTION &amp; LEGAL DISCLAIMER · 12px EN / 14px NE</text>
+  <text x="96" y="1532" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="12" fill="#475569">Learn With Sulav is an independent educational platform and is not affiliated with or endorsed by the Nepal Insurance Authority (NIA).</text>
+  <text x="96" y="1562" font-family="'Noto Sans Devanagari', 'Nirmala UI', sans-serif" font-size="14" fill="#475569">Learn With Sulav एक स्वतन्त्र शैक्षिक प्लेटफर्म हो र नेपाल बीमा प्राधिकरण (NIA) सँग आबद्ध छैन।</text>
+
+  <!-- Footer -->
+  <text x="64" y="1700" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="12" font-weight="600" fill="#64748B">Learn With Sulav · sulavs.com.np · Corporate Brand Identity System</text>
+  <text x="1176" y="1700" text-anchor="end" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="12" font-weight="700" fill="#0B4F8A">Page 1 of 2</text>
+</svg>

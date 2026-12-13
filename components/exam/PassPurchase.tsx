@@ -288,16 +288,16 @@ export function PassPurchase({
             key={p.code}
             onClick={() => selectPackage(p.code)}
             className={`relative rounded-2xl border-2 bg-white p-4 text-left shadow-sm transition ${
-              form.packageCode === p.code ? 'border-[#F15A24] ring-1 ring-[#F15A24]' : 'border-slate-200 hover:border-slate-300'
+              form.packageCode === p.code ? 'border-[#E8590C] ring-1 ring-[#E8590C]' : 'border-slate-200 hover:border-slate-300'
             }`}
           >
             {p.featured && (
-              <span className="absolute right-3 top-3 rounded-full bg-[#F15A24] px-2 py-0.5 text-xs font-bold text-white">
+              <span className="absolute right-3 top-3 rounded-full bg-[#E8590C] px-2 py-0.5 text-xs font-bold text-white">
                 Best value
               </span>
             )}
-            <h3 className="font-bold text-[#0A4F8A]">{p.name.en}</h3>
-            <p className="mt-1 text-2xl font-extrabold text-[#2D3748]">Rs {p.amount}</p>
+            <h3 className="font-bold text-[#0B4F8A]">{p.name.en}</h3>
+            <p className="mt-1 text-2xl font-extrabold text-[#1B2A3A]">Rs {p.amount}</p>
             <p className="text-xs text-slate-500">{p.days} days access</p>
             <p className="mt-2 text-sm text-slate-600">{p.summary.en}</p>
           </button>
@@ -305,7 +305,7 @@ export function PassPurchase({
       </div>
 
       <Card className="p-5">
-        <h2 className="text-lg font-bold text-[#0A4F8A]">Activate {selected.name.en}</h2>
+        <h2 className="text-lg font-bold text-[#0B4F8A]">Activate {selected.name.en}</h2>
         <p className="mt-1 text-sm text-slate-600">
           Pay online with eSewa or Khalti, or choose a QR payment and upload its voucher for review.
         </p>
@@ -320,7 +320,7 @@ export function PassPurchase({
           <div className="mt-4 rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm">
             <div className="flex items-center justify-between">
               <span>
-                Status: <b className="capitalize text-[#0A4F8A]">{invoiceStatus ? String(invoiceStatus).replaceAll('_', ' ') : orderChecking ? 'Checking...' : 'Unavailable'}</b>
+                Status: <b className="capitalize text-[#0B4F8A]">{invoiceStatus ? String(invoiceStatus).replaceAll('_', ' ') : orderChecking ? 'Checking...' : 'Unavailable'}</b>
               </span>
               {order?.expiresAt && (
                 <span className="text-xs text-slate-500">

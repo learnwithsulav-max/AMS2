@@ -3,10 +3,10 @@ import QRCode from 'qrcode';
 // Draws the learner's details onto the supplied certificate template.
 // Coordinates are in pixels of the 1754 x 1241 template (150 dpi A4 landscape).
 const W = 1754;
-const NAVY = '#0A4F8A';
-const ORANGE = '#F15A24';
+const NAVY = '#0B4F8A';
+const ORANGE = '#E8590C';
 const GOLD = '#D4B64C';
-const PAPER = '#F7FAFC';
+const PAPER = '#F4F8FC';
 const INK_MUTED = '#526273';
 const BORDER_LIGHT = '#D9E2EC';
 

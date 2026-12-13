@@ -61,7 +61,7 @@ export function LegalPage({ kind }: { kind: LegalKind }) {
   const { lang } = useI18n();
   const page = content[kind][lang];
   return <Shell site="root"><article className="mx-auto max-w-3xl px-4 py-12 sm:py-16">
-    <a href="/" className="text-sm font-semibold text-[#0A4F8A] underline underline-offset-4">{lang === 'en' ? '← Home' : '← गृहपृष्ठ'}</a>
+    <a href="/" className="text-sm font-semibold text-[#0B4F8A] underline underline-offset-4">{lang === 'en' ? '← Home' : '← गृहपृष्ठ'}</a>
     <h1 className="mt-6 text-3xl font-extrabold text-slate-950 sm:text-4xl">{page.title}</h1>
     <p className="mt-4 leading-relaxed text-slate-700">{page.intro}</p>
     <div className="mt-8 space-y-7">{page.sections.map(([title, body]) => <section key={title}><h2 className="text-lg font-bold text-slate-900">{title}</h2><p className="mt-2 leading-relaxed text-slate-700">{body}</p></section>)}</div>

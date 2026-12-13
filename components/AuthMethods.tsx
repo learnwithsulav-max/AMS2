@@ -105,7 +105,7 @@ export function AuthMethods({ portal }: { portal: Portal }) {
             value={magicEmail}
             onChange={(e) => setMagicEmail(e.target.value)}
             placeholder="you@example.com"
-            className="min-w-0 flex-1 rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-[#0A4F8A]"
+            className="min-w-0 flex-1 rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-[#0B4F8A]"
           />
           <Btn type="submit" disabled={busy}>{busy ? '...' : 'Send Link'}</Btn>
         </div>

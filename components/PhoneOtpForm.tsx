@@ -131,7 +131,7 @@ export function PhoneOtpForm({ portal, name = '' }: PhoneOtpFormProps) {
       {message && <p className={`text-sm ${isError ? 'text-red-700' : 'text-slate-700'}`} role={isError ? 'alert' : 'status'}>{message}</p>}
       <Btn type="submit" disabled={busy}>{busy ? 'Please wait…' : sentTo ? 'Verify and sign in' : 'Send verification code'}</Btn>
       {sentTo && (
-        <button type="button" className="text-sm font-semibold text-[#0A4F8A] underline" onClick={() => { setSentTo(''); setCode(''); setMessage(''); }}>
+        <button type="button" className="text-sm font-semibold text-[#0B4F8A] underline" onClick={() => { setSentTo(''); setCode(''); setMessage(''); }}>
           Change phone number or delivery method
         </button>
       )}

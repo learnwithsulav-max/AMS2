@@ -72,7 +72,7 @@ export function PortalSidebar({
           </span>
           <button
             type="button"
-            className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-bold text-[#0A4F8A] shadow-xs"
+            className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-bold text-[#0B4F8A] shadow-xs"
             aria-expanded={mobileOpen}
             onClick={() => setMobileOpen((open) => !open)}
           >
@@ -92,8 +92,8 @@ export function PortalSidebar({
                   className={cx(
                     'flex shrink-0 items-center gap-1.5 rounded-lg border px-3 py-2 text-xs font-semibold transition cursor-pointer',
                     isActive
-                      ? 'border-[#F15A24] bg-[#0A4F8A] text-white shadow-xs'
-                      : 'border-slate-200 bg-white text-slate-700 hover:border-[#0A4F8A]/40 hover:text-[#0A4F8A]'
+                      ? 'border-[#E8590C] bg-[#0B4F8A] text-white shadow-xs'
+                      : 'border-slate-200 bg-white text-slate-700 hover:border-[#0B4F8A]/40 hover:text-[#0B4F8A]'
                   )}
                 >
                   <span aria-hidden="true">{getItemIcon(item.id, item.icon)}</span>
@@ -112,7 +112,7 @@ export function PortalSidebar({
             // eslint-disable-next-line @next/next/no-img-element
             <img src={photo} alt="" className="h-11 w-11 rounded-full object-cover" />
           ) : (
-            <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-[#0A4F8A] text-sm font-bold text-white">{initials || 'U'}</span>
+            <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-[#0B4F8A] text-sm font-bold text-white">{initials || 'U'}</span>
           )}
           <div className="min-w-0">
             <p className="truncate text-sm font-bold text-slate-900">{displayName}</p>
@@ -141,8 +141,8 @@ export function PortalSidebar({
                       className={cx(
                         'flex w-full items-center justify-between gap-2 rounded-lg border-l-4 border-transparent px-2.5 py-2 text-left text-sm font-medium transition cursor-pointer',
                         isActive
-                          ? 'border-[#F15A24] bg-[#0A4F8A] text-white shadow-xs'
-                          : 'text-slate-700 hover:bg-blue-50 hover:text-[#0A4F8A]'
+                          ? 'border-[#E8590C] bg-[#0B4F8A] text-white shadow-xs'
+                          : 'text-slate-700 hover:bg-blue-50 hover:text-[#0B4F8A]'
                       )}
                     >
                       <span className="flex min-w-0 items-center gap-2.5">
@@ -161,7 +161,7 @@ export function PortalSidebar({
                         <span
                           className={cx(
                             'shrink-0 rounded-full px-2 py-0.5 text-[10px] font-bold',
-                            isActive ? 'bg-[#F15A24] text-white' : 'bg-orange-100 text-[#F15A24]'
+                            isActive ? 'bg-[#E8590C] text-white' : 'bg-orange-100 text-[#E8590C]'
                           )}
                         >
                           {item.badge}

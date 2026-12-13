@@ -172,7 +172,7 @@ export function Plans({ uid }: { uid: string }) {
           <div className="flex items-center gap-3 text-sm">
             <span className="font-semibold">{rows.length}{trialPlan ? '/5' : ''} policies</span>
             {drafts.length > 0 && <span className="text-amber-700">{drafts.length} offline draft(s)</span>}
-            <a href="/billing" className="rounded-lg bg-[#F15A24] px-4 py-2 font-semibold text-white">Upgrade</a>
+            <a href="/billing" className="rounded-lg bg-[#E8590C] px-4 py-2 font-semibold text-white">Upgrade</a>
           </div>
         </Card>
       )}
@@ -258,7 +258,7 @@ export function Plans({ uid }: { uid: string }) {
                   <td className="px-3 py-2 capitalize">{r.premium_mode} · {r.term_years} yrs</td>
                   <td className="px-3 py-2 font-semibold">{npr(r.premium)}</td>
                   <td className="px-3 py-2">{weightPct(r.premium_mode, r.term_years) * 100}%</td>
-                  <td className="px-3 py-2 font-bold text-[#0A4F8A]">{npr(weighted(r))}</td>
+                  <td className="px-3 py-2 font-bold text-[#0B4F8A]">{npr(weighted(r))}</td>
                   <td className="px-3 py-2 text-xs">{r.issue_date}</td>
                   <td className="px-3 py-2 text-xs">
                     {r.nominee_name ? (
@@ -270,7 +270,7 @@ export function Plans({ uid }: { uid: string }) {
                   </td>
                   <td className="px-3 py-2">
                     <div className="flex items-center gap-2">
-                      <button className="text-xs font-semibold text-[#0A4F8A] underline" onClick={() => setDocumentPolicy(r)}>
+                      <button className="text-xs font-semibold text-[#0B4F8A] underline" onClick={() => setDocumentPolicy(r)}>
                         Vault
                       </button>
                       <button className="text-xs font-semibold text-slate-600 hover:text-slate-900" onClick={() => setSelectedDetail(r)}>
@@ -357,7 +357,7 @@ export function Plans({ uid }: { uid: string }) {
               </div>
               <div>
                 <span className="text-xs text-slate-500 uppercase font-semibold">Weighted Premium:</span>
-                <p className="font-black text-[#0A4F8A]">{npr(weighted(selectedDetail))}</p>
+                <p className="font-black text-[#0B4F8A]">{npr(weighted(selectedDetail))}</p>
               </div>
               <div>
                 <span className="text-xs text-slate-500 uppercase font-semibold">Net Commission:</span>
@@ -432,7 +432,7 @@ export function Plans({ uid }: { uid: string }) {
               <CompanySelectRow company={form.company}>
                 <select
                   id="policy-company"
-                  className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:border-[#0A4F8A] focus:outline-none"
+                  className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:border-[#0B4F8A] focus:outline-none"
                   value={form.company || ''}
                   onChange={set('company')}
                 >
@@ -550,7 +550,7 @@ export function Plans({ uid }: { uid: string }) {
       {upgradePrompt && (
         <Modal title="Choose an Agency Package" onClose={() => setUpgradePrompt(false)}>
           <p className="text-sm text-slate-600">The free trial supports up to five policies. Choose Agent Basic or Agent Pro to manage unlimited client records.</p>
-          <a href="/billing" className="mt-4 inline-flex rounded-lg bg-[#F15A24] px-4 py-2.5 text-sm font-semibold text-white">View Subscription Packages</a>
+          <a href="/billing" className="mt-4 inline-flex rounded-lg bg-[#E8590C] px-4 py-2.5 text-sm font-semibold text-white">View Subscription Packages</a>
         </Modal>
       )}
 

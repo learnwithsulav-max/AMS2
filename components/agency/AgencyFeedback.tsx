@@ -51,10 +51,10 @@ export function AgencyFeedback({ uid }: { uid: string }) {
   return (
     <div className="mx-auto grid max-w-4xl gap-5">
       <header>
-        <h1 className="text-2xl font-extrabold text-[#0A4F8A]">Feature request or bug report</h1>
+        <h1 className="text-2xl font-extrabold text-[#0B4F8A]">Feature request or bug report</h1>
         <p className="mt-1 text-sm text-slate-600">
           Send a request directly to the Learn With Sulav admin team. Prefer email?{' '}
-          <a className="font-semibold text-[#0A4F8A] underline" href={`mailto:${BRAND.contact.emails.feedback}`}>
+          <a className="font-semibold text-[#0B4F8A] underline" href={`mailto:${BRAND.contact.emails.feedback}`}>
             {BRAND.contact.emails.feedback}
           </a>.
         </p>
@@ -85,7 +85,7 @@ export function AgencyFeedback({ uid }: { uid: string }) {
           <Card key={row.id} className="p-4">
             <div className="flex flex-wrap justify-between gap-2">
               <b>{row.title}</b>
-              <span className="text-sm capitalize text-[#0A4F8A]">{row.status}</span>
+              <span className="text-sm capitalize text-[#0B4F8A]">{row.status}</span>
             </div>
             <p className="mt-1 text-xs capitalize text-slate-500">
               {row.kind.replace('_', ' ')} · {row.category} · {new Date(row.created_at).toLocaleDateString()}

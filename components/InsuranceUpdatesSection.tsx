@@ -73,7 +73,7 @@ export function InsuranceUpdatesSection({
     >
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <p className="text-xs font-bold uppercase tracking-wider text-[#F15A24]">
+          <p className="text-xs font-bold uppercase tracking-wider text-[#E8590C]">
             {lang === 'ne' ? 'दैनिक बीमा अपडेट र समाचार' : 'Daily Insurance Brief & News'}
           </p>
           <h2 className={cx('mt-1 font-extrabold text-slate-900', compact ? 'text-xl' : 'text-2xl sm:text-3xl')}>
@@ -110,7 +110,7 @@ export function InsuranceUpdatesSection({
               </span>
             </div>
 
-            <h3 className="mt-3 text-lg font-extrabold leading-snug text-[#0A4F8A] sm:text-xl">
+            <h3 className="mt-3 text-lg font-extrabold leading-snug text-[#0B4F8A] sm:text-xl">
               {todayPost.title[lang]}
             </h3>
             <p className="mt-2.5 text-sm leading-relaxed text-slate-700">
@@ -132,7 +132,7 @@ export function InsuranceUpdatesSection({
               <button
                 type="button"
                 onClick={() => setShowArchive((v) => !v)}
-                className="text-xs font-bold text-[#0A4F8A] hover:underline"
+                className="text-xs font-bold text-[#0B4F8A] hover:underline"
               >
                 {showArchive
                   ? lang === 'ne' ? '▲ अघिल्ला अपडेट लुकाउनुहोस्' : '▲ Hide recent daily updates'
@@ -190,7 +190,7 @@ export function InsuranceUpdatesSection({
                   rel="noopener noreferrer"
                   className="group block py-3 transition first:pt-1 last:pb-1"
                 >
-                  <p className="text-sm font-semibold text-slate-800 group-hover:text-[#0A4F8A] group-hover:underline">
+                  <p className="text-sm font-semibold text-slate-800 group-hover:text-[#0B4F8A] group-hover:underline">
                     {item.title}
                   </p>
                   <div className="mt-1 flex items-center gap-2 text-[11px] font-medium text-slate-500">
@@ -200,7 +200,7 @@ export function InsuranceUpdatesSection({
                     {formatNewsDate(item.publishedAt) && (
                       <span>• {formatNewsDate(item.publishedAt)}</span>
                     )}
-                    <span className="ml-auto text-[#0A4F8A] opacity-80 group-hover:opacity-100">
+                    <span className="ml-auto text-[#0B4F8A] opacity-80 group-hover:opacity-100">
                       {lang === 'ne' ? 'पढ्नुहोस् →' : 'Read →'}
                     </span>
                   </div>

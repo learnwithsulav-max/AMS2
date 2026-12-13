@@ -224,7 +224,7 @@ export function AuthCard({ title, allowRegister = true }: { title: string; allow
   return (
     <div className="mx-auto max-w-xl px-4 py-8">
       <Card className="p-6 sm:p-8">
-        <h1 className="text-2xl font-black text-[#0A4F8A]">{title}</h1>
+        <h1 className="text-2xl font-black text-[#0B4F8A]">{title}</h1>
         <p className="mt-1 text-sm text-slate-600">
           {mode === 'login'
             ? 'Sign in to access your agent portal, pipeline, and insurance tools.'
@@ -243,7 +243,7 @@ export function AuthCard({ title, allowRegister = true }: { title: string; allow
               }}
               className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
                 authMethod === 'password'
-                  ? 'bg-[#0A4F8A] text-white shadow-sm'
+                  ? 'bg-[#0B4F8A] text-white shadow-sm'
                   : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
               }`}
             >
@@ -257,7 +257,7 @@ export function AuthCard({ title, allowRegister = true }: { title: string; allow
               }}
               className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
                 authMethod === 'phone'
-                  ? 'bg-[#0A4F8A] text-white shadow-sm'
+                  ? 'bg-[#0B4F8A] text-white shadow-sm'
                   : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
               }`}
             >
@@ -271,7 +271,7 @@ export function AuthCard({ title, allowRegister = true }: { title: string; allow
               }}
               className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
                 authMethod === 'social'
-                  ? 'bg-[#0A4F8A] text-white shadow-sm'
+                  ? 'bg-[#0B4F8A] text-white shadow-sm'
                   : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
               }`}
             >
@@ -323,7 +323,7 @@ export function AuthCard({ title, allowRegister = true }: { title: string; allow
                   <CompanySelectRow company={f.company}>
                     <select
                       id="company-select"
-                      className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:border-[#0A4F8A] focus:outline-none"
+                      className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:border-[#0B4F8A] focus:outline-none"
                       value={f.company || ''}
                       onChange={set('company')}
                     >
@@ -352,7 +352,7 @@ export function AuthCard({ title, allowRegister = true }: { title: string; allow
                     type="text"
                     required
                     placeholder="Enter your branch name"
-                    className="rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-[#0A4F8A] focus:outline-none"
+                    className="rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-[#0B4F8A] focus:outline-none"
                     value={f.branch || ''}
                     onChange={set('branch')}
                   />
@@ -436,7 +436,7 @@ export function AuthCard({ title, allowRegister = true }: { title: string; allow
                 <button
                   type="button"
                   onClick={() => { setForgotMode(true); setMsg(''); setResetSent(''); }}
-                  className="text-xs font-bold text-[#0A4F8A] underline cursor-pointer"
+                  className="text-xs font-bold text-[#0B4F8A] underline cursor-pointer"
                 >
                   Forgot Password?
                 </button>
@@ -448,7 +448,7 @@ export function AuthCard({ title, allowRegister = true }: { title: string; allow
         {mode === 'login' && authMethod === 'password' && forgotMode && (
           <form onSubmit={handleForgotPassword} className="mt-5 grid gap-4 rounded-xl border border-slate-200 bg-slate-50 p-4">
             <div className="flex items-center justify-between">
-              <h2 className="text-base font-extrabold text-[#0A4F8A]">Reset your password</h2>
+              <h2 className="text-base font-extrabold text-[#0B4F8A]">Reset your password</h2>
               <button type="button" onClick={() => setForgotMode(false)} className="text-xs font-bold text-slate-600 underline cursor-pointer">
                 Back to Log in
               </button>
@@ -611,7 +611,7 @@ export function AuthCard({ title, allowRegister = true }: { title: string; allow
           <div className="mt-6 border-t border-slate-200 pt-4 text-center">
             <button
               type="button"
-              className="text-sm font-semibold text-[#0A4F8A] hover:underline"
+              className="text-sm font-semibold text-[#0B4F8A] hover:underline"
               onClick={() => {
                 setMode(mode === 'login' ? 'register' : 'login');
                 setMsg('');

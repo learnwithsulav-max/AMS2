@@ -51,7 +51,7 @@ export async function POST(request: Request) {
     const mark = await readFile(join(process.cwd(), 'public', 'logo.png'));
     const tileLogo = await sharp(mark).resize({ width: 130, height: 130, fit: 'inside' }).png().toBuffer();
     const tile = await sharp(Buffer.from(`<svg width="260" height="260" xmlns="http://www.w3.org/2000/svg"><image href="data:image/png;base64,${tileLogo.toString('base64')}" x="65" y="65" width="130" height="130" opacity="0.12" preserveAspectRatio="xMidYMid meet"/></svg>`)).png().toBuffer();
-    const badge = await sharp(Buffer.from(`<svg width="160" height="36" xmlns="http://www.w3.org/2000/svg"><rect width="160" height="36" rx="8" fill="#0A4F8A" fill-opacity="0.45"/><image href="data:image/png;base64,${tileLogo.toString('base64')}" x="66" y="4" width="28" height="28" opacity="0.75" preserveAspectRatio="xMidYMid meet"/></svg>`)).png().toBuffer();
+    const badge = await sharp(Buffer.from(`<svg width="160" height="36" xmlns="http://www.w3.org/2000/svg"><rect width="160" height="36" rx="8" fill="#0B4F8A" fill-opacity="0.45"/><image href="data:image/png;base64,${tileLogo.toString('base64')}" x="66" y="4" width="28" height="28" opacity="0.75" preserveAspectRatio="xMidYMid meet"/></svg>`)).png().toBuffer();
     image = await sharp(raw).rotate().resize({ width: 1800, height: 1800, fit: 'inside', withoutEnlargement: true }).composite([{ input: tile, tile: true, blend: 'over' }, { input: badge, gravity: 'southeast', blend: 'over' }]).jpeg({ quality: 82 }).toBuffer();
   } catch { return NextResponse.json({ error: 'This voucher image could not be processed.' }, { status: 400 }); }
   const id = randomUUID();

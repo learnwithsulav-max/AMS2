@@ -178,9 +178,9 @@ export function ThoughtOfTheDayModal({ onClose }: { onClose: () => void }) {
 
       // Decorative gold/navy accent line
       const divGrad = ctx.createLinearGradient(size / 2 - 210, 0, size / 2 + 210, 0);
-      divGrad.addColorStop(0, '#0A4F8A');
+      divGrad.addColorStop(0, '#0B4F8A');
       divGrad.addColorStop(0.5, '#D4A037');
-      divGrad.addColorStop(1, '#0A4F8A');
+      divGrad.addColorStop(1, '#0B4F8A');
       ctx.strokeStyle = divGrad;
       ctx.lineWidth = 5;
       ctx.beginPath();
@@ -336,7 +336,7 @@ export function ThoughtOfTheDayModal({ onClose }: { onClose: () => void }) {
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -bottom-12 -left-12 h-44 w-44 rounded-full bg-[#F15A24]/20 blur-3xl"
+            className="pointer-events-none absolute -bottom-12 -left-12 h-44 w-44 rounded-full bg-[#E8590C]/20 blur-3xl"
           />
 
           {/* Close button in LearnWithSulav brand orange */}
@@ -344,7 +344,7 @@ export function ThoughtOfTheDayModal({ onClose }: { onClose: () => void }) {
             type="button"
             onClick={onClose}
             aria-label="Close Thought of the Day"
-            className="absolute right-3 top-3 z-20 flex h-9 w-9 items-center justify-center rounded-full bg-[#F15A24] text-xl font-extrabold text-white shadow-md ring-2 ring-white/85 transition hover:bg-[#d94d1a] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A4F8A] cursor-pointer"
+            className="absolute right-3 top-3 z-20 flex h-9 w-9 items-center justify-center rounded-full bg-[#E8590C] text-xl font-extrabold text-white shadow-md ring-2 ring-white/85 transition hover:bg-[#d94d1a] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B4F8A] cursor-pointer"
           >
             ×
           </button>
@@ -390,7 +390,7 @@ export function ThoughtOfTheDayModal({ onClose }: { onClose: () => void }) {
                   <path
                     d="M6 12 C 65 2, 115 22, 175 10 C 205 4, 235 8, 254 12"
                     fill="none"
-                    stroke="#0A4F8A"
+                    stroke="#0B4F8A"
                     strokeWidth="3.5"
                     strokeLinecap="round"
                   />

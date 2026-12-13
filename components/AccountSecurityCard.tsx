@@ -81,7 +81,7 @@ export function AccountSecurityCard({ currentEmail }: { currentEmail?: string | 
 
   return (
     <details className="mt-5 rounded-xl border border-slate-200 bg-slate-50/70 p-4">
-      <summary className="cursor-pointer list-none font-bold text-sm text-[#0A4F8A] flex items-center justify-between">
+      <summary className="cursor-pointer list-none font-bold text-sm text-[#0B4F8A] flex items-center justify-between">
         <span>🔐 Account Security (Change Password, Email &amp; Phone)</span>
         <span className="text-xs text-slate-500">Manage ▾</span>
       </summary>

@@ -35,7 +35,7 @@ export function BlogIndexClient({ posts }: { posts: BlogPost[] }) {
   return (
     <Shell site="root">
       {/* Blog Header Banner */}
-      <section className="border-b border-slate-200 bg-[#0A4F8A] text-white">
+      <section className="border-b border-slate-200 bg-[#0B4F8A] text-white">
         <div className="mx-auto flex max-w-7xl flex-col gap-4 px-4 py-10 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-start gap-3.5">
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -78,8 +78,8 @@ export function BlogIndexClient({ posts }: { posts: BlogPost[] }) {
                 className={cx(
                   'rounded-full px-4 py-1.5 text-xs font-bold transition cursor-pointer',
                   active
-                    ? 'bg-[#0A4F8A] text-white shadow-xs'
-                    : 'border border-slate-200 bg-white text-[#2D3748] hover:border-[#0A4F8A]/40'
+                    ? 'bg-[#0B4F8A] text-white shadow-xs'
+                    : 'border border-slate-200 bg-white text-[#1B2A3A] hover:border-[#0B4F8A]/40'
                 )}
               >
                 {lang === 'ne' ? CATEGORY_NE[cat] : cat}
@@ -90,7 +90,7 @@ export function BlogIndexClient({ posts }: { posts: BlogPost[] }) {
 
         {/* Featured Today's Insurance Brief Hero Card */}
         {featured && (
-          <Card className="overflow-hidden border-[#0A4F8A]/25 bg-gradient-to-br from-white via-blue-50/40 to-orange-50/40 p-0">
+          <Card className="overflow-hidden border-[#0B4F8A]/25 bg-gradient-to-br from-white via-blue-50/40 to-orange-50/40 p-0">
             <div className="grid items-stretch lg:grid-cols-[1.15fr_.85fr]">
               <div className="p-6 sm:p-8 flex flex-col justify-between">
                 <div>
@@ -108,12 +108,12 @@ export function BlogIndexClient({ posts }: { posts: BlogPost[] }) {
                     </span>
                   </div>
 
-                  <h2 className="mt-4 text-2xl font-extrabold leading-snug text-[#0A4F8A] sm:text-3xl">
+                  <h2 className="mt-4 text-2xl font-extrabold leading-snug text-[#0B4F8A] sm:text-3xl">
                     <a href={`/blog/${featured.slug}`} className="hover:underline">
                       {featured[lang].headline}
                     </a>
                   </h2>
-                  <p className="mt-3 text-base leading-relaxed text-[#2D3748]">
+                  <p className="mt-3 text-base leading-relaxed text-[#1B2A3A]">
                     {featured[lang].excerpt}
                   </p>
 
@@ -128,13 +128,13 @@ export function BlogIndexClient({ posts }: { posts: BlogPost[] }) {
                 </div>
 
                 <div className="mt-6 flex flex-wrap items-center gap-3">
-                  <LinkBtn href={`/blog/${featured.slug}`} variant="cta" className="bg-[#F15A24] hover:bg-[#d94d1a]">
+                  <LinkBtn href={`/blog/${featured.slug}`} variant="cta" className="bg-[#E8590C] hover:bg-[#d94d1a]">
                     {lang === 'ne' ? 'पूरा लेख र पोस्टर हेर्नुहोस् →' : 'Read Article & Poster →'}
                   </LinkBtn>
                   <a
                     href={`/api/blog-poster?slug=${encodeURIComponent(featured.slug)}&lang=${lang}`}
                     download={`${featured.slug}-${lang}-poster.png`}
-                    className="rounded-lg border border-[#0A4F8A] bg-white px-4 py-2.5 text-sm font-bold text-[#0A4F8A] transition hover:bg-blue-50"
+                    className="rounded-lg border border-[#0B4F8A] bg-white px-4 py-2.5 text-sm font-bold text-[#0B4F8A] transition hover:bg-blue-50"
                   >
                     ⬇ {lang === 'ne' ? 'पोस्टर डाउनलोड' : 'Download Poster'}
                   </a>
@@ -159,7 +159,7 @@ export function BlogIndexClient({ posts }: { posts: BlogPost[] }) {
         {rest.length > 0 && (
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {rest.map((post) => (
-              <Card key={post.slug} className="flex h-full flex-col justify-between overflow-hidden border-slate-200 p-0 transition hover:border-[#0A4F8A]/40 hover:shadow-md">
+              <Card key={post.slug} className="flex h-full flex-col justify-between overflow-hidden border-slate-200 p-0 transition hover:border-[#0B4F8A]/40 hover:shadow-md">
                 <div>
                   {post.coverImage && (
                     <a href={`/blog/${post.slug}`} className="block aspect-video w-full overflow-hidden bg-slate-100">
@@ -179,12 +179,12 @@ export function BlogIndexClient({ posts }: { posts: BlogPost[] }) {
                       </Badge>
                       <span className="font-medium text-slate-500">{post.date}</span>
                     </div>
-                    <h3 className="mt-3 text-lg font-extrabold leading-snug text-[#0A4F8A]">
+                    <h3 className="mt-3 text-lg font-extrabold leading-snug text-[#0B4F8A]">
                       <a href={`/blog/${post.slug}`} className="hover:underline">
                         {post[lang].headline}
                       </a>
                     </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-[#2D3748]">
+                    <p className="mt-2 text-sm leading-relaxed text-[#1B2A3A]">
                       {post[lang].excerpt}
                     </p>
                   </div>
@@ -192,14 +192,14 @@ export function BlogIndexClient({ posts }: { posts: BlogPost[] }) {
                 <div className="flex items-center justify-between border-t border-slate-100 px-6 py-3.5">
                   <a
                     href={`/blog/${post.slug}`}
-                    className="text-sm font-bold text-[#F15A24] hover:underline"
+                    className="text-sm font-bold text-[#E8590C] hover:underline"
                   >
                     {lang === 'ne' ? 'थप पढ्नुहोस् →' : 'Read article →'}
                   </a>
                   <a
                     href={`/api/blog-poster?slug=${encodeURIComponent(post.slug)}&lang=${lang}`}
                     download={`${post.slug}-${lang}-poster.png`}
-                    className="text-xs font-bold text-[#0A4F8A] hover:underline"
+                    className="text-xs font-bold text-[#0B4F8A] hover:underline"
                   >
                     ⬇ {lang === 'ne' ? 'पोस्टर' : 'Poster'}
                   </a>
@@ -211,7 +211,7 @@ export function BlogIndexClient({ posts }: { posts: BlogPost[] }) {
 
         {/* Conversion Banners to Portals */}
         <div className="grid gap-5 md:grid-cols-2">
-          <Card className="border-blue-200 bg-[#0A4F8A] p-6 text-white">
+          <Card className="border-blue-200 bg-[#0B4F8A] p-6 text-white">
             <p className="text-xs font-bold uppercase tracking-wider text-orange-200">
               {lang === 'ne' ? 'बीमा अभिकर्ताका लागि' : 'For Insurance Agents'}
             </p>
@@ -223,19 +223,19 @@ export function BlogIndexClient({ posts }: { posts: BlogPost[] }) {
                 ? 'पोलिसी रेकर्ड, फलोअप रिमाइन्डर र TDI/BDI क्याल्कुलेटर ७ दिन निःशुल्क प्रयोग गर्नुहोस्।'
                 : 'Track policy renewals, client follow-ups, and TDI/BDI quotes with a 7-day free trial.'}
             </p>
-            <LinkBtn href={siteUrl('agency')} variant="cta" className="mt-4 bg-[#F15A24] hover:bg-[#d94d1a]">
+            <LinkBtn href={siteUrl('agency')} variant="cta" className="mt-4 bg-[#E8590C] hover:bg-[#d94d1a]">
               {lang === 'ne' ? '७-दिने निःशुल्क परीक्षण →' : 'Start 7-Day Free Trial →'}
             </LinkBtn>
           </Card>
 
           <Card className="border-orange-200 bg-orange-50/70 p-6">
-            <p className="text-xs font-bold uppercase tracking-wider text-[#F15A24]">
+            <p className="text-xs font-bold uppercase tracking-wider text-[#E8590C]">
               {lang === 'ne' ? 'परीक्षा तयारीका लागि' : 'For Licensing Candidates'}
             </p>
-            <h3 className="mt-1 text-xl font-extrabold text-[#0A4F8A]">
+            <h3 className="mt-1 text-xl font-extrabold text-[#0B4F8A]">
               {lang === 'ne' ? '५० प्रश्नको अभ्यास परीक्षा सुरु गर्नुहोस्' : 'Practice 50-Question Timed Mock Exams'}
             </h3>
-            <p className="mt-2 text-sm text-[#2D3748]">
+            <p className="mt-2 text-sm text-[#1B2A3A]">
               {lang === 'ne'
                 ? 'अंग्रेजी र नेपालीमा ९० मिनेटको टाइमर, तुरुन्त नतिजा र प्रमाणपत्रसहित तयारी गर्नुहोस्।'
                 : 'Prepare with 90-minute timed tests, instant answer review, and practice certificates.'}

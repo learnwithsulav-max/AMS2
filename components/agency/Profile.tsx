@@ -71,9 +71,9 @@ export function Profile({ profile, reload }: { profile: any; reload: () => void 
         <div className="flex items-center gap-4">
           {profile.avatar_url ? (
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={profile.avatar_url} alt="" className="h-20 w-20 rounded-full object-cover border-2 border-[#0A4F8A]" />
+            <img src={profile.avatar_url} alt="" className="h-20 w-20 rounded-full object-cover border-2 border-[#0B4F8A]" />
           ) : (
-            <div className="flex h-20 w-20 items-center justify-center rounded-full bg-[#0A4F8A] text-2xl font-bold text-white">
+            <div className="flex h-20 w-20 items-center justify-center rounded-full bg-[#0B4F8A] text-2xl font-bold text-white">
               {(profile.name || '?')[0]}
             </div>
           )}
@@ -83,7 +83,7 @@ export function Profile({ profile, reload }: { profile: any; reload: () => void 
               <Badge tone={profile.membership === 'premium' ? 'gold' : 'slate'}>{profile.membership}</Badge>
             </div>
             <p className="text-sm text-slate-600 mt-0.5">
-              Referral Code: <b className="select-all text-[#0A4F8A] font-mono">{profile.referral_code}</b>
+              Referral Code: <b className="select-all text-[#0B4F8A] font-mono">{profile.referral_code}</b>
             </p>
             <p className="text-xs text-slate-500">
               Branch: {profile.branch || 'Not Set'} · {stats.count} Policies Issued
@@ -94,14 +94,14 @@ export function Profile({ profile, reload }: { profile: any; reload: () => void 
         {/* Official Cadre Badge */}
         <div className="rounded-xl border border-blue-200 bg-blue-50/70 p-3.5 text-right w-full sm:w-auto">
           <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">Official Cadre</span>
-          <p className="text-base font-black text-[#0A4F8A]">{titleInfo.name}</p>
+          <p className="text-base font-black text-[#0B4F8A]">{titleInfo.name}</p>
           <p className="text-[11px] text-slate-600 max-w-xs">{titleInfo.description}</p>
         </div>
       </div>
 
       {titleInfo.nextTitle && (
         <div className="mb-6 rounded-lg bg-orange-50 border border-orange-200 p-3.5 text-xs text-slate-700">
-          <span className="font-bold text-[#F15A24]">Next Title Milestone ({titleInfo.nextTitle.name}):</span>{' '}
+          <span className="font-bold text-[#E8590C]">Next Title Milestone ({titleInfo.nextTitle.name}):</span>{' '}
           {titleInfo.nextTitle.requirement}
         </div>
       )}
@@ -125,7 +125,7 @@ export function Profile({ profile, reload }: { profile: any; reload: () => void 
             id="profile-branch"
             type="text"
             placeholder="Enter your branch name"
-            className="rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-[#0A4F8A] focus:outline-none"
+            className="rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-[#0B4F8A] focus:outline-none"
             value={f.branch}
             onChange={set('branch')}
           />

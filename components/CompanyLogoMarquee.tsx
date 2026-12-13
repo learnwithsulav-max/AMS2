@@ -27,8 +27,8 @@ const CATEGORY_TABS: {
 const BADGE_STYLE: Record<InsuranceEntityType, string> = {
   regulator: 'bg-red-50 text-red-700 ring-red-200',
   reinsurance: 'bg-purple-50 text-purple-700 ring-purple-200',
-  life: 'bg-blue-50 text-[#0A4F8A] ring-blue-200',
-  'non-life': 'bg-orange-50 text-[#F15A24] ring-orange-200',
+  life: 'bg-blue-50 text-[#0B4F8A] ring-blue-200',
+  'non-life': 'bg-orange-50 text-[#E8590C] ring-orange-200',
   micro: 'bg-emerald-50 text-emerald-700 ring-emerald-200',
 };
 
@@ -53,7 +53,7 @@ function CompanyCard({
       target="_blank"
       rel="noopener noreferrer"
       title={`${company.name} — ${lang === 'ne' ? 'आधिकारिक वेबसाइट खोल्नुहोस्' : 'Visit official website'}`}
-      className="group flex shrink-0 items-center gap-3 rounded-xl border border-slate-200 bg-slate-50/80 px-3.5 py-2.5 transition duration-200 hover:-translate-y-0.5 hover:border-[#0A4F8A]/40 hover:bg-white hover:shadow-md"
+      className="group flex shrink-0 items-center gap-3 rounded-xl border border-slate-200 bg-slate-50/80 px-3.5 py-2.5 transition duration-200 hover:-translate-y-0.5 hover:border-[#0B4F8A]/40 hover:bg-white hover:shadow-md"
     >
       <div className="flex h-12 w-24 shrink-0 items-center justify-center rounded-lg bg-white p-1 ring-1 ring-slate-200/80">
         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -66,12 +66,12 @@ function CompanyCard({
       </div>
       <div className="min-w-0 flex-1">
         <div className="flex items-center gap-1.5">
-          <span className="truncate text-sm font-bold text-slate-800 group-hover:text-[#0A4F8A]">
+          <span className="truncate text-sm font-bold text-slate-800 group-hover:text-[#0B4F8A]">
             {company.shortName}
           </span>
           <span
             aria-hidden="true"
-            className="text-xs text-slate-400 transition group-hover:translate-x-0.5 group-hover:text-[#0A4F8A]"
+            className="text-xs text-slate-400 transition group-hover:translate-x-0.5 group-hover:text-[#0B4F8A]"
           >
             ↗
           </span>
@@ -121,7 +121,7 @@ export function CompanyLogoMarquee() {
       <div className="mx-auto max-w-7xl px-4">
         <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <p className="text-xs font-bold uppercase tracking-wider text-[#0A4F8A]">
+            <p className="text-xs font-bold uppercase tracking-wider text-[#0B4F8A]">
               {lang === 'ne'
                 ? 'नेपाल बीमा प्राधिकरण (NIA) अन्तर्गतका सबै बीमा क्षेत्रका संस्थाहरू'
                 : 'Nepal Insurance Ecosystem · NIA, Reinsurance, Life, Non-Life & Micro'}
@@ -147,7 +147,7 @@ export function CompanyLogoMarquee() {
                   className={cx(
                     'rounded-full px-3 py-1 text-xs font-bold transition cursor-pointer',
                     active
-                      ? 'bg-[#0A4F8A] text-white shadow-xs'
+                      ? 'bg-[#0B4F8A] text-white shadow-xs'
                       : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
                   )}
                 >

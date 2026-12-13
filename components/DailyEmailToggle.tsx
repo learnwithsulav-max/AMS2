@@ -69,7 +69,7 @@ export function DailyEmailToggle({ className }: { className?: string }) {
         </button>
       </div>
       {statusMsg && (
-        <p className="mt-1.5 text-xs font-medium text-[#0A4F8A]" role="status">
+        <p className="mt-1.5 text-xs font-medium text-[#0B4F8A]" role="status">
           {statusMsg}
         </p>
       )}

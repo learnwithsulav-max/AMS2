@@ -1,6 +1,16 @@
 export const BRAND = {
   name: 'Learn With Sulav',
   owner: 'Sulav Sapkota',
+  tagline: {
+    en: 'Learn. Protect. Grow.',
+    ne: 'सिक्नुस्. सुरक्षित हुनुस्. अघि बढ्नुस्.',
+  },
+  colors: {
+    primary: '#0B4F8A',
+    accent: '#E8590C',
+    text: '#1B2A3A',
+    bgLight: '#F4F8FC',
+  },
   invoice: {
     sellerName: 'LearnWithSulav (Sulav Sapkota)',
     panNumber: '116516071',

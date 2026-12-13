@@ -30,9 +30,9 @@ export function TrendChart({ title, description, points, formatValue = (value: n
             const y = padding + line * (height - padding * 2) / 3;
             return <line key={line} x1={padding} y1={y} x2={width - padding} y2={y} stroke="#e2e8f0" strokeDasharray="4 5" />;
           })}
-          {coords.length > 1 && <polygon points={area} fill="#0A4F8A" opacity="0.08" />}
-          {coords.length > 1 && <polyline points={polyline} fill="none" stroke="#0A4F8A" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />}
-          {coords.map(({ x, y }, index) => <circle key={points[index].label} cx={x} cy={y} r="5" fill="#F15A24" stroke="white" strokeWidth="2" />)}
+          {coords.length > 1 && <polygon points={area} fill="#0B4F8A" opacity="0.08" />}
+          {coords.length > 1 && <polyline points={polyline} fill="none" stroke="#0B4F8A" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />}
+          {coords.map(({ x, y }, index) => <circle key={points[index].label} cx={x} cy={y} r="5" fill="#E8590C" stroke="white" strokeWidth="2" />)}
         </svg>
         <div className="mt-1 flex justify-between gap-2 text-xs text-slate-500">
           {points.map((point) => <span key={point.label} className="text-center">{point.label}</span>)}
@@ -57,7 +57,7 @@ export function BarChart({ title, description, points }: {
           <div key={point.label} className="grid grid-cols-[5.5rem_1fr_2.5rem] items-center gap-3 text-xs">
             <span className="truncate text-slate-600">{point.label}</span>
             <div className="h-3 overflow-hidden rounded-full bg-slate-100">
-              <div className="h-full rounded-full bg-[#F15A24]" style={{ width: `${point.value / max * 100}%` }} />
+              <div className="h-full rounded-full bg-[#E8590C]" style={{ width: `${point.value / max * 100}%` }} />
             </div>
             <b className="text-right text-slate-800">{point.value}</b>
           </div>

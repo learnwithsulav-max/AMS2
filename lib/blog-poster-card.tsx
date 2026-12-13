@@ -21,7 +21,7 @@ export function BlogPosterElement({
         display: 'flex',
         flexDirection: 'column',
         padding: '42px',
-        background: 'linear-gradient(135deg, #072448 0%, #0A4F8A 55%, #061D3B 100%)',
+        background: 'linear-gradient(135deg, #072448 0%, #0B4F8A 55%, #061D3B 100%)',
         fontFamily: '"Plus Jakarta Sans", "Noto Sans Devanagari", sans-serif',
       }}
     >
@@ -44,9 +44,9 @@ export function BlogPosterElement({
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
-            background: '#0A4F8A',
+            background: '#0B4F8A',
             padding: '24px 36px',
-            borderBottom: '6px solid #F15A24',
+            borderBottom: '6px solid #E8590C',
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
@@ -70,7 +70,7 @@ export function BlogPosterElement({
 
           <div
             style={{
-              background: '#F15A24',
+              background: '#E8590C',
               color: '#FFFFFF',
               fontSize: '18px',
               fontWeight: 700,
@@ -96,7 +96,7 @@ export function BlogPosterElement({
             style={{
               fontSize: '18px',
               fontWeight: 700,
-              color: '#F15A24',
+              color: '#E8590C',
               fontFamily: '"Noto Sans Devanagari", "Plus Jakarta Sans", sans-serif',
             }}
           >
@@ -109,7 +109,7 @@ export function BlogPosterElement({
               fontSize: lang === 'ne' ? '38px' : '36px',
               fontWeight: 700,
               lineHeight: 1.3,
-              color: '#0A4F8A',
+              color: '#0B4F8A',
               fontFamily: '"Noto Sans Devanagari", "Plus Jakarta Sans", sans-serif',
             }}
           >
@@ -122,7 +122,7 @@ export function BlogPosterElement({
               fontSize: '22px',
               fontWeight: 700,
               lineHeight: 1.5,
-              color: '#2D3748',
+              color: '#1B2A3A',
               fontFamily: '"Noto Sans Devanagari", "Plus Jakarta Sans", sans-serif',
             }}
           >
@@ -164,7 +164,7 @@ export function BlogPosterElement({
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
-            background: '#F7FAFC',
+            background: '#F4F8FC',
             borderTop: '1px solid #E2E8F0',
             padding: '18px 36px',
           }}
@@ -173,7 +173,7 @@ export function BlogPosterElement({
             Powered by Learn With Sulav · Independent Insurance Portal
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-            <div style={{ fontSize: '18px', fontWeight: 700, color: '#0A4F8A' }}>
+            <div style={{ fontSize: '18px', fontWeight: 700, color: '#0B4F8A' }}>
               Sulav Sapkota
             </div>
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -185,7 +185,7 @@ export function BlogPosterElement({
               style={{
                 borderRadius: '999px',
                 objectFit: 'cover',
-                border: '2px solid #F15A24',
+                border: '2px solid #E8590C',
               }}
             />
           </div>
