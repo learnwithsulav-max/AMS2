@@ -90,21 +90,21 @@ export async function renderDailyThoughtPng(dateKey: string) {
   const neSvg = neLines.map((line, index) => `<text x="600" y="${neStart + index * 50}" text-anchor="middle" class="ne">${xml(line)}</text>`).join('');
   const svg = `<svg width="1200" height="1200" viewBox="0 0 1200 1200" xmlns="http://www.w3.org/2000/svg">
     <defs>
-      <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#072448"/><stop offset=".55" stop-color="#0B4F8A"/><stop offset="1" stop-color="#061D3B"/></linearGradient>
-      <linearGradient id="card" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".66" stop-color="#F4F7FB"/><stop offset="1" stop-color="#E8F0F8"/></linearGradient>
+      <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0B4F8A"/><stop offset="1" stop-color="#083C6A"/></linearGradient>
+      <linearGradient id="card" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".66" stop-color="#F4F8FC"/><stop offset="1" stop-color="#E8F0F8"/></linearGradient>
       <clipPath id="founder"><circle cx="1040" cy="1080" r="62"/></clipPath>
       <style>
-        .brand { font: 800 48px Arial, sans-serif; fill: #0A2E5C; }
+        .brand { font: 800 48px Arial, sans-serif; fill: #0B4F8A; }
         .site { font: 600 23px Arial, sans-serif; fill: #64748B; }
-        .title { font: 900 42px Arial, sans-serif; fill: #0A2E5C; letter-spacing: 2px; }
-        .en { font: 700 30px Georgia, serif; fill: #0F294A; }
-        .ne { font: 700 30px 'Noto Sans Devanagari', Arial, sans-serif; fill: #0F294A; }
+        .title { font: 900 42px Arial, sans-serif; fill: #0B4F8A; letter-spacing: 2px; }
+        .en { font: 700 30px Georgia, serif; fill: #1B2A3A; }
+        .ne { font: 700 30px 'Noto Sans Devanagari', Arial, sans-serif; fill: #1B2A3A; }
         .author { font: 600 22px Arial, sans-serif; fill: #64748B; }
         .date { font: 600 22px 'Noto Sans Devanagari', Arial, sans-serif; fill: #475569; }
       </style>
     </defs>
     <rect width="1200" height="1200" fill="url(#bg)"/>
-    <rect x="44" y="44" width="1112" height="1112" rx="38" fill="url(#card)" stroke="#D4A037" stroke-width="5"/>
+    <rect x="44" y="44" width="1112" height="1112" rx="38" fill="url(#card)" stroke="#0B4F8A" stroke-width="5"/>
     <image href="data:image/png;base64,${logo.toString('base64')}" x="100" y="82" width="118" height="118" preserveAspectRatio="xMidYMid meet"/>
     <text x="245" y="137" class="brand">LearnWithSulav</text>
     <text x="248" y="174" class="site">sulavs.com.np</text>
@@ -115,7 +115,7 @@ export async function renderDailyThoughtPng(dateKey: string) {
     <text x="600" y="${neStart - 65}" text-anchor="middle" class="author">नेपाली</text>
     ${neSvg}
     <text x="600" y="${neStart + neLines.length * 50 + 24}" text-anchor="middle" class="author">${xml(quote.enAuthor)} · ${xml(quote.neAuthor)}</text>
-    <path d="M235 1015 H965" stroke="#D4A037" stroke-width="2"/>
+    <path d="M235 1015 H965" stroke="#0B4F8A" stroke-width="2"/>
     <text x="600" y="1074" text-anchor="middle" class="date">${xml(dateKey)} · LearnWithSulav</text>
     <image href="data:image/jpeg;base64,${founder.toString('base64')}" x="978" y="1018" width="124" height="124" preserveAspectRatio="xMidYMid slice" clip-path="url(#founder)"/>
   </svg>`;
@@ -131,7 +131,6 @@ export function makeDailyEmail(dateKey: string, recipientName: string) {
   const dateBsNe = adToBs(dateKey).formattedBsNe;
   const firstName = recipientName.trim().split(/\s+/)[0] || 'Friend';
   const name = escapeHtml(firstName);
-  const imageUrl = `https://www.sulavs.com.np/api/daily-thought-image?date=${encodeURIComponent(dateKey)}`;
   const subject = `Daily note (${dateKey}): ${topic} — Sulav Sapkota`;
   const text = [
     `Namaste ${firstName},`,
@@ -151,8 +150,8 @@ export function makeDailyEmail(dateKey: string, recipientName: string) {
     'Tip: If this email landed in Promotions, drag it to Primary so future updates arrive directly in your inbox.',
   ].join('\n');
 
-  // Personal-letter HTML layout (avoids heavy newsletter wrappers/hero banners that trigger Gmail Promotions)
-  const html = `<!doctype html><html><body style="margin:0;padding:16px;background:#ffffff;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,'Noto Sans Devanagari',sans-serif;color:#1e293b;font-size:15px;line-height:1.7"><div style="max-width:600px;margin:0 auto"><div style="margin:0 0 18px;padding:18px 20px;border-radius:14px;background:linear-gradient(135deg,#072448,#0B4F8A,#061D3B);color:#ffffff;text-align:center;border:2px solid #D4A037"><p style="margin:0 0 6px;font-size:12px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:#fbbf24">✨ Thought of the Day</p><p style="margin:0 0 12px;font-size:13px;color:#dbeafe">${escapeHtml(dateBsNe)}</p><p style="margin:0 0 8px;font-family:Georgia,'Times New Roman',serif;font-size:19px;font-weight:700;line-height:1.45">“${escapeHtml(quote.en)}”</p><p style="margin:0 0 8px;font-size:15px;font-weight:700;line-height:1.65">“${escapeHtml(quote.ne)}”</p><p style="margin:0;font-size:12px;color:#dbeafe">${escapeHtml(quote.enAuthor)} · ${escapeHtml(quote.neAuthor)}</p></div><p style="margin:0 0 14px">Namaste ${name},</p><p style="margin:0 0 14px">Here is a quick note for your day (<b>${escapeHtml(topic)}</b>):</p><p style="margin:0 0 14px">${escapeHtml(speech.en)}</p><p lang="ne" style="margin:0 0 20px;line-height:1.85">${escapeHtml(speech.ne)}</p><p style="margin:0 0 18px"><img src="${imageUrl}" alt="Thought of the Day: ${escapeHtml(quote.en)} / ${escapeHtml(quote.ne)}" width="460" style="display:block;width:100%;max-width:460px;height:auto;border-radius:10px;border:1px solid #e2e8f0"></p><p style="margin:0 0 4px">Warm regards,</p><p style="margin:0 0 18px"><b>Sulav Sapkota</b><br><span style="color:#64748b;font-size:13px">Learn With Sulav · <a href="https://www.sulavs.com.np" style="color:#0B4F8A;text-decoration:none">sulavs.com.np</a></span></p><p style="margin:0;padding-top:12px;border-top:1px solid #e2e8f0;font-size:12px;color:#64748b">Tip: If this landed in Promotions, move it to Primary so you don’t miss daily updates.</p></div></body></html>`;
+  // Unified Thought of the Day card matching the website modal design + native HTML Devanagari rendering
+  const html = `<!doctype html><html><body style="margin:0;padding:16px;background:#ffffff;font-family:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,'Noto Sans Devanagari',sans-serif;color:#1B2A3A;font-size:15px;line-height:1.7"><div style="max-width:600px;margin:0 auto"><div style="margin:0 0 20px;padding:14px;border-radius:16px;background:linear-gradient(135deg,#0B4F8A 0%,#083C6A 100%)"><div style="border-radius:12px;border:2px solid #0B4F8A;overflow:hidden;background:#ffffff"><div style="padding:22px 20px 18px;text-align:center;background:#ffffff"><img src="https://www.sulavs.com.np/logo.png" alt="LearnWithSulav" width="44" height="44" style="display:inline-block;vertical-align:middle;margin-right:10px" /><span style="font-size:20px;font-weight:800;color:#0B4F8A;vertical-align:middle">LearnWith<span style="color:#E8590C">Sulav</span></span><p style="margin:4px 0 2px;font-size:12px;font-weight:700;color:#1B2A3A">Sulavs.com.np · info@sulavs.com.np</p><p style="margin:0 0 14px;font-size:11px;color:#475569">WhatsApp: +977 9857053594 · Call: 9847303594</p><p style="margin:0 0 8px;font-size:22px;font-weight:900;letter-spacing:1px;color:#0B4F8A">THOUGHT OF THE DAY</p><div style="width:160px;height:4px;margin:0 auto 16px;border-radius:99px;background:linear-gradient(90deg,#0B4F8A 0%,#E8590C 100%)"></div><p style="margin:0 0 6px;font-family:Georgia,'Times New Roman',serif;font-size:18px;font-weight:700;line-height:1.45;color:#1B2A3A">“${escapeHtml(quote.en)}”</p><p style="margin:0;font-size:13px;font-weight:600;color:#475569">— ${escapeHtml(quote.enAuthor)}</p></div><div style="padding:20px 20px 18px;text-align:center;background:linear-gradient(180deg,#0B4F8A 0%,#083C6A 100%);color:#ffffff"><p lang="ne" style="margin:0 0 6px;font-size:17px;font-weight:700;line-height:1.65;color:#ffffff">“${escapeHtml(quote.ne)}”</p><p lang="ne" style="margin:0 0 14px;font-size:13px;font-weight:600;color:#E2E8F0">— ${escapeHtml(quote.neAuthor)}।</p><p style="margin:0;padding-top:12px;border-top:1px solid rgba(255,255,255,0.25);font-size:12px;color:#E2E8F0"><b>Sulav Sapkota</b> · Founder, LearnWithSulav · ${escapeHtml(dateBsNe)}</p></div></div></div><p style="margin:0 0 14px">Namaste ${name},</p><p style="margin:0 0 14px">Here is a quick note for your day (<b>${escapeHtml(topic)}</b>):</p><p style="margin:0 0 14px;color:#1B2A3A">${escapeHtml(speech.en)}</p><p lang="ne" style="margin:0 0 18px;line-height:1.85;color:#1B2A3A">${escapeHtml(speech.ne)}</p><p style="margin:0 0 20px"><a href="https://www.sulavs.com.np" style="display:inline-block;background:#E8590C;color:#ffffff;font-size:14px;font-weight:700;text-decoration:none;padding:10px 18px;border-radius:8px">Open Thought of the Day on Website →</a></p><p style="margin:0 0 4px">Warm regards,</p><p style="margin:0 0 18px"><b>Sulav Sapkota</b><br><span style="color:#64748B;font-size:13px">Learn With Sulav · <a href="https://www.sulavs.com.np" style="color:#0B4F8A;text-decoration:none">sulavs.com.np</a></span></p><p style="margin:0;padding-top:12px;border-top:1px solid #e2e8f0;font-size:12px;color:#64748B">Tip: If this landed in Promotions, move it to Primary so you don’t miss daily updates.</p></div></body></html>`;
   return { subject, text, html };
 }
 

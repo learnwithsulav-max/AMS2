@@ -55,8 +55,11 @@ export function DailyThoughtCardElement({
                 <span>LearnWith</span>
                 <span style={{ color: '#E8590C' }}>Sulav</span>
               </div>
-              <div style={{ fontSize: '20px', fontWeight: 700, color: '#475569' }}>
-                LearnWithSulav.com
+              <div style={{ fontSize: '20px', fontWeight: 700, color: '#1B2A3A' }}>
+                Sulavs.com.np
+              </div>
+              <div style={{ fontSize: '15px', fontWeight: 600, color: '#475569', marginTop: '2px' }}>
+                info@sulavs.com.np · WhatsApp: +977 9857053594
               </div>
             </div>
           </div>
@@ -107,7 +110,9 @@ export function DailyThoughtCardElement({
           }}
         >
           <div style={{ flex: 1, height: '2px', background: '#0B4F8A', opacity: 0.45 }} />
-          <div style={{ fontSize: '28px', color: '#0B4F8A', fontWeight: 700 }}>★</div>
+          <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" fill="#0B4F8A" />
+          </svg>
           <div style={{ flex: 1, height: '2px', background: '#0B4F8A', opacity: 0.45 }} />
         </div>
 
@@ -141,7 +146,7 @@ export function DailyThoughtCardElement({
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'space-between',
-              borderTop: '1px solid rgba(212,160,55,0.45)',
+              borderTop: '1px solid rgba(255,255,255,0.25)',
               paddingTop: '18px',
             }}
           >
@@ -156,8 +161,13 @@ export function DailyThoughtCardElement({
               {`${bsFormattedNe} · sulavs.com.np`}
             </div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-              <div style={{ fontSize: '20px', fontWeight: 700, color: '#FDE68A' }}>
-                Sulav Sapkota
+              <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end' }}>
+                <div style={{ fontSize: '20px', fontWeight: 700, color: '#FFFFFF' }}>
+                  Sulav Sapkota
+                </div>
+                <div style={{ fontSize: '14px', fontWeight: 600, color: '#CBD5E1' }}>
+                  Founder, LearnWithSulav
+                </div>
               </div>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
@@ -168,7 +178,7 @@ export function DailyThoughtCardElement({
                 style={{
                   borderRadius: '999px',
                   objectFit: 'cover',
-                  border: '2px solid #D4A037',
+                  border: '2px solid #E8590C',
                 }}
               />
             </div>
