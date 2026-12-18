@@ -76,15 +76,22 @@ export function DailyThoughtCardElement({
             THOUGHT OF THE DAY
           </div>
 
-          <div
-            style={{
-              marginTop: '14px',
-              width: '320px',
-              height: '6px',
-              borderRadius: '99px',
-              background: 'linear-gradient(90deg, #0B4F8A 0%, #E8590C 100%)',
-            }}
-          />
+          <svg width="340" height="24" viewBox="0 0 260 22" style={{ marginTop: '12px' }}>
+            <path
+              d="M6 12 C 65 2, 115 22, 175 10 C 205 4, 235 8, 254 12"
+              fill="none"
+              stroke="#0B4F8A"
+              strokeWidth="3.5"
+              strokeLinecap="round"
+            />
+            <path
+              d="M20 15 C 85 20, 140 2, 210 14 C 228 17, 242 13, 250 10"
+              fill="none"
+              stroke="#E8590C"
+              strokeWidth="2.8"
+              strokeLinecap="round"
+            />
+          </svg>
 
           <div
             style={{
@@ -152,33 +159,39 @@ export function DailyThoughtCardElement({
           >
             <div
               style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '10px',
                 fontSize: '20px',
                 fontWeight: 700,
                 color: '#E2E8F0',
                 fontFamily: '"Noto Sans Devanagari", "Plus Jakarta Sans", sans-serif',
               }}
             >
-              {`${bsFormattedNe} · sulavs.com.np`}
+              <svg width="24" height="30" viewBox="0 0 24 30" aria-hidden="true">
+                <polygon points="2,2 22,12 10,14 22,26 2,28" fill="#DC143C" stroke="#003893" strokeWidth="2.2" strokeLinejoin="round" />
+              </svg>
+              <span>{`${bsFormattedNe} · sulavs.com.np`}</span>
             </div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
               <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end' }}>
-                <div style={{ fontSize: '20px', fontWeight: 700, color: '#FFFFFF' }}>
+                <div style={{ fontSize: '22px', fontWeight: 700, color: '#FFFFFF' }}>
                   Sulav Sapkota
                 </div>
-                <div style={{ fontSize: '14px', fontWeight: 600, color: '#CBD5E1' }}>
+                <div style={{ fontSize: '15px', fontWeight: 600, color: '#CBD5E1' }}>
                   Founder, LearnWithSulav
                 </div>
               </div>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={founderSrc}
-                width={64}
-                height={64}
+                width={80}
+                height={80}
                 alt="Sulav Sapkota"
                 style={{
                   borderRadius: '999px',
                   objectFit: 'cover',
-                  border: '2px solid #E8590C',
+                  border: '3px solid #E8590C',
                 }}
               />
             </div>

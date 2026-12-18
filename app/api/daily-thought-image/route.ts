@@ -72,7 +72,9 @@ async function loadFonts() {
 }
 
 export async function GET(request: Request) {
-  const dateParam = new URL(request.url).searchParams.get('date') || '';
+  const url = new URL(request.url);
+  const dateParam = url.searchParams.get('date') || '';
+  const isDownload = url.searchParams.get('download') === '1';
   const dateKey = /^\d{4}-\d{2}-\d{2}$/.test(dateParam)
     ? dateParam
     : getNepalDateKey();
@@ -101,6 +103,7 @@ export async function GET(request: Request) {
         height: 1200,
         headers: {
           'Cache-Control': 'public, max-age=86400, s-maxage=86400',
+          ...(isDownload ? { 'Content-Disposition': `attachment; filename="LearnWithSulav-Thought-${dateKey}.png"` } : {}),
         },
         fonts: [
           {

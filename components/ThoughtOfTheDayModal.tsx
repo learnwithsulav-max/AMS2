@@ -123,6 +123,9 @@ export function ThoughtOfTheDayModal({ onClose }: { onClose: () => void }) {
       loadImage('/sulav-sapkota-photo.jpeg'),
     ]);
 
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = 'high';
+
       // Outer deep blue background (locked #0B4F8A -> #083C6A)
       const bgGrad = ctx.createLinearGradient(0, 0, size, size);
       bgGrad.addColorStop(0, '#0B4F8A');
@@ -175,16 +178,22 @@ export function ThoughtOfTheDayModal({ onClose }: { onClose: () => void }) {
       ctx.font = '900 44px "Plus Jakarta Sans", Arial, sans-serif';
       ctx.fillText('THOUGHT OF THE DAY', size / 2, pad + 226);
 
-      // Decorative accent line
-      const divGrad = ctx.createLinearGradient(size / 2 - 210, 0, size / 2 + 210, 0);
-      divGrad.addColorStop(0, '#0B4F8A');
-      divGrad.addColorStop(0.5, '#E8590C');
-      divGrad.addColorStop(1, '#0B4F8A');
-      ctx.strokeStyle = divGrad;
+      // Double wavy blue & orange accent lines (matching website modal)
+      ctx.lineCap = 'round';
+      ctx.strokeStyle = '#0B4F8A';
       ctx.lineWidth = 5;
       ctx.beginPath();
-      ctx.moveTo(size / 2 - 200, pad + 254);
-      ctx.bezierCurveTo(size / 2 - 70, pad + 236, size / 2 + 70, pad + 272, size / 2 + 200, pad + 254);
+      ctx.moveTo(size / 2 - 205, pad + 252);
+      ctx.bezierCurveTo(size / 2 - 90, pad + 236, size / 2 + 10, pad + 268, size / 2 + 100, pad + 250);
+      ctx.bezierCurveTo(size / 2 + 145, pad + 240, size / 2 + 180, pad + 246, size / 2 + 205, pad + 252);
+      ctx.stroke();
+
+      ctx.strokeStyle = '#E8590C';
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.moveTo(size / 2 - 185, pad + 258);
+      ctx.bezierCurveTo(size / 2 - 65, pad + 266, size / 2 + 30, pad + 236, size / 2 + 140, pad + 256);
+      ctx.bezierCurveTo(size / 2 + 170, pad + 262, size / 2 + 188, pad + 254, size / 2 + 200, pad + 250);
       ctx.stroke();
 
       // English quote and author
@@ -230,34 +239,40 @@ export function ThoughtOfTheDayModal({ onClose }: { onClose: () => void }) {
       ctx.fillText(`— ${quote.neAuthor}।`, size / 2, ny + 4);
 
       // Footer date with Nepal flag
-      ctx.fillStyle = 'rgba(255,255,255,0.72)';
+      ctx.fillStyle = 'rgba(255,255,255,0.88)';
       ctx.font = '600 20px "Noto Sans Devanagari", Arial, sans-serif';
       const dateWidth = ctx.measureText(bs.formattedBsNe).width;
-      const flagWidth = 30;
-      const flagHeight = 38;
-      const dateY = pad + cardH - 30;
-      drawNepalFlag(ctx, size / 2 - dateWidth / 2 - flagWidth - 12, dateY - 32, flagWidth, flagHeight);
-      ctx.fillText(bs.formattedBsNe, size / 2, dateY);
+      const flagWidth = 26;
+      const flagHeight = 32;
+      const dateY = pad + cardH - 28;
+      drawNepalFlag(ctx, size / 2 - dateWidth / 2 - flagWidth - 10, dateY - 26, flagWidth, flagHeight);
+      ctx.fillText(bs.formattedBsNe, size / 2 + 10, dateY);
 
-      // Founder identity
+      // Founder identity (sharp center-cropped circle)
+      const avatarR = 40;
+      const avatarCx = size / 2 - 122;
+      const avatarCy = pad + cardH - 104;
+      const srcSide = Math.min(founder.naturalWidth || founder.width, founder.naturalHeight || founder.height);
+      const srcX = ((founder.naturalWidth || founder.width) - srcSide) / 2;
+      const srcY = ((founder.naturalHeight || founder.height) - srcSide) / 2;
       ctx.save();
       ctx.beginPath();
-      ctx.arc(size / 2 - 112, pad + cardH - 102, 34, 0, Math.PI * 2);
+      ctx.arc(avatarCx, avatarCy, avatarR, 0, Math.PI * 2);
       ctx.clip();
-      ctx.drawImage(founder, size / 2 - 146, pad + cardH - 136, 68, 68);
+      ctx.drawImage(founder, srcX, srcY, srcSide, srcSide, avatarCx - avatarR, avatarCy - avatarR, avatarR * 2, avatarR * 2);
       ctx.restore();
       ctx.strokeStyle = '#E8590C';
       ctx.lineWidth = 3;
       ctx.beginPath();
-      ctx.arc(size / 2 - 112, pad + cardH - 102, 35, 0, Math.PI * 2);
+      ctx.arc(avatarCx, avatarCy, avatarR + 1, 0, Math.PI * 2);
       ctx.stroke();
       ctx.textAlign = 'left';
       ctx.fillStyle = '#FFFFFF';
       ctx.font = '700 24px "Plus Jakarta Sans", Arial, sans-serif';
-      ctx.fillText('Sulav Sapkota', size / 2 - 66, pad + cardH - 94);
-      ctx.fillStyle = 'rgba(255,255,255,0.78)';
+      ctx.fillText('Sulav Sapkota', avatarCx + avatarR + 16, avatarCy - 2);
+      ctx.fillStyle = 'rgba(226,232,240,0.92)';
       ctx.font = '600 18px "Plus Jakarta Sans", Arial, sans-serif';
-      ctx.fillText('Founder, LearnWithSulav', size / 2 - 66, pad + cardH - 68);
+      ctx.fillText('Founder, LearnWithSulav', avatarCx + avatarR + 16, avatarCy + 24);
 
       return await new Promise<Blob>((resolve, reject) => {
         canvas.toBlob((blob) => {
@@ -425,7 +440,22 @@ export function ThoughtOfTheDayModal({ onClose }: { onClose: () => void }) {
                 “{quote.ne}”
               </p>
               <p className="mt-1 text-sm font-semibold text-slate-200">— {quote.neAuthor}।</p>
-              <p className="mt-3 inline-flex items-center justify-center gap-1.5 text-[11px] font-medium text-blue-200/90">
+
+              {/* Founder identity */}
+              <div className="mt-5 flex items-center justify-center gap-3 border-t border-white/20 pt-4">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/sulav-sapkota-photo.jpeg"
+                  alt="Sulav Sapkota"
+                  className="h-12 w-12 rounded-full border-2 border-[#E8590C] object-cover"
+                />
+                <div className="text-left leading-tight">
+                  <p className="text-sm font-bold text-white">Sulav Sapkota</p>
+                  <p className="text-xs font-medium text-slate-200">Founder, LearnWithSulav</p>
+                </div>
+              </div>
+
+              <p className="mt-3 inline-flex items-center justify-center gap-1.5 text-[11px] font-medium text-blue-100">
                 <NepalFlagIcon className="inline-block h-3.5 w-3" />
                 <span>{bs.formattedBsNe}</span>
               </p>
@@ -438,7 +468,7 @@ export function ThoughtOfTheDayModal({ onClose }: { onClose: () => void }) {
               type="button"
               onClick={handleDownloadPng}
               disabled={downloading}
-              className="rounded-lg bg-[#D4A037] px-4 py-2 text-xs font-extrabold text-slate-950 transition hover:bg-[#e5b349] disabled:opacity-50 cursor-pointer"
+              className="rounded-lg bg-[#E8590C] px-4 py-2 text-xs font-extrabold text-white shadow-sm transition hover:bg-[#CF4E0A] disabled:opacity-50 cursor-pointer"
             >
               {downloading ? 'Preparing PNG...' : '⬇ Download Square PNG'}
             </button>
