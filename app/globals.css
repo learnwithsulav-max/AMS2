@@ -1,21 +1,46 @@
+@config "../tailwind.config.ts";
 @import "tailwindcss";
 
 @theme {
-  --color-navy: #0B4F8A;
-  --color-navy-800: #083C6A;
-  --color-brand: #0B4F8A;
-  --color-gold: #E8590C;
-  --color-ember: #E8590C;
-  --color-paper: #F4F8FC;
-  --color-ink: #1B2A3A;
-  --color-slate-50: #F4F8FC;
-  --color-slate-600: #1B2A3A;
-  --color-slate-700: #1B2A3A;
-  --font-sans: 'Plus Jakarta Sans', 'Noto Sans Devanagari', system-ui, sans-serif;
+  --color-navy: #113459;
+  --color-brand: #1B538D;
+  --color-orange: #E65124;
+  --color-soft: #F4F7FA;
+  --color-white: #FFFFFF;
+  --font-sans: var(--font-poppins), var(--font-noto-devanagari), sans-serif;
 }
 
-html { font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', system-ui, sans-serif; }
-body { @apply bg-paper text-ink antialiased; }
+:root {
+  color-scheme: light;
+  --background: #F4F7FA;
+  --foreground: #113459;
+  --surface: #FFFFFF;
+  --brand: #1B538D;
+  --accent: #E65124;
+  --border: #DDE5EC;
+  --success: #113459;
+  --warning: #E65124;
+  --error: #113459;
+  --info: #1B538D;
+}
+
+.dark {
+  color-scheme: dark;
+  --background: #113459;
+  --foreground: #FFFFFF;
+  --surface: #1B538D;
+  --brand: #F4F7FA;
+  --accent: #E65124;
+  --border: #1B538D;
+  --success: #F4F7FA;
+  --warning: #E65124;
+  --error: #FFFFFF;
+  --info: #F4F7FA;
+}
+
+html { font-family: var(--font-poppins), var(--font-noto-devanagari), sans-serif; }
+body { background: var(--background); color: var(--foreground); -webkit-font-smoothing: antialiased; }
+.font-devanagari { font-family: var(--font-noto-devanagari), sans-serif; line-height: 1.6; }
 @media print { header, footer, .no-print { display: none !important; } }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 

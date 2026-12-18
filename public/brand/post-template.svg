@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1080" viewBox="0 0 1080 1080">
+  <rect width="1080" height="1080" fill="#F4F7FA"/>
+  <rect x="54" y="54" width="972" height="972" rx="24" fill="#FFFFFF" stroke="#113459" stroke-opacity=".15"/>
+  <circle cx="170" cy="170" r="48" fill="#1B538D"/><circle cx="200" cy="140" r="14" fill="#E65124"/>
+  <text x="245" y="185" fill="#113459" font-family="Poppins, sans-serif" font-size="50" font-weight="700">SulavS</text>
+  <text x="540" y="520" text-anchor="middle" fill="#113459" font-family="Poppins, sans-serif" font-size="76" font-weight="700">Clear next step.</text>
+  <text x="540" y="610" text-anchor="middle" fill="#113459" font-family="Poppins, sans-serif" font-size="38">Add the approved service headline here.</text>
+  <rect x="365" y="745" width="350" height="86" rx="18" fill="#E65124"/>
+  <text x="540" y="801" text-anchor="middle" fill="#FFFFFF" font-family="Poppins, sans-serif" font-size="28" font-weight="700">Request a Service</text>
+</svg>

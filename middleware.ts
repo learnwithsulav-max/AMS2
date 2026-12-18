@@ -2,12 +2,10 @@ import { NextResponse, type NextRequest } from 'next/server';
 import { updateSession } from '@/utils/supabase/middleware';
 import { resolveSite } from '@/lib/site-routing';
 
-// Multi-domain routing: one Next.js app serves four portals.
-//   sulavs.com.np         -> /sites/root
-//   agency.sulavs.com.np  -> /sites/agency
-//   exam.sulavs.com.np    -> /sites/exam
-//   admin.sulavs.com.np   -> /sites/admin
-// Vercel preview override: add ?site=exam on a *.vercel.app deployment.
+// Multi-domain routing:
+//   sulavs.com.np        -> SulavS master hub
+//   learn.sulavs.com.np  -> existing Learn With Sulav app
+//   agency/exam legacy   -> redirects to learn.sulavs.com.np/agency or /exam
 export async function middleware(req: NextRequest) {
   const refreshedCookies = await updateSession(req);
   const url = req.nextUrl.clone();
@@ -17,6 +15,57 @@ export async function middleware(req: NextRequest) {
 
   const host = req.headers.get('host')?.split(':')[0]?.toLowerCase().replace(/\.$/, '') || '';
   const rootDomain = (process.env.NEXT_PUBLIC_ROOT_DOMAIN || 'sulavs.com.np').replace(/^www\./i, '').toLowerCase();
+  const isRootHost = host === rootDomain || host === `www.${rootDomain}`;
+  const learnHost = `learn.${rootDomain}`;
+
+  if (host === `agency.${rootDomain}`) {
+    const destination = new URL(`/agency${url.pathname === '/' ? '' : url.pathname}${url.search}`, `https://${learnHost}`);
+    return NextResponse.redirect(destination, 301);
+  }
+  if (host === `exam.${rootDomain}`) {
+    const destination = new URL(`/exam${url.pathname === '/' ? '' : url.pathname}${url.search}`, `https://${learnHost}`);
+    return NextResponse.redirect(destination, 301);
+  }
+
+  if (host === learnHost) {
+    let internalPath: string;
+    if (url.pathname === '/' || url.pathname === '/home') {
+      internalPath = '/sites/root';
+    } else if (url.pathname === '/agency' || url.pathname.startsWith('/agency/')) {
+      internalPath = `/sites/agency${url.pathname === '/agency' ? '' : url.pathname.slice('/agency'.length)}`;
+    } else if (url.pathname === '/exam' || url.pathname.startsWith('/exam/')) {
+      internalPath = `/sites/exam${url.pathname === '/exam' ? '' : url.pathname.slice('/exam'.length)}`;
+    } else {
+      internalPath = `/sites/root${url.pathname}`;
+    }
+    url.pathname = internalPath;
+    const response = NextResponse.rewrite(url, { request: req });
+    refreshedCookies.forEach(({ name, value, ...options }) => response.cookies.set(name, value, options));
+    return response;
+  }
+
+  const legacyLearnPaths = /^\/(?:free-mock|blog(?:\/.*)?|privacy|terms|reset-password|agents(?:\/.*)?)$/i;
+  if (isRootHost && legacyLearnPaths.test(url.pathname)) {
+    return NextResponse.redirect(new URL(`${url.pathname}${url.search}`, `https://${learnHost}`), 301);
+  }
+
+  if (isRootHost && (url.pathname === '/' || url.pathname === '/sulavs')) {
+    url.pathname = '/sulavs';
+    const response = NextResponse.rewrite(url, { request: req });
+    refreshedCookies.forEach(({ name, value, ...options }) => response.cookies.set(name, value, options));
+    return response;
+  }
+  if (isRootHost && /^\/brand(?:\/.*)?$/.test(url.pathname)) {
+    url.pathname = url.pathname;
+    const response = NextResponse.rewrite(url, { request: req });
+    refreshedCookies.forEach(({ name, value, ...options }) => response.cookies.set(name, value, options));
+    return response;
+  }
+  if (isRootHost && /^\/(?:insurance|govt-services|real-estate|travel-visa|home-care|nri-services|tech-it)$/.test(url.pathname)) {
+    const response = NextResponse.rewrite(url, { request: req });
+    refreshedCookies.forEach(({ name, value, ...options }) => response.cookies.set(name, value, options));
+    return response;
+  }
   const isAgencyHost = host === `agency.${rootDomain}`;
   const portfolioSlug = url.pathname.match(/^\/([a-z0-9.-]+)\/?$/i)?.[1];
   const isPortfolioPath = isAgencyHost && Boolean(portfolioSlug) && !['billing', 'login', 'signup', 'api'].includes(portfolioSlug.toLowerCase());

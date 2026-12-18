@@ -10,7 +10,12 @@ export async function updateSession(request: NextRequest) {
   const { url, key } = getSupabaseConfig();
   const refreshedCookies: ResponseCookie[] = [];
   try {
+    const rootDomain = (process.env.NEXT_PUBLIC_ROOT_DOMAIN || 'sulavs.com.np')
+      .replace(/^www\./i, '')
+      .toLowerCase();
+    const cookieDomain = rootDomain === 'localhost' ? undefined : `.${rootDomain}`;
     const supabase = createServerClient(url, key, {
+      cookieOptions: cookieDomain ? { domain: cookieDomain, path: '/', sameSite: 'lax', secure: true } : undefined,
       cookies: {
         getAll() {
           return request.cookies.getAll();

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920">
+  <rect width="1080" height="1920" fill="#113459"/>
+  <rect x="70" y="70" width="940" height="1780" rx="34" fill="#F4F7FA"/>
+  <circle cx="180" cy="210" r="55" fill="#1B538D"/><circle cx="214" cy="176" r="16" fill="#E65124"/>
+  <text x="265" y="228" fill="#113459" font-family="Poppins, sans-serif" font-size="68" font-weight="700">SulavS</text>
+  <text x="540" y="880" text-anchor="middle" fill="#113459" font-family="Poppins, sans-serif" font-size="84" font-weight="700">One clear</text>
+  <text x="540" y="980" text-anchor="middle" fill="#113459" font-family="Poppins, sans-serif" font-size="84" font-weight="700">next step.</text>
+  <rect x="285" y="1120" width="510" height="96" rx="20" fill="#E65124"/>
+  <text x="540" y="1182" text-anchor="middle" fill="#FFFFFF" font-family="Poppins, sans-serif" font-size="34" font-weight="700">Swipe or request</text>
+</svg>

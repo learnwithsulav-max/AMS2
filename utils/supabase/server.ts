@@ -6,7 +6,13 @@ export async function createClient() {
   const cookieStore = await cookies();
   const { url, key } = getSupabaseConfig();
 
+  const rootDomain = (process.env.NEXT_PUBLIC_ROOT_DOMAIN || 'sulavs.com.np')
+    .replace(/^www\./i, '')
+    .toLowerCase();
+  const cookieDomain = rootDomain === 'localhost' ? undefined : `.${rootDomain}`;
+
   return createServerClient(url, key, {
+    cookieOptions: cookieDomain ? { domain: cookieDomain, path: '/', sameSite: 'lax', secure: true } : undefined,
     cookies: {
       getAll() {
         return cookieStore.getAll();

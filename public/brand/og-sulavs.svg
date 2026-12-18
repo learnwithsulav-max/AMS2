@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#F4F7FA"/>
+  <rect y="0" width="1200" height="32" fill="#113459"/>
+  <circle cx="110" cy="170" r="55" fill="#1B538D"/>
+  <circle cx="145" cy="135" r="16" fill="#E65124"/>
+  <text x="190" y="190" fill="#113459" font-family="Poppins, sans-serif" font-size="78" font-weight="700">SulavS</text>
+  <text x="110" y="330" fill="#113459" font-family="Poppins, sans-serif" font-size="58" font-weight="700">Everything You Need,</text>
+  <text x="110" y="400" fill="#113459" font-family="Poppins, sans-serif" font-size="58" font-weight="700">One Digital Hub.</text>
+  <rect x="110" y="470" width="330" height="64" rx="16" fill="#E65124"/>
+  <text x="275" y="512" text-anchor="middle" fill="#FFFFFF" font-family="Poppins, sans-serif" font-size="25" font-weight="700">Request a Service</text>
+</svg>
