@@ -70,7 +70,7 @@ export async function middleware(req: NextRequest) {
   const portfolioSlug = url.pathname.match(/^\/([a-z0-9.-]+)\/?$/i)?.[1];
   const isPortfolioPath = isAgencyHost && Boolean(portfolioSlug) && !['billing', 'login', 'signup', 'api'].includes(portfolioSlug.toLowerCase());
   const portalPath = site === 'exam' && url.pathname === '/exam' ? '/' : url.pathname;
-  const isSharedRootPath = /^\/(?:free-mock|blog(?:\/.*)?|privacy|terms|reset-password|agents(?:\/.*)?)$/i.test(url.pathname);
+  const isSharedRootPath = /^\/(?:free-mock|brand|blog(?:\/.*)?|privacy|terms|reset-password|agents(?:\/.*)?)$/i.test(url.pathname);
 
   const response = url.pathname.startsWith('/sites')
     ? NextResponse.redirect(new URL('/', req.url))
