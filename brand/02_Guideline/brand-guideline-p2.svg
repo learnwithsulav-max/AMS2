@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 794 1123" width="794" height="1123" role="img" aria-label="Application Standards">
+  <rect width="794" height="1123" fill="#F4F7FA"/>
+  <rect x="32" y="32" width="730" height="1059" rx="14.291999999999998" fill="#FFFFFF" stroke="#113459" stroke-opacity=".18"/>
+  <rect x="32" y="32" width="730" height="123.53" rx="14.291999999999998" fill="#113459"/>
+  <g transform="translate(48 38) scale(0.78)">
+    <path d="M16 15h32v10H26v5l20 4v15H16V39h22v-5l-22-4z" fill="#1B538D"/>
+    <circle cx="51" cy="13" r="6" fill="#E65124"/>
+    <path d="M13 51h38" fill="none" stroke="#113459" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <text x="112" y="78" fill="#FFFFFF" font-family="Poppins, Arial, sans-serif" font-size="34" font-weight="700">Application Standards</text>
+  <text x="112" y="104" fill="#FFFFFF" font-family="Poppins, Arial, sans-serif" font-size="18">Logo, color, type &amp; usage</text>
+  <g fill="#113459" font-family="Poppins, Arial, sans-serif">
+    <rect x="71.46" y="336.9" width="651.0799999999999" height="134.76" rx="16" fill="#F4F7FA"/>
+    <rect x="71.46" y="516.58" width="651.0799999999999" height="134.76" rx="16" fill="#F4F7FA"/>
+    <rect x="71.46" y="696.26" width="651.0799999999999" height="134.76" rx="16" fill="#F4F7FA"/>
+  </g>
+  <rect x="71.46" y="920.8599999999999" width="190.56" height="61.765" rx="16" fill="#E65124"/>
+  <text x="166.73999999999998" y="956.7959999999999" text-anchor="middle" fill="#FFFFFF" font-family="Poppins, Arial, sans-serif" font-size="18" font-weight="700">Template</text>
+  <text x="742" y="1071" text-anchor="end" fill="#113459" opacity=".55" font-family="Poppins, Arial, sans-serif" font-size="16">SulavS · sulavs.com.np</text>
+</svg>

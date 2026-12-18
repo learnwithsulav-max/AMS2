@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1080" width="1080" height="1080" role="img" aria-label="Polo">
+  <rect width="1080" height="1080" fill="#F4F7FA"/>
+  <rect x="32" y="32" width="1016" height="1016" rx="19.439999999999998" fill="#FFFFFF" stroke="#113459" stroke-opacity=".18"/>
+  <rect x="32" y="32" width="1016" height="118.8" rx="19.439999999999998" fill="#113459"/>
+  <g transform="translate(70 48) scale(1.45)">
+    <path d="M16 15h32v10H26v5l20 4v15H16V39h22v-5l-22-4z" fill="#1B538D"/>
+    <circle cx="51" cy="13" r="6" fill="#E65124"/>
+    <path d="M13 51h38" fill="none" stroke="#113459" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <text x="175" y="104" fill="#FFFFFF" font-family="Poppins, Arial, sans-serif" font-size="48" font-weight="700">Polo</text>
+  <text x="175" y="138" fill="#FFFFFF" font-family="Poppins, Arial, sans-serif" font-size="18">SulavS</text>
+  <g fill="#113459" font-family="Poppins, Arial, sans-serif">
+    <rect x="97.2" y="324" width="885.5999999999999" height="129.6" rx="16" fill="#F4F7FA"/>
+    <rect x="97.2" y="496.8" width="885.5999999999999" height="129.6" rx="16" fill="#F4F7FA"/>
+    <rect x="97.2" y="669.6" width="885.5999999999999" height="129.6" rx="16" fill="#F4F7FA"/>
+  </g>
+  <rect x="97.2" y="885.5999999999999" width="259.2" height="59.4" rx="16" fill="#E65124"/>
+  <text x="226.79999999999998" y="920.16" text-anchor="middle" fill="#FFFFFF" font-family="Poppins, Arial, sans-serif" font-size="18.240000000000002" font-weight="700">Template</text>
+  <text x="1028" y="1028" text-anchor="end" fill="#113459" opacity=".55" font-family="Poppins, Arial, sans-serif" font-size="16">SulavS · sulavs.com.np</text>
+</svg>

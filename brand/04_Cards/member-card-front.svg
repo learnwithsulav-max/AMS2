@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 324 204" width="324" height="204" role="img" aria-label="Member Card">
+  <rect width="324" height="204" fill="#F4F7FA"/>
+  <rect x="32" y="32" width="260" height="140" rx="12" fill="#FFFFFF" stroke="#113459" stroke-opacity=".18"/>
+  <rect x="32" y="32" width="260" height="84" rx="12" fill="#113459"/>
+  <g transform="translate(48 38) scale(0.78)">
+    <path d="M16 15h32v10H26v5l20 4v15H16V39h22v-5l-22-4z" fill="#1B538D"/>
+    <circle cx="51" cy="13" r="6" fill="#E65124"/>
+    <path d="M13 51h38" fill="none" stroke="#113459" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <text x="112" y="78" fill="#FFFFFF" font-family="Poppins, Arial, sans-serif" font-size="34" font-weight="700">Member Card</text>
+  <text x="112" y="104" fill="#FFFFFF" font-family="Poppins, Arial, sans-serif" font-size="18">Front</text>
+  <g fill="#113459" font-family="Poppins, Arial, sans-serif">
+    <rect x="29.16" y="61.199999999999996" width="265.68" height="24.48" rx="16" fill="#F4F7FA"/>
+    <rect x="29.16" y="93.84" width="265.68" height="24.48" rx="16" fill="#F4F7FA"/>
+    <rect x="29.16" y="126.48" width="265.68" height="24.48" rx="16" fill="#F4F7FA"/>
+  </g>
+  <rect x="29.16" y="167.28" width="77.75999999999999" height="48" rx="16" fill="#E65124"/>
+  <text x="68.03999999999999" y="173.808" text-anchor="middle" fill="#FFFFFF" font-family="Poppins, Arial, sans-serif" font-size="18" font-weight="700">Template</text>
+  <text x="272" y="152" text-anchor="end" fill="#113459" opacity=".55" font-family="Poppins, Arial, sans-serif" font-size="16">SulavS · sulavs.com.np</text>
+</svg>

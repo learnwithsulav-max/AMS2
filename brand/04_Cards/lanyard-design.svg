@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 330" width="1200" height="330" role="img" aria-label="Lanyard">
+  <rect width="1200" height="330" fill="#F4F7FA"/>
+  <rect x="32" y="32" width="1136" height="266" rx="21.599999999999998" fill="#FFFFFF" stroke="#113459" stroke-opacity=".18"/>
+  <rect x="32" y="32" width="1136" height="84" rx="21.599999999999998" fill="#113459"/>
+  <g transform="translate(70 48) scale(1.45)">
+    <path d="M16 15h32v10H26v5l20 4v15H16V39h22v-5l-22-4z" fill="#1B538D"/>
+    <circle cx="51" cy="13" r="6" fill="#E65124"/>
+    <path d="M13 51h38" fill="none" stroke="#113459" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <text x="175" y="104" fill="#FFFFFF" font-family="Poppins, Arial, sans-serif" font-size="48" font-weight="700">Lanyard</text>
+  <text x="175" y="138" fill="#FFFFFF" font-family="Poppins, Arial, sans-serif" font-size="18">SulavS</text>
+  <g fill="#113459" font-family="Poppins, Arial, sans-serif">
+    <rect x="108" y="99" width="983.9999999999999" height="39.6" rx="16" fill="#F4F7FA"/>
+    <rect x="108" y="151.8" width="983.9999999999999" height="39.6" rx="16" fill="#F4F7FA"/>
+    <rect x="108" y="204.6" width="983.9999999999999" height="39.6" rx="16" fill="#F4F7FA"/>
+  </g>
+  <rect x="108" y="270.59999999999997" width="288" height="48" rx="16" fill="#E65124"/>
+  <text x="252" y="281.15999999999997" text-anchor="middle" fill="#FFFFFF" font-family="Poppins, Arial, sans-serif" font-size="18.240000000000002" font-weight="700">Template</text>
+  <text x="1148" y="278" text-anchor="end" fill="#113459" opacity=".55" font-family="Poppins, Arial, sans-serif" font-size="16">SulavS · sulavs.com.np</text>
+</svg>
