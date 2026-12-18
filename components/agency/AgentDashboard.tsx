@@ -45,11 +45,12 @@ export function AgentDashboard({ profile, subscription, onNavigate }: Props) {
     activeLeads >= 3 ? 'Your active pipeline is ready for a focused conversion sprint.' : 'Add more prospects to build a healthier pipeline.',
   ], [activeLeads, dueLeads.length, renewals.length]);
 
+  const isAdmin = profile?.role === 'admin';
   const subscriptionStatus = String(subscription?.status || 'active').toLowerCase();
   const subscriptionEndsAt = subscription?.ends_at || subscription?.current_period_end || subscription?.expires_at;
   const daysRemaining = subscriptionEndsAt ? Math.ceil((new Date(subscriptionEndsAt).getTime() - Date.now()) / 86400000) : null;
-  const isSuspended = ['suspended', 'expired', 'cancelled', 'canceled'].includes(subscriptionStatus) || daysRemaining !== null && daysRemaining < 0;
-  const needsRenewal = !isSuspended && daysRemaining !== null && daysRemaining <= 7;
+  const isSuspended = !isAdmin && (['suspended', 'expired', 'cancelled', 'canceled'].includes(subscriptionStatus) || (daysRemaining !== null && daysRemaining < 0));
+  const needsRenewal = !isAdmin && !isSuspended && daysRemaining !== null && daysRemaining <= 7;
   const monthBuckets = useMemo(() => {
     const now = new Date();
     return Array.from({ length: 6 }, (_, index) => {

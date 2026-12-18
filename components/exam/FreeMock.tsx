@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Badge, Btn, Card, cx } from '../ui';
 import { LangToggle, useI18n } from '@/lib/i18n';
+import { siteUrl } from '@/lib/brand';
 
 const LETTERS = ['A', 'B', 'C', 'D'];
 const TOTAL_SECONDS = 15 * 60;
@@ -197,7 +198,7 @@ export function FreeMock() {
 
         <div className="flex flex-wrap justify-center gap-3">
           <Btn variant="orange" onClick={() => void start()} disabled={busy}>Try another mock</Btn>
-          <a className="inline-flex items-center rounded-lg border border-slate-300 px-4 py-2.5 text-sm font-semibold text-navy" href="/exam">Explore full exam</a>
+          <a className="inline-flex items-center rounded-lg border border-slate-300 px-4 py-2.5 text-sm font-semibold text-navy" href={siteUrl('exam')}>Explore full exam</a>
         </div>
       </div>
     );

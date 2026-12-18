@@ -9,7 +9,7 @@ import { ContactPhone } from '@/components/ContactPhone';
 import { CompanyBadge, CompanySelectRow } from '@/components/CompanyBadge';
 import { ALL_INSURANCE_COMPANIES } from '@/lib/nepali-companies';
 
-export function Plans({ uid }: { uid: string }) {
+export function Plans({ uid, isAdmin = false }: { uid: string; isAdmin?: boolean }) {
   const [rows, setRows] = useState<any[]>([]);
   const [form, setForm] = useState<any | null>(null);
   const [subscription, setSubscription] = useState<any>(null);
@@ -130,7 +130,7 @@ export function Plans({ uid }: { uid: string }) {
   }
 
   const currentYear = new Date().getFullYear();
-  const trialPlan = subscription?.plan === 'trial';
+  const trialPlan = !isAdmin && subscription?.plan === 'trial';
   const trial = trialPlan && subscription?.status === 'trial' && new Date(subscription.trial_ends_at).getTime() > Date.now();
   const trialDays = trialPlan && subscription?.trial_ends_at ? Math.max(0, Math.ceil((new Date(subscription.trial_ends_at).getTime() - Date.now()) / 86400000)) : 0;
   const yearPolicies = rows.filter((row) => new Date(`${row.issue_date}T00:00:00`).getFullYear() === currentYear);
@@ -160,7 +160,7 @@ export function Plans({ uid }: { uid: string }) {
 
   return (
     <div className="grid gap-8">
-      {subscription && (
+      {!isAdmin && subscription && (
         <Card className={`sticky top-2 z-20 flex flex-wrap items-center justify-between gap-4 p-4 ${trialPlan && (!trial || trialDays <= 2) ? 'border-orange-300 bg-orange-50' : ''}`}>
           <div>
             <h2 className="font-bold">Agency Plan: {subscription.plan === 'trial' ? '7 Day Trial' : subscription.plan === 'basic' ? 'Basic' : 'Pro'}</h2>

@@ -2,7 +2,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Btn, Card, Field, LinkBtn, Badge, cx } from '../ui';
 import { useI18n } from '@/lib/i18n';
-import { BRAND, EXAM } from '@/lib/brand';
+import { BRAND, EXAM, siteUrl } from '@/lib/brand';
 import { downloadPdf, downloadPng, renderCertificate } from './certificate';
 import { PassPurchase } from './PassPurchase';
 import { ExamAccount } from './ExamAccount';
@@ -181,7 +181,7 @@ export default function ExamApp() {
           <p className="text-xs font-bold uppercase tracking-wider text-emerald-800">Free exam preparation</p>
           <h1 className="mt-2 text-2xl font-extrabold text-navy">Try a 10-question mock without an account</h1>
           <p className="mt-2 text-sm text-slate-600">Get a timed practice test, topic analysis, and answer explanations before purchasing a full exam pass.</p>
-          <LinkBtn href="/free-mock" variant="orange" className="mt-4">Start free mock</LinkBtn>
+          <LinkBtn href={`${siteUrl('root')}/free-mock`} variant="orange" className="mt-4">Start free mock</LinkBtn>
         </Card>
         <ExamAccount />
       </div>

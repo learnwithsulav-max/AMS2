@@ -94,6 +94,7 @@ export default function Agency() {
       </Shell>
     );
   const hasAgencyAccess =
+    profile?.role === 'admin' ||
     profile?.portal_type === 'agent' ||
     (Array.isArray(session.user?.user_metadata?.portals) &&
       session.user.user_metadata.portals.includes('agency'));
@@ -148,7 +149,9 @@ export default function Agency() {
         <div className="mx-auto max-w-[1500px] px-4 py-6">
           <div className="mb-5 flex items-center justify-between gap-3 rounded-lg border border-orange-200 bg-orange-50 px-4 py-3 text-sm shadow-sm">
             <span>
-              {trialActive
+              {profile.role === 'admin'
+                ? 'Administrator · Full Agency Access'
+                : trialActive
                 ? `Free trial · ${Math.max(
                     0,
                     Math.ceil((new Date(subscription.trial_ends_at).getTime() - Date.now()) / 86400000)
@@ -191,7 +194,7 @@ export default function Agency() {
           ) : tab === 'leads' ? (
             <Kanban uid={profile.id} />
           ) : tab === 'plans' ? (
-            <Plans uid={profile.id} />
+            <Plans uid={profile.id} isAdmin={profile.role === 'admin'} />
           ) : tab === 'tdi' ? (
             <Calculator uid={profile.id} />
           ) : tab === 'team' ? (

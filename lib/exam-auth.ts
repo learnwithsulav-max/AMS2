@@ -9,7 +9,7 @@ export async function requireExamUser(request: Request) {
 
   const { data: profile, error } = await admin
     .from('profiles')
-    .select('id,name,email,phone,portal_type,whatsapp_opt_in')
+    .select('id,name,email,phone,portal_type,whatsapp_opt_in,role')
     .eq('id', auth.user.id)
     .maybeSingle();
 

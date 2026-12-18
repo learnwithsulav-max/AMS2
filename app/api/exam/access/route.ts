@@ -5,8 +5,17 @@ import { admin } from '@/lib/supabase-admin';
 export const dynamic = 'force-dynamic';
 
 export async function GET(request: Request) {
-  const { user, response } = await requireExamUser(request);
+  const { user, profile, response } = await requireExamUser(request);
   if (response) return response;
+
+  if (profile.role === 'admin') {
+    return NextResponse.json({
+      active: true,
+      expiresAt: null,
+      pending: false,
+      isAdmin: true,
+    });
+  }
 
   const now = new Date().toISOString();
   const [{ data: pass, error: passError }, { data: pending, error: pendingError }] = await Promise.all([
