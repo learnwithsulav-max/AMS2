@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 842 1191" width="842" height="1191" role="img" aria-label="SulavS">
+  <rect width="842" height="1191" fill="#F4F7FA"/>
+  <rect x="32" y="32" width="778" height="1127" rx="15.155999999999999" fill="#FFFFFF" stroke="#113459" stroke-opacity=".18"/>
+  <rect x="32" y="32" width="778" height="131.01" rx="15.155999999999999" fill="#113459"/>
+  <g transform="translate(48 38) scale(0.78)">
+    <path d="M16 15h32v10H26v5l20 4v15H16V39h22v-5l-22-4z" fill="#1B538D"/>
+    <circle cx="51" cy="13" r="6" fill="#E65124"/>
+    <path d="M13 51h38" fill="none" stroke="#113459" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <text x="112" y="78" fill="#FFFFFF" font-family="Poppins, Arial, sans-serif" font-size="34" font-weight="700">SulavS</text>
+  <text x="112" y="104" fill="#FFFFFF" font-family="Poppins, Arial, sans-serif" font-size="18">A3 poster</text>
+  <g fill="#113459" font-family="Poppins, Arial, sans-serif">
+    <rect x="75.78" y="357.3" width="690.4399999999999" height="142.92" rx="16" fill="#F4F7FA"/>
+    <rect x="75.78" y="547.86" width="690.4399999999999" height="142.92" rx="16" fill="#F4F7FA"/>
+    <rect x="75.78" y="738.42" width="690.4399999999999" height="142.92" rx="16" fill="#F4F7FA"/>
+  </g>
+  <rect x="75.78" y="976.6199999999999" width="202.07999999999998" height="65.505" rx="16" fill="#E65124"/>
+  <text x="176.82" y="1014.732" text-anchor="middle" fill="#FFFFFF" font-family="Poppins, Arial, sans-serif" font-size="18" font-weight="700">Template</text>
+  <text x="790" y="1139" text-anchor="end" fill="#113459" opacity=".55" font-family="Poppins, Arial, sans-serif" font-size="16">SulavS · sulavs.com.np</text>
+</svg>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2560 1440" width="2560" height="1440" role="img" aria-label="SulavS">
+  <rect width="2560" height="1440" fill="#F4F7FA"/>
+  <rect x="32" y="32" width="2496" height="1376" rx="46.08" fill="#FFFFFF" stroke="#113459" stroke-opacity=".18"/>
+  <rect x="32" y="32" width="2496" height="158.4" rx="46.08" fill="#113459"/>
+  <g transform="translate(70 48) scale(1.45)">
+    <path d="M16 15h32v10H26v5l20 4v15H16V39h22v-5l-22-4z" fill="#1B538D"/>
+    <circle cx="51" cy="13" r="6" fill="#E65124"/>
+    <path d="M13 51h38" fill="none" stroke="#113459" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <text x="175" y="104" fill="#FFFFFF" font-family="Poppins, Arial, sans-serif" font-size="64" font-weight="700">SulavS</text>
+  <text x="175" y="138" fill="#FFFFFF" font-family="Poppins, Arial, sans-serif" font-size="22.4">YouTube channel</text>
+  <g fill="#113459" font-family="Poppins, Arial, sans-serif">
+    <rect x="230.39999999999998" y="432" width="2099.2" height="172.79999999999998" rx="16" fill="#F4F7FA"/>
+    <rect x="230.39999999999998" y="662.4" width="2099.2" height="172.79999999999998" rx="16" fill="#F4F7FA"/>
+    <rect x="230.39999999999998" y="892.8" width="2099.2" height="172.79999999999998" rx="16" fill="#F4F7FA"/>
+  </g>
+  <rect x="230.39999999999998" y="1180.8" width="614.4" height="79.2" rx="16" fill="#E65124"/>
+  <text x="537.6" y="1226.8799999999999" text-anchor="middle" fill="#FFFFFF" font-family="Poppins, Arial, sans-serif" font-size="24.32" font-weight="700">Template</text>
+  <text x="2508" y="1388" text-anchor="end" fill="#113459" opacity=".55" font-family="Poppins, Arial, sans-serif" font-size="16">SulavS · sulavs.com.np</text>
+</svg>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 595 842" width="595" height="842" role="img" aria-label="Service Flyer">
+  <rect width="595" height="842" fill="#F4F7FA"/>
+  <rect x="32" y="32" width="531" height="778" rx="12" fill="#FFFFFF" stroke="#113459" stroke-opacity=".18"/>
+  <rect x="32" y="32" width="531" height="92.62" rx="12" fill="#113459"/>
+  <g transform="translate(48 38) scale(0.78)">
+    <path d="M16 15h32v10H26v5l20 4v15H16V39h22v-5l-22-4z" fill="#1B538D"/>
+    <circle cx="51" cy="13" r="6" fill="#E65124"/>
+    <path d="M13 51h38" fill="none" stroke="#113459" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <text x="112" y="78" fill="#FFFFFF" font-family="Poppins, Arial, sans-serif" font-size="34" font-weight="700">Service Flyer</text>
+  <text x="112" y="104" fill="#FFFFFF" font-family="Poppins, Arial, sans-serif" font-size="18">A5</text>
+  <g fill="#113459" font-family="Poppins, Arial, sans-serif">
+    <rect x="53.55" y="252.6" width="487.9" height="101.03999999999999" rx="16" fill="#F4F7FA"/>
+    <rect x="53.55" y="387.32" width="487.9" height="101.03999999999999" rx="16" fill="#F4F7FA"/>
+    <rect x="53.55" y="522.04" width="487.9" height="101.03999999999999" rx="16" fill="#F4F7FA"/>
+  </g>
+  <rect x="53.55" y="690.4399999999999" width="142.79999999999998" height="48" rx="16" fill="#E65124"/>
+  <text x="124.94999999999999" y="717.384" text-anchor="middle" fill="#FFFFFF" font-family="Poppins, Arial, sans-serif" font-size="18" font-weight="700">Template</text>
+  <text x="543" y="790" text-anchor="end" fill="#113459" opacity=".55" font-family="Poppins, Arial, sans-serif" font-size="16">SulavS · sulavs.com.np</text>
+</svg>
