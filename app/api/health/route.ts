@@ -11,7 +11,7 @@ export async function GET() {
   let supabase: 'not_configured' | 'reachable' | 'unreachable' = 'not_configured';
   if (configured) {
     try {
-      const response = await fetch(`${supabaseUrl}/rest/v1/`, {
+      const response = await fetch(`${supabaseUrl}/auth/v1/health`, {
         headers: { apikey: supabaseKey!, Authorization: `Bearer ${supabaseKey}` },
         cache: 'no-store',
       });
