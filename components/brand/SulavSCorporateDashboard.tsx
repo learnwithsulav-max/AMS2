@@ -1,8 +1,22 @@
 'use client';
 
 import { useMemo, useState } from 'react';
-import { SulavSLogo } from '@/components/brand/SulavSBrandComponents';
 import { NepalFlagIcon } from '@/components/NepalFlagIcon';
+import {
+  CORPORATE_ROLES,
+  INITIAL_CHECKLISTS,
+  INITIAL_ORDERS,
+  INITIAL_PAYOUTS,
+  INITIAL_STAFF,
+  INITIAL_VENDORS,
+  type CorporateRoleId,
+  type LiveOrder,
+  type PayoutRow,
+  type PipelineStage,
+  type StaffMember,
+  type TeamChecklist,
+  type VendorCard,
+} from './sulavs-rbac';
 
 type NavKey =
   | 'analytics'
@@ -12,51 +26,6 @@ type NavKey =
   | 'payouts'
   | 'hr'
   | 'settings';
-
-type PipelineStage = 'new_lead' | 'meeting_done' | 'kyc_collected' | 'live';
-
-interface VendorCard {
-  id: string;
-  name: string;
-  category: string;
-  stage: PipelineStage;
-  salesRep?: string;
-  note?: string;
-}
-
-interface PayoutRow {
-  id: string;
-  vendor: string;
-  method: string;
-  amount: number;
-  status: 'Completed' | 'Pending Approval';
-}
-
-const INITIAL_VENDORS: VendorCard[] = [
-  { id: 'v1', name: 'Kathmandu Plumbers Association', category: 'Home Repair', stage: 'new_lead' },
-  { id: 'v2', name: 'Nirmal Home Cleaning', category: 'Cleaning', stage: 'new_lead' },
-  { id: 'v3', name: 'Express Electricians Ktm', category: 'Electrical', stage: 'new_lead' },
-  { id: 'v4', name: 'Quick Repair Services', category: 'Home Repair', stage: 'meeting_done', salesRep: 'Pradeep' },
-  { id: 'v5', name: 'Lalitpur AC Servicing', category: 'Appliances', stage: 'meeting_done', salesRep: 'Pradeep' },
-  { id: 'v6', name: 'Shanti Pest Control', category: 'Pest Control', stage: 'kyc_collected', note: 'Verification Pending' },
-  { id: 'v7', name: 'Asha Beauty Home Care', category: 'Beauty & Care', stage: 'kyc_collected', note: 'Verification Pending' },
-  { id: 'v8', name: 'Metro Delivery Services', category: 'Logistics', stage: 'live' },
-  { id: 'v9', name: 'Eco Clean Nepal', category: 'Cleaning', stage: 'live' },
-];
-
-const INITIAL_PAYOUTS: PayoutRow[] = [
-  { id: 'p1', vendor: 'Kathmandu Cleaning Services', method: 'eSewa', amount: 42500, status: 'Completed' },
-  { id: 'p2', vendor: 'Raj Electricals Lalitpur', method: 'Khalti', amount: 18200, status: 'Completed' },
-  { id: 'p3', vendor: 'Apex Pest Control', method: 'Bank Transfer (Nabil)', amount: 68000, status: 'Pending Approval' },
-  { id: 'p4', vendor: 'Smart Salon On-Demand', method: 'eSewa', amount: 24150, status: 'Completed' },
-];
-
-const TEAM_TASKS = [
-  { team: 'Sales Team', sub: '4/5 tasks completed', pct: 82 },
-  { team: 'Finance Team', sub: 'eSewa/Khalti settlements reconciled', pct: 90 },
-  { team: 'IT & Tech Support', sub: 'Server & backup verified', pct: 75 },
-  { team: 'HR & Admin', sub: 'Daily attendance & payroll review', pct: 60 },
-];
 
 const NAV_ITEMS: { key: NavKey; label: string; badge?: string }[] = [
   { key: 'analytics', label: 'Executive Analytics' },
@@ -75,16 +44,65 @@ const STAGES: { key: PipelineStage; title: string; baseCount: number }[] = [
   { key: 'live', title: 'Live on Platform', baseCount: 16 },
 ];
 
+const CITIES = ['All Cities', 'Kathmandu', 'Tilottama', 'Butwal', 'Bhairahawa'] as const;
+
+function NavIcon({ k }: { k: NavKey }) {
+  const props = { viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const, className: 'h-4 w-4 shrink-0' };
+  switch (k) {
+    case 'analytics':
+      return <svg {...props}><path d="M3 3v18h18" /><path d="M18 17V9" /><path d="M13 17V5" /><path d="M8 17v-3" /></svg>;
+    case 'orders':
+      return <svg {...props}><circle cx="8" cy="21" r="1" /><circle cx="19" cy="21" r="1" /><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12" /></svg>;
+    case 'kyc':
+      return <svg {...props}><rect x="3" y="4" width="18" height="16" rx="2" /><circle cx="9" cy="10" r="2" /><path d="M15 8h2" /><path d="M15 12h2" /><path d="M7 16h10" /></svg>;
+    case 'tasks':
+      return <svg {...props}><path d="M9 11l3 3L22 4" /><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" /></svg>;
+    case 'payouts':
+      return <svg {...props}><rect x="2" y="5" width="20" height="14" rx="2" /><line x1="2" y1="10" x2="22" y2="10" /></svg>;
+    case 'hr':
+      return <svg {...props}><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M22 21v-2a4 4 0 0 0-3-3.87" /><path d="M16 3.13a4 4 0 0 1 0 7.75" /></svg>;
+    case 'settings':
+      return <svg {...props}><circle cx="12" cy="12" r="3" /><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" /></svg>;
+  }
+}
+
 export function SulavSCorporateDashboard() {
+  const [roleId, setRoleId] = useState<CorporateRoleId>('ops_manager');
   const [activeNav, setActiveNav] = useState<NavKey>('kyc');
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [search, setSearch] = useState('');
   const [categoryFilter, setCategoryFilter] = useState('All Categories');
+  const [cityFilter, setCityFilter] = useState<string>('All Cities');
   const [vendors, setVendors] = useState<VendorCard[]>(INITIAL_VENDORS);
+  const [draggedVendorId, setDraggedVendorId] = useState<string | null>(null);
   const [payouts, setPayouts] = useState<PayoutRow[]>(INITIAL_PAYOUTS);
+  const [orders, setOrders] = useState<LiveOrder[]>(INITIAL_ORDERS);
+  const [checklists, setChecklists] = useState<TeamChecklist[]>(INITIAL_CHECKLISTS);
+  const [expandedTeam, setExpandedTeam] = useState<string | null>(null);
+  const [staff, setStaff] = useState<StaffMember[]>(INITIAL_STAFF);
   const [showAddModal, setShowAddModal] = useState<PipelineStage | null>(null);
-  const [newVendorName, setNewVendorName] = useState('');
-  const [newVendorCategory, setNewVendorCategory] = useState('Home Repair');
+  const [receiptModal, setReceiptModal] = useState<PayoutRow | null>(null);
+  const [toast, setToast] = useState<string>('');
+  const [tdsAmount, setTdsAmount] = useState('50000');
+  const [tdsType, setTdsType] = useState<'VAT_1_5' | 'PAN_15'>('VAT_1_5');
+
+  const [newVendor, setNewVendor] = useState({
+    name: '',
+    category: 'Plumbing',
+    city: 'Tilottama' as VendorCard['city'],
+    panVat: '',
+    bankDetails: '',
+  });
+
+  const currentRole = useMemo(
+    () => CORPORATE_ROLES.find((r) => r.id === roleId) || CORPORATE_ROLES[1],
+    [roleId]
+  );
+
+  const notify = (msg: string) => {
+    setToast(msg);
+    setTimeout(() => setToast((cur) => (cur === msg ? '' : cur)), 3500);
+  };
 
   const categories = useMemo(
     () => ['All Categories', ...Array.from(new Set(vendors.map((v) => v.category)))],
@@ -94,11 +112,17 @@ export function SulavSCorporateDashboard() {
   const filteredVendors = useMemo(() => {
     const q = search.trim().toLowerCase();
     return vendors.filter((v) => {
+      if (roleId === 'sales_exec' && v.salesRep !== 'Pradeep') return false;
       const matchCat = categoryFilter === 'All Categories' || v.category === categoryFilter;
-      const matchSearch = !q || v.name.toLowerCase().includes(q) || v.category.toLowerCase().includes(q);
-      return matchCat && matchSearch;
+      const matchCity = cityFilter === 'All Cities' || v.city === cityFilter;
+      const matchSearch =
+        !q ||
+        v.name.toLowerCase().includes(q) ||
+        v.category.toLowerCase().includes(q) ||
+        v.city.toLowerCase().includes(q);
+      return matchCat && matchCity && matchSearch;
     });
-  }, [vendors, categoryFilter, search]);
+  }, [vendors, categoryFilter, cityFilter, search, roleId]);
 
   const filteredPayouts = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -107,59 +131,136 @@ export function SulavSCorporateDashboard() {
     );
   }, [payouts, search]);
 
-  const advanceStage = (id: string) => {
-    const order: PipelineStage[] = ['new_lead', 'meeting_done', 'kyc_collected', 'live'];
+  const moveVendorToStage = (id: string, targetStage: PipelineStage) => {
+    if (targetStage === 'live' && !currentRole.canApproveLiveVendor) {
+      notify('RBAC: Only CEO, Operations Manager, or IT Admin can set a vendor LIVE.');
+      return;
+    }
     setVendors((prev) =>
-      prev.map((v) => {
-        if (v.id !== id) return v;
-        const idx = order.indexOf(v.stage);
-        const nextStage = order[Math.min(order.length - 1, idx + 1)];
+      prev.map((v) =>
+        v.id === id
+          ? {
+              ...v,
+              stage: targetStage,
+              salesRep: targetStage === 'meeting_done' ? v.salesRep || 'Pradeep' : v.salesRep,
+              note: targetStage === 'kyc_collected' ? 'Verification Pending' : undefined,
+            }
+          : v
+      )
+    );
+    notify(`Moved vendor to ${STAGES.find((s) => s.key === targetStage)?.title}.`);
+  };
+
+  const advanceStage = (id: string) => {
+    const vendor = vendors.find((v) => v.id === id);
+    if (!vendor) return;
+    const order: PipelineStage[] = ['new_lead', 'meeting_done', 'kyc_collected', 'live'];
+    const idx = order.indexOf(vendor.stage);
+    const nextStage = order[Math.min(order.length - 1, idx + 1)];
+    moveVendorToStage(id, nextStage);
+  };
+
+  const handlePayoutAction = (row: PayoutRow) => {
+    const isHighValue = row.amount > 50000;
+    if (row.status === 'Pending Approval' && currentRole.canInitiatePayout && !currentRole.canApproveHighValuePayout && isHighValue) {
+      setPayouts((prev) =>
+        prev.map((p) => (p.id === row.id ? { ...p, status: 'Maker Initiated' } : p))
+      );
+      notify(`Maker check passed for ${row.vendor}. Awaiting CEO/MD dual approval (> NPR 50,000).`);
+      return;
+    }
+    if (isHighValue && !currentRole.canApproveHighValuePayout) {
+      notify('Maker-Checker Guard: Payouts > NPR 50,000 require CEO / MD final approval.');
+      return;
+    }
+    if (!currentRole.canViewPayouts) {
+      notify('RBAC: Financial approval is restricted for this role.');
+      return;
+    }
+    setPayouts((prev) =>
+      prev.map((p) =>
+        p.id === row.id
+          ? {
+              ...p,
+              status: 'Completed',
+              approvedBy: currentRole.userName,
+              receiptNo: p.receiptNo || `SV-PAY-${Math.floor(8830 + Math.random() * 90)}`,
+            }
+          : p
+      )
+    );
+    notify(`Payout approved for ${row.vendor} (NPR ${row.amount.toLocaleString('en-IN')}).`);
+  };
+
+  const toggleChecklistItem = (teamId: string, itemId: string) => {
+    const stamp = new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+    setChecklists((prev) =>
+      prev.map((t) => {
+        if (t.id !== teamId) return t;
+        const nextItems = t.items.map((it) =>
+          it.id === itemId ? { ...it, done: !it.done, updatedAt: !it.done ? stamp : 'Pending' } : it
+        );
+        const doneCount = nextItems.filter((i) => i.done).length;
         return {
-          ...v,
-          stage: nextStage,
-          salesRep: nextStage === 'meeting_done' ? v.salesRep || 'Pradeep' : v.salesRep,
-          note: nextStage === 'kyc_collected' ? 'Verification Pending' : undefined,
+          ...t,
+          subtitle: `${doneCount}/${nextItems.length} tasks completed`,
+          items: nextItems,
         };
       })
     );
   };
 
-  const approvePayout = (id: string) => {
-    setPayouts((prev) =>
-      prev.map((p) => (p.id === id ? { ...p, status: 'Completed' } : p))
-    );
-  };
-
   const handleAddVendor = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!newVendorName.trim() || !showAddModal) return;
+    if (!newVendor.name.trim() || !showAddModal) return;
     setVendors((prev) => [
       {
         id: `v-${Date.now()}`,
-        name: newVendorName.trim(),
-        category: newVendorCategory,
+        name: newVendor.name.trim(),
+        category: newVendor.category,
+        city: newVendor.city,
         stage: showAddModal,
-        salesRep: showAddModal === 'meeting_done' ? 'Pradeep' : undefined,
+        salesRep: currentRole.userName.split(' ')[0],
+        panVat: newVendor.panVat.trim() || 'Pending',
+        bankDetails: newVendor.bankDetails.trim() || 'Pending',
         note: showAddModal === 'kyc_collected' ? 'Verification Pending' : undefined,
       },
       ...prev,
     ]);
-    setNewVendorName('');
+    setNewVendor({ name: '', category: 'Plumbing', city: 'Tilottama', panVat: '', bankDetails: '' });
     setShowAddModal(null);
+    notify('New vendor added to pipeline.');
   };
 
+  const pendingKycCount = vendors.filter((v) => v.stage === 'kyc_collected').length + 6;
+  const activeVendorsCount = vendors.filter((v) => v.stage === 'live').length + 340;
+  const numericTdsGross = Number(tdsAmount) || 0;
+  const tdsRate = tdsType === 'VAT_1_5' ? 0.015 : 0.15;
+  const tdsDeducted = Math.round(numericTdsGross * tdsRate);
+  const tdsNet = numericTdsGross - tdsDeducted;
+
   const sidebarContent = (
-    <div className="flex h-full flex-col justify-between bg-[#113459] text-white">
+    <div className="flex h-full flex-col justify-between bg-[#113358] text-white">
       <div>
         {/* Brand Header */}
         <div className="flex items-center justify-between border-b border-white/10 px-5 py-5">
           <div className="flex items-center gap-3">
             <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white p-1.5">
-              <SulavSLogo variant="icon" color="full" />
+              <svg viewBox="0 0 64 64" className="h-7 w-7" aria-hidden="true">
+                <path
+                  d="M44 14H24C17.4 14 12 19.4 12 26C12 31.6 16.2 35.8 22.5 36.8L41.5 39.8C45.2 40.4 47.5 42.6 47.5 45.5C47.5 49 44.6 51.5 40.5 51.5H18"
+                  fill="none"
+                  stroke="#113358"
+                  strokeWidth="7.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+                <circle cx="32" cy="32" r="5.5" fill="#E85022" />
+              </svg>
             </div>
             <div>
               <p className="text-lg font-extrabold leading-none tracking-tight text-white">
-                Sulav<span className="text-[#E65124]">S</span>
+                Sulav<span className="text-[#E85022]">S</span>
               </p>
               <p className="mt-1 text-[11px] font-medium text-slate-300">Corporate Admin</p>
             </div>
@@ -186,15 +287,16 @@ export function SulavSCorporateDashboard() {
                   setActiveNav(item.key);
                   setMobileNavOpen(false);
                 }}
-                className={`flex w-full items-center justify-between rounded-xl px-3.5 py-2.5 text-left text-sm font-medium transition ${
+                className={`flex w-full items-center gap-2.5 rounded-xl px-3.5 py-2.5 text-left text-sm font-medium transition ${
                   active
-                    ? 'bg-[#1B538D] text-white font-semibold shadow-sm'
+                    ? 'bg-[#215387] text-white font-semibold shadow-sm'
                     : 'text-slate-300 hover:bg-white/10 hover:text-white'
                 }`}
               >
-                <span className="truncate">{item.label}</span>
+                <NavIcon k={item.key} />
+                <span className="flex-1 truncate">{item.label}</span>
                 {item.badge && (
-                  <span className="ml-2 shrink-0 rounded-full bg-[#E65124] px-2 py-0.5 text-[11px] font-bold text-white">
+                  <span className="shrink-0 rounded-full bg-[#E85022] px-2 py-0.5 text-[10px] font-bold text-white">
                     {item.badge}
                   </span>
                 )}
@@ -204,65 +306,75 @@ export function SulavSCorporateDashboard() {
         </nav>
       </div>
 
-      {/* Bottom User Card */}
-      <div className="border-t border-white/10 p-4">
-        <div className="flex items-center justify-between gap-2 rounded-xl bg-white/5 px-3 py-2.5">
-          <div className="flex items-center gap-2.5 min-w-0">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/sulav-sapkota-photo.jpeg"
-              alt="Operations Manager"
-              className="h-9 w-9 shrink-0 rounded-full border border-[#E65124] object-cover"
-            />
-            <div className="min-w-0">
-              <p className="truncate text-sm font-bold text-white">Rohan Shrestha</p>
-              <p className="truncate text-[11px] text-slate-300">Operations Manager</p>
-            </div>
+      {/* Bottom User & Role Switcher */}
+      <div className="border-t border-white/10 p-4 space-y-2.5">
+        <div className="flex items-center gap-2.5 rounded-xl bg-white/5 px-3 py-2.5">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/sulav-sapkota-photo.jpeg"
+            alt={currentRole.userName}
+            className="h-9 w-9 shrink-0 rounded-full border border-[#E85022] object-cover"
+          />
+          <div className="min-w-0 flex-1">
+            <p className="truncate text-sm font-bold text-white">{currentRole.userName}</p>
+            <p className="truncate text-[11px] text-slate-300">{currentRole.label}</p>
           </div>
-          <span className="text-slate-300 text-sm" title="Session active">↪</span>
+        </div>
+        <div>
+          <label htmlFor="rbac-role-select" className="block text-[10px] font-bold uppercase tracking-wider text-slate-300">
+            Preview RBAC Role (12-Staff)
+          </label>
+          <select
+            id="rbac-role-select"
+            value={roleId}
+            onChange={(e) => {
+              setRoleId(e.target.value as CorporateRoleId);
+              notify(`Switched preview role to ${CORPORATE_ROLES.find((r) => r.id === e.target.value)?.label}`);
+            }}
+            className="mt-1 w-full rounded-lg border border-white/20 bg-[#215387] px-2.5 py-1.5 text-xs font-semibold text-white focus:outline-none"
+          >
+            {CORPORATE_ROLES.map((r) => (
+              <option key={r.id} value={r.id}>
+                {r.label} ({r.headcount})
+              </option>
+            ))}
+          </select>
         </div>
       </div>
     </div>
   );
 
-  const pendingKycCount = vendors.filter((v) => v.stage === 'kyc_collected').length + 6;
-  const activeVendorsCount = vendors.filter((v) => v.stage === 'live').length + 340;
-
   return (
-    <div className="flex min-h-screen bg-[#F4F7FA] text-[#113459]">
-      {/* Desktop Sidebar */}
+    <div className="flex min-h-screen bg-[#F5F7FA] text-[#113358]">
       <aside className="hidden w-64 shrink-0 lg:block">{sidebarContent}</aside>
 
-      {/* Mobile Drawer */}
       {mobileNavOpen && (
         <div className="fixed inset-0 z-50 flex lg:hidden">
           <div className="w-72 max-w-[85vw]">{sidebarContent}</div>
-          <div
-            className="flex-1 bg-slate-950/50"
-            onClick={() => setMobileNavOpen(false)}
-          />
+          <div className="flex-1 bg-slate-950/50" onClick={() => setMobileNavOpen(false)} />
         </div>
       )}
 
-      {/* Main Content */}
       <div className="flex min-w-0 flex-1 flex-col">
-        {/* Top Bar */}
-        <header className="sticky top-0 z-20 border-b border-slate-200 bg-white px-4 py-3 sm:px-6">
+        {/* Top Header */}
+        <header className="sticky top-0 z-20 border-b border-[#E2E8F0] bg-white px-4 py-3 sm:px-6">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-3">
               <button
                 type="button"
                 onClick={() => setMobileNavOpen(true)}
-                className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 text-[#113459] lg:hidden"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#E2E8F0] text-[#113358] lg:hidden"
                 aria-label="Open menu"
               >
                 ☰
               </button>
               <div>
-                <h1 className="text-lg font-extrabold text-[#113459] sm:text-xl">
-                  Dashboard <span className="text-slate-400 font-normal">›</span>
+                <h1 className="text-lg font-extrabold text-[#113358] sm:text-xl">
+                  Dashboard <span className="font-normal text-slate-400">›</span>
                 </h1>
-                <p className="text-xs font-medium text-slate-500">Operations Overview</p>
+                <p className="text-xs font-medium text-slate-500">
+                  {NAV_ITEMS.find((n) => n.key === activeNav)?.label} · Role: {currentRole.label}
+                </p>
               </div>
             </div>
 
@@ -273,21 +385,22 @@ export function SulavSCorporateDashboard() {
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
                   placeholder="Search vendors, orders, or tasks..."
-                  className="w-full rounded-xl border border-slate-200 bg-[#F4F7FA] px-3.5 py-2 text-sm text-[#113459] placeholder:text-slate-400 focus:border-[#1B538D] focus:bg-white focus:outline-none"
+                  className="w-full rounded-xl border border-[#E2E8F0] bg-[#F5F7FA] px-3.5 py-2 text-sm text-[#113358] placeholder:text-slate-400 focus:border-[#215387] focus:bg-white focus:outline-none"
                 />
               </div>
 
-              <span className="inline-flex items-center" title="Nepal Operations">
+              <span className="inline-flex items-center" title="सबै सेवा, एउटै भरपर्दो साथी">
                 <NepalFlagIcon className="h-5 w-4" />
               </span>
 
               <button
                 type="button"
-                className="relative inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-[#113459] hover:bg-[#F4F7FA]"
+                onClick={() => notify(`${pendingKycCount} KYC verifications & 2 Maker-Checker payouts waiting.`)}
+                className="relative inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#E2E8F0] bg-white text-[#113358] hover:bg-[#F5F7FA]"
                 aria-label="Notifications"
               >
                 <span>🔔</span>
-                <span className="absolute -right-1 -top-1 flex h-5 w-5 items-center justify-center rounded-full bg-[#E65124] text-[10px] font-bold text-white">
+                <span className="absolute -right-1 -top-1 flex h-5 w-5 items-center justify-center rounded-full bg-[#E85022] text-[10px] font-bold text-white">
                   5
                 </span>
               </button>
@@ -295,9 +408,9 @@ export function SulavSCorporateDashboard() {
               <button
                 type="button"
                 onClick={() => setShowAddModal('new_lead')}
-                className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl bg-[#E65124] px-4 py-2 text-sm font-bold text-white transition hover:bg-[#C94119]"
+                className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl bg-[#E85022] px-4 py-2 text-sm font-bold text-white transition hover:bg-[#cf4218]"
               >
-                <span>+ New Vendor</span>
+                + New Vendor
               </button>
 
               <div className="hidden text-right xl:block">
@@ -305,308 +418,654 @@ export function SulavSCorporateDashboard() {
                   <span className="h-2 w-2 rounded-full bg-emerald-500" /> All Systems Operational
                 </p>
                 <p className="text-[11px] text-slate-500">
-                  {new Date().toLocaleDateString('en-US', {
-                    weekday: 'long',
-                    month: 'short',
-                    day: 'numeric',
-                    year: 'numeric',
-                  })}
+                  {new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric', year: 'numeric' })}
                 </p>
               </div>
             </div>
           </div>
+          {toast && (
+            <div className="mt-2 rounded-xl border border-[#215387]/20 bg-[#F5F7FA] px-3.5 py-2 text-xs font-semibold text-[#113358]">
+              {toast}
+            </div>
+          )}
         </header>
 
-        {/* Dashboard Body */}
         <main className="mx-auto w-full max-w-[1440px] space-y-6 p-4 sm:p-6">
-          {/* 4 KPI Cards */}
-          <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-            <div className="rounded-2xl border border-slate-200 bg-white p-5">
-              <div className="flex items-start justify-between">
-                <div>
-                  <p className="text-xs font-semibold text-slate-500">Total GMV</p>
-                  <p className="mt-1.5 text-2xl font-extrabold text-[#113459]">NPR 14,52,000</p>
-                  <p className="mt-1 text-xs font-semibold text-emerald-600">+12.4% vs last week</p>
+          {/* Always-visible 4 KPI Summary Cards on Vendor KYC & CRM or Analytics */}
+          {(activeNav === 'kyc' || activeNav === 'analytics') && (
+            <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+              <div className="rounded-2xl border border-[#E2E8F0] bg-white p-5 shadow-2xs">
+                <div className="flex items-start justify-between">
+                  <div>
+                    <p className="text-xs font-semibold text-slate-500">Total GMV</p>
+                    <p className="mt-1.5 text-2xl font-extrabold text-[#113358]">NPR 14,52,000</p>
+                    <p className="mt-1 text-xs font-semibold text-emerald-600">+12.4% vs last week</p>
+                  </div>
+                  <svg viewBox="0 0 48 24" className="h-8 w-12 text-emerald-600">
+                    <polyline points="2,20 14,14 24,16 36,6 46,8" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
                 </div>
-                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600 font-bold">
-                  ↗
-                </span>
               </div>
-            </div>
 
-            <div className="rounded-2xl border border-slate-200 bg-white p-5">
-              <div className="flex items-start justify-between">
-                <div>
-                  <p className="text-xs font-semibold text-slate-500">Active Vendors</p>
-                  <p className="mt-1.5 text-2xl font-extrabold text-[#113459]">{activeVendorsCount}</p>
-                  <p className="mt-1 text-xs font-semibold text-emerald-600">+18 this week</p>
+              <div className="rounded-2xl border border-[#E2E8F0] bg-white p-5 shadow-2xs">
+                <div className="flex items-start justify-between">
+                  <div>
+                    <p className="text-xs font-semibold text-slate-500">Active Vendors</p>
+                    <p className="mt-1.5 text-2xl font-extrabold text-[#113358]">{activeVendorsCount}</p>
+                    <p className="mt-1 text-xs font-semibold text-emerald-600">+18 this week</p>
+                  </div>
+                  <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#215387]/10 text-[#215387] font-bold">
+                    👥
+                  </span>
                 </div>
-                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#1B538D]/10 text-[#1B538D] font-bold">
-                  👥
-                </span>
               </div>
-            </div>
 
-            <div className="rounded-2xl border border-slate-200 bg-white p-5">
-              <div className="flex items-start justify-between">
-                <div>
-                  <p className="text-xs font-semibold text-slate-500">Order Fulfillment</p>
-                  <p className="mt-1.5 text-2xl font-extrabold text-[#113459]">96.4%</p>
-                  <p className="mt-1 text-xs font-medium text-slate-500">Target: &gt;95%</p>
+              <div className="rounded-2xl border border-[#E2E8F0] bg-white p-5 shadow-2xs">
+                <div className="flex items-start justify-between">
+                  <div>
+                    <p className="text-xs font-semibold text-slate-500">Order Fulfillment</p>
+                    <p className="mt-1.5 text-2xl font-extrabold text-[#113358]">96.4%</p>
+                    <p className="mt-1 text-xs font-medium text-slate-500">Target: &gt;95%</p>
+                  </div>
+                  <svg viewBox="0 0 36 36" className="h-11 w-11 -rotate-90">
+                    <circle cx="18" cy="18" r="14" fill="none" stroke="#E2E8F0" strokeWidth="4" />
+                    <circle cx="18" cy="18" r="14" fill="none" stroke="#E85022" strokeWidth="4" strokeDasharray="85 100" strokeLinecap="round" />
+                  </svg>
                 </div>
-                {/* Ring chart */}
-                <svg viewBox="0 0 36 36" className="h-11 w-11 -rotate-90">
-                  <circle cx="18" cy="18" r="14" fill="none" stroke="#E2E8F0" strokeWidth="4" />
-                  <circle
-                    cx="18"
-                    cy="18"
-                    r="14"
-                    fill="none"
-                    stroke="#E65124"
-                    strokeWidth="4"
-                    strokeDasharray="84 100"
-                    strokeLinecap="round"
-                  />
-                </svg>
               </div>
-            </div>
 
-            <div className="rounded-2xl border border-slate-200 bg-white p-5">
-              <div className="flex items-start justify-between">
-                <div>
-                  <p className="text-xs font-semibold text-slate-500">Pending KYC Approvals</p>
-                  <p className="mt-1.5 text-2xl font-extrabold text-[#113459]">{pendingKycCount}</p>
-                  <p className="mt-1 text-xs font-semibold text-amber-700">⚠ Requires Verification</p>
+              <div className="rounded-2xl border border-[#E2E8F0] bg-white p-5 shadow-2xs">
+                <div className="flex items-start justify-between">
+                  <div>
+                    <p className="text-xs font-semibold text-slate-500">Pending KYC Approvals</p>
+                    <p className="mt-1.5 text-2xl font-extrabold text-[#113358]">{pendingKycCount}</p>
+                    <p className="mt-1 text-xs font-semibold text-amber-700">⚠ Requires Verification</p>
+                  </div>
+                  <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-50 text-amber-600 font-bold">
+                    ⚠
+                  </span>
                 </div>
-                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-50 text-amber-600 font-bold">
-                  ⚠
-                </span>
               </div>
-            </div>
-          </section>
+            </section>
+          )}
 
-          {/* Vendor Onboarding Pipeline (Sales CRM) */}
-          <section className="rounded-2xl border border-slate-200 bg-white p-5">
-            <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-              <h2 className="text-base font-extrabold text-[#113459] sm:text-lg">
-                Vendor Onboarding Pipeline (Sales CRM)
-              </h2>
-              <select
-                value={categoryFilter}
-                onChange={(e) => setCategoryFilter(e.target.value)}
-                aria-label="Filter pipeline by category"
-                className="rounded-xl border border-slate-200 bg-[#F4F7FA] px-3 py-2 text-xs font-semibold text-[#113459] focus:border-[#1B538D] focus:outline-none"
-              >
-                {categories.map((cat) => (
-                  <option key={cat} value={cat}>
-                    {cat} · Nepal
-                  </option>
-                ))}
-              </select>
-            </div>
-
-            <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
-              {STAGES.map((stage) => {
-                const items = filteredVendors.filter((v) => v.stage === stage.key);
-                return (
-                  <div
-                    key={stage.key}
-                    className="flex flex-col rounded-xl border border-slate-200 bg-[#F4F7FA] p-3.5"
-                  >
-                    <div className="mb-3 flex items-center justify-between">
-                      <h3 className="text-sm font-bold text-[#113459]">
-                        {stage.title} ({items.length + stage.baseCount})
-                      </h3>
-                      <button
-                        type="button"
-                        onClick={() => setShowAddModal(stage.key)}
-                        className="flex h-7 w-7 items-center justify-center rounded-lg text-slate-500 hover:bg-white hover:text-[#1B538D]"
-                        title={`Add to ${stage.title}`}
-                      >
-                        +
-                      </button>
-                    </div>
-
-                    <div className="space-y-2.5">
-                      {items.map((vendor) => (
-                        <div
-                          key={vendor.id}
-                          className="rounded-xl border border-slate-200 bg-white p-3 transition hover:border-[#1B538D]/40"
-                        >
-                          <p className="text-sm font-semibold text-[#113459]">{vendor.name}</p>
-                          {vendor.salesRep && (
-                            <p className="mt-1 text-xs text-slate-500">Sales: {vendor.salesRep}</p>
-                          )}
-                          {vendor.note && (
-                            <p className="mt-1 text-xs font-semibold text-amber-700">{vendor.note}</p>
-                          )}
-                          <div className="mt-2 flex items-center justify-between gap-2">
-                            {stage.key === 'live' ? (
-                              <span className="inline-flex items-center gap-1 rounded-full bg-emerald-600 px-2.5 py-0.5 text-[10px] font-bold text-white">
-                                ● LIVE
-                              </span>
-                            ) : (
-                              <button
-                                type="button"
-                                onClick={() => advanceStage(vendor.id)}
-                                className="text-[11px] font-bold text-[#1B538D] hover:underline"
-                              >
-                                Move Next →
-                              </button>
-                            )}
-                            <span className="text-[10px] font-medium text-slate-400">
-                              {vendor.category}
-                            </span>
-                          </div>
-                        </div>
+          {/* VIEW 1: VENDOR KYC & CRM (Default Operations Overview) */}
+          {activeNav === 'kyc' && (
+            <>
+              <section className="rounded-2xl border border-[#E2E8F0] bg-white p-5 shadow-2xs">
+                <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+                  <div>
+                    <h2 className="text-base font-extrabold text-[#113358] sm:text-lg">
+                      Vendor Onboarding Pipeline (Sales CRM)
+                    </h2>
+                    <p className="text-xs text-slate-500">
+                      Drag cards across columns or click Move Next. {roleId === 'sales_exec' ? 'Filtered to your own assigned leads.' : 'Showing all Nepal regions.'}
+                    </p>
+                  </div>
+                  <div className="flex flex-wrap gap-2">
+                    <select
+                      value={cityFilter}
+                      onChange={(e) => setCityFilter(e.target.value)}
+                      className="rounded-xl border border-[#E2E8F0] bg-[#F5F7FA] px-3 py-2 text-xs font-semibold text-[#113358]"
+                    >
+                      {CITIES.map((c) => (
+                        <option key={c} value={c}>{c}</option>
                       ))}
-                    </div>
+                    </select>
+                    <select
+                      value={categoryFilter}
+                      onChange={(e) => setCategoryFilter(e.target.value)}
+                      className="rounded-xl border border-[#E2E8F0] bg-[#F5F7FA] px-3 py-2 text-xs font-semibold text-[#113358]"
+                    >
+                      {categories.map((cat) => (
+                        <option key={cat} value={cat}>{cat} · Nepal</option>
+                      ))}
+                    </select>
                   </div>
-                );
-              })}
-            </div>
-          </section>
+                </div>
 
-          {/* Bottom 2-Column Section */}
-          <section className="grid gap-6 lg:grid-cols-12">
-            {/* Daily Staff Task & Checklist */}
-            <div className="rounded-2xl border border-slate-200 bg-white p-5 lg:col-span-5">
-              <h2 className="text-base font-extrabold text-[#113459] sm:text-lg">
-                Daily Staff Task &amp; Checklist
-              </h2>
-              <div className="mt-4 space-y-4">
-                {TEAM_TASKS.map((t) => (
-                  <div key={t.team}>
-                    <div className="flex items-baseline justify-between gap-2">
-                      <div>
-                        <p className="text-sm font-bold text-[#113459]">{t.team}</p>
-                        <p className="text-xs text-slate-500">{t.sub}</p>
-                      </div>
-                      <span className="text-sm font-extrabold text-[#113459]">{t.pct}%</span>
-                    </div>
-                    <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-slate-200">
+                <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+                  {STAGES.map((stage) => {
+                    const items = filteredVendors.filter((v) => v.stage === stage.key);
+                    return (
                       <div
-                        className="h-full rounded-full bg-[#E65124]"
-                        style={{ width: `${t.pct}%` }}
-                      />
+                        key={stage.key}
+                        onDragOver={(e) => e.preventDefault()}
+                        onDrop={() => {
+                          if (draggedVendorId) moveVendorToStage(draggedVendorId, stage.key);
+                          setDraggedVendorId(null);
+                        }}
+                        className="flex flex-col rounded-xl border border-[#E2E8F0] bg-[#F5F7FA] p-3.5"
+                      >
+                        <div className="mb-3 flex items-center justify-between">
+                          <h3 className="text-sm font-bold text-[#113358]">
+                            {stage.title} ({items.length + stage.baseCount})
+                          </h3>
+                          <button
+                            type="button"
+                            onClick={() => setShowAddModal(stage.key)}
+                            className="flex h-7 w-7 items-center justify-center rounded-lg text-slate-500 hover:bg-white hover:text-[#215387]"
+                            title={`Add to ${stage.title}`}
+                          >
+                            +
+                          </button>
+                        </div>
+
+                        <div className="space-y-2.5">
+                          {items.map((vendor) => (
+                            <div
+                              key={vendor.id}
+                              draggable
+                              onDragStart={() => setDraggedVendorId(vendor.id)}
+                              className="cursor-grab rounded-xl border border-[#E2E8F0] bg-white p-3 transition hover:border-[#215387]/50"
+                            >
+                              <p className="text-sm font-semibold text-[#113358]">{vendor.name}</p>
+                              <p className="mt-0.5 text-[11px] text-slate-500">
+                                {vendor.city} · PAN: {vendor.panVat || 'Pending'}
+                              </p>
+                              {vendor.salesRep && stage.key === 'meeting_done' && (
+                                <p className="mt-1 text-xs font-medium text-slate-600">Sales: {vendor.salesRep}</p>
+                              )}
+                              {vendor.note && (
+                                <p className="mt-1 text-xs font-semibold text-amber-700">{vendor.note}</p>
+                              )}
+                              <div className="mt-2 flex items-center justify-between gap-2">
+                                {stage.key === 'live' ? (
+                                  <span className="inline-flex items-center gap-1 rounded-full bg-emerald-600 px-2.5 py-0.5 text-[10px] font-bold text-white">
+                                    ● LIVE
+                                  </span>
+                                ) : (
+                                  <button
+                                    type="button"
+                                    onClick={() => advanceStage(vendor.id)}
+                                    className="text-[11px] font-bold text-[#215387] hover:underline"
+                                  >
+                                    Move Next →
+                                  </button>
+                                )}
+                                <span className="text-[10px] font-medium text-slate-400">{vendor.category}</span>
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </section>
+
+              <section className="grid gap-6 lg:grid-cols-12">
+                {/* Expandable Daily Staff Task & Checklist */}
+                <div className="rounded-2xl border border-[#E2E8F0] bg-white p-5 shadow-2xs lg:col-span-5">
+                  <div className="flex items-center justify-between">
+                    <h2 className="text-base font-extrabold text-[#113358] sm:text-lg">
+                      Daily Staff Task &amp; Checklist
+                    </h2>
+                    <span className="text-xs font-semibold text-slate-500">Click team to expand</span>
+                  </div>
+                  <div className="mt-4 space-y-4">
+                    {checklists.map((team) => {
+                      const pct = Math.round((team.items.filter((i) => i.done).length / team.items.length) * 100);
+                      const open = expandedTeam === team.id;
+                      return (
+                        <div key={team.id} className="rounded-xl border border-[#E2E8F0] p-3">
+                          <button
+                            type="button"
+                            onClick={() => setExpandedTeam(open ? null : team.id)}
+                            className="flex w-full items-baseline justify-between gap-2 text-left"
+                          >
+                            <div>
+                              <p className="text-sm font-bold text-[#113358]">{team.team}</p>
+                              <p className="text-xs text-slate-500">{team.subtitle}</p>
+                            </div>
+                            <span className="text-sm font-extrabold text-[#113358]">{pct}%</span>
+                          </button>
+                          <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-slate-200">
+                            <div className="h-full rounded-full bg-[#E85022] transition-all" style={{ width: `${pct}%` }} />
+                          </div>
+                          {open && (
+                            <ul className="mt-3 space-y-2 border-t border-slate-100 pt-2.5">
+                              {team.items.map((item) => (
+                                <li key={item.id} className="flex items-center justify-between gap-2 text-xs">
+                                  <label className="flex items-center gap-2 cursor-pointer">
+                                    <input
+                                      type="checkbox"
+                                      checked={item.done}
+                                      onChange={() => toggleChecklistItem(team.id, item.id)}
+                                      className="accent-[#E85022]"
+                                    />
+                                    <span className={item.done ? 'line-through text-slate-400' : 'text-[#113358] font-medium'}>
+                                      {item.label}
+                                    </span>
+                                  </label>
+                                  <span className="shrink-0 text-[10px] text-slate-400">{item.updatedAt}</span>
+                                </li>
+                              ))}
+                            </ul>
+                          )}
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                {/* Recent Payouts & Settlements (RBAC gated) */}
+                <div className="rounded-2xl border border-[#E2E8F0] bg-white p-5 shadow-2xs lg:col-span-7">
+                  <div className="flex items-center justify-between gap-2">
+                    <h2 className="text-base font-extrabold text-[#113358] sm:text-lg">
+                      Recent Payouts &amp; Settlements
+                    </h2>
+                    <span className="rounded-lg bg-[#F5F7FA] px-2.5 py-1 text-[11px] font-bold text-[#215387]">
+                      Maker-Checker (&gt; NPR 50,000)
+                    </span>
+                  </div>
+
+                  {!currentRole.canViewPayouts ? (
+                    <div className="mt-6 rounded-xl border border-dashed border-slate-300 bg-[#F5F7FA] p-6 text-center text-sm text-slate-600">
+                      Financial payouts are hidden for <strong>{currentRole.label}</strong>. Switch to CEO / MD, Operations Manager, or Accountant to review settlements.
+                    </div>
+                  ) : (
+                    <div className="mt-4 overflow-x-auto">
+                      <table className="w-full min-w-[560px] text-left text-sm">
+                        <thead>
+                          <tr className="border-b border-[#E2E8F0] text-xs font-bold text-slate-500">
+                            <th className="pb-3">Vendor Name</th>
+                            <th className="pb-3">Payment Method</th>
+                            <th className="pb-3">Amount (NPR)</th>
+                            <th className="pb-3">Status</th>
+                            <th className="pb-3 text-right">Action</th>
+                          </tr>
+                        </thead>
+                        <tbody className="divide-y divide-slate-100">
+                          {filteredPayouts.map((row) => (
+                            <tr key={row.id}>
+                              <td className="py-3 font-semibold text-[#113358]">{row.vendor}</td>
+                              <td className="py-3 text-slate-600">{row.method}</td>
+                              <td className="py-3 font-bold text-[#113358]">
+                                NPR {row.amount.toLocaleString('en-IN')}
+                              </td>
+                              <td className="py-3">
+                                <span
+                                  className={`inline-flex rounded-full px-2.5 py-0.5 text-xs font-bold ${
+                                    row.status === 'Completed'
+                                      ? 'bg-emerald-100 text-emerald-700'
+                                      : row.status === 'Maker Initiated'
+                                        ? 'bg-blue-100 text-[#215387]'
+                                        : 'bg-amber-100 text-amber-800'
+                                  }`}
+                                >
+                                  {row.status}
+                                </span>
+                              </td>
+                              <td className="py-3 text-right">
+                                {row.status === 'Completed' ? (
+                                  <button
+                                    type="button"
+                                    onClick={() => setReceiptModal(row)}
+                                    className="rounded-lg border border-[#E2E8F0] px-3 py-1 text-xs font-bold text-[#215387] hover:bg-[#F5F7FA]"
+                                  >
+                                    Receipt
+                                  </button>
+                                ) : (
+                                  <button
+                                    type="button"
+                                    onClick={() => handlePayoutAction(row)}
+                                    className="rounded-lg bg-[#215387] px-3 py-1 text-xs font-bold text-white hover:bg-[#113358]"
+                                  >
+                                    {row.amount > 50000 && !currentRole.canApproveHighValuePayout
+                                      ? row.status === 'Maker Initiated'
+                                        ? 'Needs CEO'
+                                        : 'Initiate'
+                                      : 'Approve'}
+                                  </button>
+                                )}
+                              </td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  )}
+                </div>
+              </section>
+            </>
+          )}
+
+          {/* VIEW 2: EXECUTIVE ANALYTICS */}
+          {activeNav === 'analytics' && (
+            <section className="grid gap-6 lg:grid-cols-2">
+              <div className="rounded-2xl border border-[#E2E8F0] bg-white p-6">
+                <h2 className="text-lg font-extrabold text-[#113358]">City-Wise Marketplace GMV (Nepal)</h2>
+                <div className="mt-4 space-y-4">
+                  {[
+                    { city: 'Kathmandu Valley', gmv: 'NPR 8,24,000', share: 57 },
+                    { city: 'Butwal', gmv: 'NPR 2,95,000', share: 20 },
+                    { city: 'Tilottama', gmv: 'NPR 2,18,000', share: 15 },
+                    { city: 'Bhairahawa', gmv: 'NPR 1,15,000', share: 8 },
+                  ].map((c) => (
+                    <div key={c.city}>
+                      <div className="flex justify-between text-sm font-bold">
+                        <span>{c.city}</span>
+                        <span>{c.gmv} ({c.share}%)</span>
+                      </div>
+                      <div className="mt-1.5 h-2.5 rounded-full bg-slate-100">
+                        <div className="h-full rounded-full bg-[#215387]" style={{ width: `${c.share}%` }} />
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="rounded-2xl border border-[#E2E8F0] bg-white p-6">
+                <h2 className="text-lg font-extrabold text-[#113358]">Executive P&amp;L Snapshot</h2>
+                {!currentRole.canViewPnl ? (
+                  <p className="mt-4 text-sm text-slate-500">Restricted to CEO, Operations Manager, and Finance Officer.</p>
+                ) : (
+                  <div className="mt-4 grid gap-3 sm:grid-cols-2">
+                    <div className="rounded-xl bg-[#F5F7FA] p-4">
+                      <p className="text-xs text-slate-500">Platform Commission (12%)</p>
+                      <p className="mt-1 text-xl font-extrabold text-[#113358]">NPR 1,74,240</p>
+                    </div>
+                    <div className="rounded-xl bg-[#F5F7FA] p-4">
+                      <p className="text-xs text-slate-500">Net Operating Margin</p>
+                      <p className="mt-1 text-xl font-extrabold text-emerald-700">28.4%</p>
+                    </div>
+                    <div className="rounded-xl bg-[#F5F7FA] p-4">
+                      <p className="text-xs text-slate-500">Avg. Ticket Size</p>
+                      <p className="mt-1 text-xl font-extrabold text-[#113358]">NPR 2,480</p>
+                    </div>
+                    <div className="rounded-xl bg-[#F5F7FA] p-4">
+                      <p className="text-xs text-slate-500">Repeat Customer Rate</p>
+                      <p className="mt-1 text-xl font-extrabold text-[#E85022]">64.2%</p>
                     </div>
                   </div>
-                ))}
+                )}
               </div>
-            </div>
+            </section>
+          )}
 
-            {/* Recent Payouts & Settlements */}
-            <div className="rounded-2xl border border-slate-200 bg-white p-5 lg:col-span-7">
-              <h2 className="text-base font-extrabold text-[#113459] sm:text-lg">
-                Recent Payouts &amp; Settlements
-              </h2>
-              <div className="mt-4 overflow-x-auto">
-                <table className="w-full min-w-[540px] text-left text-sm">
+          {/* VIEW 3: LIVE ORDERS & BOOKINGS */}
+          {activeNav === 'orders' && (
+            <section className="rounded-2xl border border-[#E2E8F0] bg-white p-6">
+              <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+                <h2 className="text-lg font-extrabold text-[#113358]">Live Orders &amp; Bookings (42 Live)</h2>
+                <span className="rounded-full bg-[#E85022] px-3 py-1 text-xs font-bold text-white">Real-Time Dispatch</span>
+              </div>
+              <div className="overflow-x-auto">
+                <table className="w-full min-w-[680px] text-left text-sm">
                   <thead>
-                    <tr className="border-b border-slate-200 text-xs font-bold text-slate-500">
-                      <th className="pb-3">Vendor Name</th>
-                      <th className="pb-3">Payment Method</th>
-                      <th className="pb-3">Amount (NPR)</th>
+                    <tr className="border-b border-[#E2E8F0] text-xs font-bold text-slate-500">
+                      <th className="pb-3">Order ID</th>
+                      <th className="pb-3">Customer &amp; City</th>
+                      <th className="pb-3">Service</th>
+                      <th className="pb-3">Assigned Vendor</th>
+                      <th className="pb-3">Amount</th>
                       <th className="pb-3">Status</th>
-                      <th className="pb-3 text-right">Action</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100">
-                    {filteredPayouts.map((row) => (
-                      <tr key={row.id}>
-                        <td className="py-3 font-semibold text-[#113459]">{row.vendor}</td>
-                        <td className="py-3 text-slate-600">{row.method}</td>
-                        <td className="py-3 font-bold text-[#113459]">
-                          NPR {row.amount.toLocaleString('en-IN')}
+                    {orders.map((o) => (
+                      <tr key={o.id}>
+                        <td className="py-3 font-mono text-xs font-bold text-[#215387]">{o.id}</td>
+                        <td className="py-3">
+                          <p className="font-semibold">{o.customer}</p>
+                          <p className="text-xs text-slate-500">{o.city}</p>
                         </td>
+                        <td className="py-3">{o.service}</td>
+                        <td className="py-3">
+                          <select
+                            disabled={!currentRole.canManageOrders}
+                            value={o.vendor}
+                            onChange={(e) => {
+                              setOrders((prev) => prev.map((x) => (x.id === o.id ? { ...x, vendor: e.target.value } : x)));
+                              notify(`Reassigned ${o.id} to ${e.target.value}`);
+                            }}
+                            className="rounded-lg border border-[#E2E8F0] px-2 py-1 text-xs font-semibold"
+                          >
+                            {vendors.map((v) => (
+                              <option key={v.id} value={v.name}>{v.name}</option>
+                            ))}
+                          </select>
+                        </td>
+                        <td className="py-3 font-bold">NPR {o.amount.toLocaleString('en-IN')}</td>
                         <td className="py-3">
                           <span
-                            className={`inline-flex rounded-full px-2.5 py-0.5 text-xs font-bold ${
-                              row.status === 'Completed'
+                            className={`rounded-full px-2.5 py-0.5 text-xs font-bold ${
+                              o.status === 'Completed'
                                 ? 'bg-emerald-100 text-emerald-700'
-                                : 'bg-amber-100 text-amber-800'
+                                : o.status === 'Dispute'
+                                  ? 'bg-rose-100 text-rose-700'
+                                  : 'bg-blue-100 text-[#215387]'
                             }`}
                           >
-                            {row.status}
+                            {o.status} ({o.eta})
                           </span>
-                        </td>
-                        <td className="py-3 text-right">
-                          {row.status === 'Pending Approval' ? (
-                            <button
-                              type="button"
-                              onClick={() => approvePayout(row.id)}
-                              className="rounded-lg bg-[#1B538D] px-3 py-1 text-xs font-bold text-white hover:bg-[#113459]"
-                            >
-                              Approve
-                            </button>
-                          ) : (
-                            <span className="text-xs text-slate-400">—</span>
-                          )}
                         </td>
                       </tr>
                     ))}
                   </tbody>
                 </table>
               </div>
-            </div>
-          </section>
+            </section>
+          )}
+
+          {/* VIEW 4: STAFF TASKS & CHECKLISTS */}
+          {activeNav === 'tasks' && (
+            <section className="grid gap-6 md:grid-cols-2">
+              {checklists.map((team) => {
+                const pct = Math.round((team.items.filter((i) => i.done).length / team.items.length) * 100);
+                return (
+                  <div key={team.id} className="rounded-2xl border border-[#E2E8F0] bg-white p-5">
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <h2 className="text-base font-extrabold text-[#113358]">{team.team}</h2>
+                        <p className="text-xs text-slate-500">{team.subtitle}</p>
+                      </div>
+                      <span className="text-lg font-extrabold text-[#E85022]">{pct}%</span>
+                    </div>
+                    <div className="mt-2 h-2 rounded-full bg-slate-100">
+                      <div className="h-full rounded-full bg-[#E85022]" style={{ width: `${pct}%` }} />
+                    </div>
+                    <ul className="mt-4 space-y-2.5">
+                      {team.items.map((item) => (
+                        <li key={item.id} className="flex items-center justify-between gap-2 text-sm">
+                          <label className="flex items-center gap-2.5 cursor-pointer">
+                            <input
+                              type="checkbox"
+                              checked={item.done}
+                              onChange={() => toggleChecklistItem(team.id, item.id)}
+                              className="h-4 w-4 accent-[#E85022]"
+                            />
+                            <span className={item.done ? 'line-through text-slate-400' : 'font-medium'}>{item.label}</span>
+                          </label>
+                          <span className="text-xs text-slate-400">{item.updatedAt}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                );
+              })}
+            </section>
+          )}
+
+          {/* VIEW 5: TRANSACTIONS & PAYOUTS (NPR) + TDS CALCULATOR */}
+          {activeNav === 'payouts' && (
+            <section className="grid gap-6 lg:grid-cols-3">
+              <div className="rounded-2xl border border-[#E2E8F0] bg-white p-5 lg:col-span-2">
+                <h2 className="text-lg font-extrabold text-[#113358]">Vendor Payouts &amp; Dual-Approval Queue</h2>
+                {!currentRole.canViewPayouts ? (
+                  <p className="mt-4 text-sm text-slate-500">Access restricted for {currentRole.label}.</p>
+                ) : (
+                  <div className="mt-4 space-y-3">
+                    {payouts.map((row) => (
+                      <div key={row.id} className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#E2E8F0] p-4">
+                        <div>
+                          <p className="font-bold text-[#113358]">{row.vendor}</p>
+                          <p className="text-xs text-slate-500">
+                            {row.method} · {row.taxType} · Initiated by {row.initiatedBy}
+                          </p>
+                        </div>
+                        <div className="flex items-center gap-3">
+                          <span className="font-extrabold">NPR {row.amount.toLocaleString('en-IN')}</span>
+                          {row.status === 'Completed' ? (
+                            <button type="button" onClick={() => setReceiptModal(row)} className="rounded-lg border border-[#E2E8F0] px-3 py-1.5 text-xs font-bold text-[#215387]">
+                              Receipt
+                            </button>
+                          ) : (
+                            <button type="button" onClick={() => handlePayoutAction(row)} className="rounded-lg bg-[#E85022] px-3 py-1.5 text-xs font-bold text-white">
+                              {row.amount > 50000 && !currentRole.canApproveHighValuePayout ? 'Maker Verify' : 'Approve Payout'}
+                            </button>
+                          )}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              <div className="rounded-2xl border border-[#E2E8F0] bg-white p-5">
+                <h2 className="text-base font-extrabold text-[#113358]">Nepal TDS Calculator</h2>
+                <p className="mt-1 text-xs text-slate-500">1.5% VAT-registered vs 15% PAN service vendor</p>
+                <div className="mt-4 space-y-3">
+                  <input
+                    type="number"
+                    value={tdsAmount}
+                    onChange={(e) => setTdsAmount(e.target.value)}
+                    className="w-full rounded-xl border border-[#E2E8F0] px-3 py-2 text-sm font-bold"
+                  />
+                  <div className="flex gap-2">
+                    <button type="button" onClick={() => setTdsType('VAT_1_5')} className={`flex-1 rounded-xl py-2 text-xs font-bold ${tdsType === 'VAT_1_5' ? 'bg-[#215387] text-white' : 'bg-[#F5F7FA]'}`}>
+                      VAT (1.5%)
+                    </button>
+                    <button type="button" onClick={() => setTdsType('PAN_15')} className={`flex-1 rounded-xl py-2 text-xs font-bold ${tdsType === 'PAN_15' ? 'bg-[#215387] text-white' : 'bg-[#F5F7FA]'}`}>
+                      PAN (15%)
+                    </button>
+                  </div>
+                  <div className="rounded-xl bg-[#F5F7FA] p-4 text-sm space-y-1">
+                    <div className="flex justify-between"><span>TDS Withheld:</span><strong>NPR {tdsDeducted.toLocaleString('en-IN')}</strong></div>
+                    <div className="flex justify-between text-[#113358]"><span>Net Payable:</span><strong>NPR {tdsNet.toLocaleString('en-IN')}</strong></div>
+                  </div>
+                </div>
+              </div>
+            </section>
+          )}
+
+          {/* VIEW 6: HR & ATTENDANCE (12-Member Roster + SSF 31%) */}
+          {activeNav === 'hr' && (
+            <section className="rounded-2xl border border-[#E2E8F0] bg-white p-6">
+              <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h2 className="text-lg font-extrabold text-[#113358]">12-Member Corporate HRIS &amp; SSF (31%) Payroll</h2>
+                  <p className="text-xs text-slate-500">Nepal Labor Act &amp; Social Security Fund (11% Employee + 20% Employer) · Office Assistant tracked without login</p>
+                </div>
+              </div>
+              <div className="overflow-x-auto">
+                <table className="w-full min-w-[760px] text-left text-sm">
+                  <thead>
+                    <tr className="border-b border-[#E2E8F0] text-xs font-bold text-slate-500">
+                      <th className="pb-3">Staff Member</th>
+                      <th className="pb-3">Role &amp; City</th>
+                      <th className="pb-3">Login</th>
+                      <th className="pb-3">Basic Salary</th>
+                      <th className="pb-3">SSF (31% Total)</th>
+                      <th className="pb-3">Attendance</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-100">
+                    {staff.map((m) => (
+                      <tr key={m.id}>
+                        <td className="py-3 font-bold text-[#113358]">{m.name}</td>
+                        <td className="py-3">
+                          <p className="font-medium">{m.role}</p>
+                          <p className="text-xs text-slate-500">{m.department} · {m.city}</p>
+                        </td>
+                        <td className="py-3 text-xs font-semibold">{m.hasLogin ? 'Dashboard Access' : 'Attendance Only'}</td>
+                        <td className="py-3 font-semibold">NPR {m.basicSalary.toLocaleString('en-IN')}</td>
+                        <td className="py-3 text-xs font-semibold text-[#215387]">
+                          NPR {Math.round(m.basicSalary * 0.31).toLocaleString('en-IN')}
+                        </td>
+                        <td className="py-3">
+                          <select
+                            disabled={!currentRole.canManageHr}
+                            value={m.attendance}
+                            onChange={(e) => setStaff((prev) => prev.map((x) => (x.id === m.id ? { ...x, attendance: e.target.value as StaffMember['attendance'] } : x)))}
+                            className="rounded-lg border border-[#E2E8F0] px-2 py-1 text-xs font-bold"
+                          >
+                            <option value="Present">Present</option>
+                            <option value="Late">Late</option>
+                            <option value="On Leave">On Leave</option>
+                          </select>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          )}
+
+          {/* VIEW 7: SYSTEM SETTINGS (RBAC Matrix) */}
+          {activeNav === 'settings' && (
+            <section className="rounded-2xl border border-[#E2E8F0] bg-white p-6">
+              <h2 className="text-lg font-extrabold text-[#113358]">Corporate RBAC Permissions Matrix</h2>
+              <p className="mt-1 text-xs text-slate-500">Live role rules enforced across SulavS Corporate Admin (Tagline: सबै सेवा, एउटै भरपर्दो साथी)</p>
+              <div className="mt-4 grid gap-3 md:grid-cols-2 lg:grid-cols-3">
+                {CORPORATE_ROLES.map((r) => (
+                  <div key={r.id} className={`rounded-xl border p-4 ${r.id === roleId ? 'border-[#E85022] bg-[#F5F7FA]' : 'border-[#E2E8F0]'}`}>
+                    <div className="flex items-center justify-between">
+                      <p className="font-extrabold text-[#113358]">{r.label}</p>
+                      <span className="rounded-full bg-[#215387] px-2 py-0.5 text-[10px] font-bold text-white">{r.headcount} staff</span>
+                    </div>
+                    <p className="mt-1.5 text-xs text-slate-600">{r.summary}</p>
+                  </div>
+                ))}
+              </div>
+            </section>
+          )}
         </main>
       </div>
 
       {/* Add Vendor Modal */}
       {showAddModal && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4"
-          onClick={() => setShowAddModal(null)}
-        >
-          <div
-            className="w-full max-w-md rounded-2xl bg-white p-6 shadow-xl"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <h3 className="text-lg font-extrabold text-[#113459]">Add New Vendor</h3>
-            <form onSubmit={handleAddVendor} className="mt-4 space-y-4">
-              <div>
-                <label className="block text-xs font-bold text-slate-600">Vendor / Business Name</label>
-                <input
-                  type="text"
-                  required
-                  value={newVendorName}
-                  onChange={(e) => setNewVendorName(e.target.value)}
-                  placeholder="e.g. Pokhara Solar & Plumbing"
-                  className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-[#113459] focus:border-[#1B538D] focus:outline-none"
-                />
-              </div>
-              <div>
-                <label className="block text-xs font-bold text-slate-600">Category</label>
-                <select
-                  value={newVendorCategory}
-                  onChange={(e) => setNewVendorCategory(e.target.value)}
-                  className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-[#113459] focus:border-[#1B538D] focus:outline-none"
-                >
-                  <option>Home Repair</option>
-                  <option>Cleaning</option>
-                  <option>Electrical</option>
-                  <option>Appliances</option>
-                  <option>Pest Control</option>
-                  <option>Logistics</option>
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4" onClick={() => setShowAddModal(null)}>
+          <div className="w-full max-w-md rounded-2xl bg-white p-6 shadow-xl" onClick={(e) => e.stopPropagation()}>
+            <h3 className="text-lg font-extrabold text-[#113358]">Add Vendor to Pipeline</h3>
+            <form onSubmit={handleAddVendor} className="mt-4 space-y-3">
+              <input type="text" required placeholder="Vendor / Business Name" value={newVendor.name} onChange={(e) => setNewVendor({ ...newVendor, name: e.target.value })} className="w-full rounded-xl border border-[#E2E8F0] px-3 py-2 text-sm" />
+              <div className="grid grid-cols-2 gap-3">
+                <select value={newVendor.category} onChange={(e) => setNewVendor({ ...newVendor, category: e.target.value })} className="rounded-xl border border-[#E2E8F0] px-3 py-2 text-sm">
+                  <option>Plumbing</option><option>Home Cleaning</option><option>AC Servicing</option><option>Pest Control</option><option>Salon &amp; Care</option><option>Delivery</option>
+                </select>
+                <select value={newVendor.city} onChange={(e) => setNewVendor({ ...newVendor, city: e.target.value as VendorCard['city'] })} className="rounded-xl border border-[#E2E8F0] px-3 py-2 text-sm">
+                  <option value="Tilottama">Tilottama</option><option value="Butwal">Butwal</option><option value="Bhairahawa">Bhairahawa</option><option value="Kathmandu">Kathmandu</option>
                 </select>
               </div>
+              <input type="text" placeholder="PAN / VAT Number (9 digits)" value={newVendor.panVat} onChange={(e) => setNewVendor({ ...newVendor, panVat: e.target.value })} className="w-full rounded-xl border border-[#E2E8F0] px-3 py-2 text-sm" />
+              <input type="text" placeholder="Bank / Wallet (e.g. Nabil Bank or eSewa ID)" value={newVendor.bankDetails} onChange={(e) => setNewVendor({ ...newVendor, bankDetails: e.target.value })} className="w-full rounded-xl border border-[#E2E8F0] px-3 py-2 text-sm" />
               <div className="flex justify-end gap-2 pt-2">
-                <button
-                  type="button"
-                  onClick={() => setShowAddModal(null)}
-                  className="rounded-xl border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-700"
-                >
-                  Cancel
-                </button>
-                <button
-                  type="submit"
-                  className="rounded-xl bg-[#E65124] px-4 py-2 text-sm font-bold text-white hover:bg-[#C94119]"
-                >
-                  Save Vendor
-                </button>
+                <button type="button" onClick={() => setShowAddModal(null)} className="rounded-xl border border-[#E2E8F0] px-4 py-2 text-sm font-semibold">Cancel</button>
+                <button type="submit" className="rounded-xl bg-[#E85022] px-4 py-2 text-sm font-bold text-white">Save Vendor</button>
               </div>
             </form>
+          </div>
+        </div>
+      )}
+
+      {/* Payout Receipt Modal */}
+      {receiptModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4" onClick={() => setReceiptModal(null)}>
+          <div className="w-full max-w-md rounded-2xl bg-white p-6 shadow-xl" onClick={(e) => e.stopPropagation()}>
+            <p className="text-xs font-bold uppercase text-[#E85022]">SulavS Settlement Receipt</p>
+            <h3 className="mt-1 text-lg font-extrabold text-[#113358]">{receiptModal.vendor}</h3>
+            <div className="mt-4 space-y-2 rounded-xl bg-[#F5F7FA] p-4 text-sm">
+              <div className="flex justify-between"><span>Receipt No:</span><strong>{receiptModal.receiptNo}</strong></div>
+              <div className="flex justify-between"><span>Method:</span><strong>{receiptModal.method}</strong></div>
+              <div className="flex justify-between"><span>Amount:</span><strong>NPR {receiptModal.amount.toLocaleString('en-IN')}</strong></div>
+              <div className="flex justify-between"><span>Tax Deduction:</span><strong>{receiptModal.taxType}</strong></div>
+              <div className="flex justify-between"><span>Maker:</span><span>{receiptModal.initiatedBy}</span></div>
+              <div className="flex justify-between"><span>Checker:</span><span>{receiptModal.approvedBy || 'Rohan Shrestha'}</span></div>
+            </div>
+            <button type="button" onClick={() => setReceiptModal(null)} className="mt-4 w-full rounded-xl bg-[#113358] py-2.5 text-sm font-bold text-white">Close Receipt</button>
           </div>
         </div>
       )}
