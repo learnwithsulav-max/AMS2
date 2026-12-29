@@ -7,7 +7,7 @@ import { resolveSite } from '@/lib/site-routing';
 //   learn.sulavs.com.np  -> existing Learn With Sulav app
 //   agency/exam legacy   -> redirects to learn.sulavs.com.np/agency or /exam
 export async function middleware(req: NextRequest) {
-  const refreshedCookies = await updateSession(req);
+  const { refreshedCookies, user } = await updateSession(req);
   const url = req.nextUrl.clone();
   const requestedSite = url.searchParams.get('site');
   const cookieSite = req.cookies.get('lsw_site')?.value;
@@ -47,6 +47,32 @@ export async function middleware(req: NextRequest) {
   const legacyLearnPaths = /^\/(?:free-mock|blog(?:\/.*)?|privacy|terms|reset-password|agents(?:\/.*)?)$/i;
   if (isRootHost && legacyLearnPaths.test(url.pathname)) {
     return NextResponse.redirect(new URL(`${url.pathname}${url.search}`, `https://${learnHost}`), 301);
+  }
+
+  if (isRootHost && /^\/(?:admin|corporate-admin)(?:\/.*)?$/i.test(url.pathname)) {
+    const isAdminLoginPage = url.pathname === '/admin' || url.pathname === '/admin/';
+    const isAdminSubRoute =
+      (url.pathname.startsWith('/admin/') && !isAdminLoginPage) ||
+      url.pathname === '/corporate-admin' ||
+      url.pathname.startsWith('/corporate-admin/');
+
+    if (isAdminSubRoute && !user) {
+      const loginUrl = req.nextUrl.clone();
+      loginUrl.pathname = '/admin';
+      loginUrl.search = '';
+      const redirectRes = NextResponse.redirect(loginUrl);
+      refreshedCookies.forEach(({ name, value, ...options }) => redirectRes.cookies.set(name, value, options));
+      return redirectRes;
+    }
+
+    if (isAdminLoginPage && user) {
+      const dashUrl = req.nextUrl.clone();
+      dashUrl.pathname = '/admin/dashboard';
+      dashUrl.search = '';
+      const redirectRes = NextResponse.redirect(dashUrl);
+      refreshedCookies.forEach(({ name, value, ...options }) => redirectRes.cookies.set(name, value, options));
+      return redirectRes;
+    }
   }
 
   if (isRootHost && (url.pathname === '/' || url.pathname === '/sulavs')) {

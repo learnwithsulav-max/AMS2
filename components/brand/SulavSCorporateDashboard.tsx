@@ -67,10 +67,38 @@ function NavIcon({ k }: { k: NavKey }) {
   }
 }
 
-export function SulavSCorporateDashboard({ onSignOut }: { onSignOut?: () => void } = {}) {
-  const [roleId, setRoleId] = useState<CorporateRoleId>('ops_manager');
+export interface AuthenticatedStaffProfile {
+  fullName: string;
+  email: string;
+  roleId: CorporateRoleId;
+  roleLabel: string;
+  department: string;
+  avatarUrl?: string | null;
+}
+
+function getInitials(name: string) {
+  return name
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((p) => p[0]?.toUpperCase() || '')
+    .join('') || 'S';
+}
+
+export function SulavSCorporateDashboard({
+  authenticatedUser,
+  onSignOut,
+}: {
+  authenticatedUser?: AuthenticatedStaffProfile;
+  onSignOut?: () => void;
+} = {}) {
+  const actualRoleId: CorporateRoleId = authenticatedUser?.roleId || 'ops_manager';
+  const canPreviewRoles = actualRoleId === 'ceo' || actualRoleId === 'it_admin';
+  const [roleId, setRoleId] = useState<CorporateRoleId>(actualRoleId);
   const [activeNav, setActiveNav] = useState<NavKey>('kyc');
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
+  const [notificationsOpen, setNotificationsOpen] = useState(false);
+  const [notificationsRead, setNotificationsRead] = useState(false);
   const [search, setSearch] = useState('');
   const [categoryFilter, setCategoryFilter] = useState('All Categories');
   const [cityFilter, setCityFilter] = useState<string>('All Cities');
@@ -396,22 +424,15 @@ export function SulavSCorporateDashboard({ onSignOut }: { onSignOut?: () => void
   const sidebarContent = (
     <div className="flex h-full flex-col justify-between bg-[#113358] text-white">
       <div>
-        {/* Brand Header */}
+        {/* Brand Header with uploaded SulavS logo */}
         <div className="flex items-center justify-between border-b border-white/10 px-5 py-5">
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white p-1.5">
-              <svg viewBox="0 0 64 64" className="h-7 w-7" aria-hidden="true">
-                <path
-                  d="M44 14H24C17.4 14 12 19.4 12 26C12 31.6 16.2 35.8 22.5 36.8L41.5 39.8C45.2 40.4 47.5 42.6 47.5 45.5C47.5 49 44.6 51.5 40.5 51.5H18"
-                  fill="none"
-                  stroke="#113358"
-                  strokeWidth="7.5"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-                <circle cx="32" cy="32" r="5.5" fill="#E85022" />
-              </svg>
-            </div>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/sulavs-logo.png"
+              alt="SulavS Logo"
+              className="h-10 w-10 shrink-0 rounded-xl object-contain"
+            />
             <div>
               <p className="text-lg font-extrabold leading-none tracking-tight text-white">
                 Sulav<span className="text-[#E85022]">S</span>
@@ -460,40 +481,63 @@ export function SulavSCorporateDashboard({ onSignOut }: { onSignOut?: () => void
         </nav>
       </div>
 
-      {/* Bottom User & Role Switcher */}
+      {/* Bottom User & Role Switcher (CEO / IT Admin only) */}
       <div className="border-t border-white/10 p-4 space-y-2.5">
-        <div className="flex items-center gap-2.5 rounded-xl bg-white/5 px-3 py-2.5">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/sulav-sapkota-photo.jpeg"
-            alt={currentRole.userName}
-            className="h-9 w-9 shrink-0 rounded-full border border-[#E85022] object-cover"
-          />
-          <div className="min-w-0 flex-1">
-            <p className="truncate text-sm font-bold text-white">{currentRole.userName}</p>
-            <p className="truncate text-[11px] text-slate-300">{currentRole.label}</p>
+        {(() => {
+          const isPreviewingOtherRole = canPreviewRoles && roleId !== actualRoleId;
+          const displayName = isPreviewingOtherRole
+            ? currentRole.userName
+            : authenticatedUser?.fullName || currentRole.userName;
+          const displayRole = isPreviewingOtherRole
+            ? `${currentRole.label} (Preview)`
+            : authenticatedUser?.roleLabel || currentRole.label;
+          const isSulav = displayName.toLowerCase().includes('sulav');
+          const avatarSrc = isPreviewingOtherRole
+            ? (isSulav ? '/sulav-sapkota-photo.jpeg' : null)
+            : (authenticatedUser?.avatarUrl || (isSulav ? '/sulav-sapkota-photo.jpeg' : null));
+          return (
+            <div className="flex items-center gap-2.5 rounded-xl bg-white/5 px-3 py-2.5">
+              {avatarSrc ? (
+                /* eslint-disable-next-line @next/next/no-img-element */
+                <img
+                  src={avatarSrc}
+                  alt={displayName}
+                  className="h-9 w-9 shrink-0 rounded-full border border-[#E85022] object-cover"
+                />
+              ) : (
+                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#E85022]/80 bg-[#215387] text-xs font-extrabold text-white">
+                  {getInitials(displayName)}
+                </div>
+              )}
+              <div className="min-w-0 flex-1">
+                <p className="truncate text-sm font-bold text-white">{displayName}</p>
+                <p className="truncate text-[11px] text-slate-300">{displayRole}</p>
+              </div>
+            </div>
+          );
+        })()}
+        {canPreviewRoles && (
+          <div>
+            <label htmlFor="rbac-role-select" className="block text-[10px] font-bold uppercase tracking-wider text-slate-300">
+              Preview Role (CEO / IT Admin Only)
+            </label>
+            <select
+              id="rbac-role-select"
+              value={roleId}
+              onChange={(e) => {
+                setRoleId(e.target.value as CorporateRoleId);
+                notify(`Switched preview role to ${CORPORATE_ROLES.find((r) => r.id === e.target.value)?.label}`);
+              }}
+              className="mt-1 w-full rounded-lg border border-white/20 bg-[#215387] px-2.5 py-1.5 text-xs font-semibold text-white focus:outline-none"
+            >
+              {CORPORATE_ROLES.map((r) => (
+                <option key={r.id} value={r.id}>
+                  {r.label} ({r.headcount})
+                </option>
+              ))}
+            </select>
           </div>
-        </div>
-        <div>
-          <label htmlFor="rbac-role-select" className="block text-[10px] font-bold uppercase tracking-wider text-slate-300">
-            Preview RBAC Role (12-Staff)
-          </label>
-          <select
-            id="rbac-role-select"
-            value={roleId}
-            onChange={(e) => {
-              setRoleId(e.target.value as CorporateRoleId);
-              notify(`Switched preview role to ${CORPORATE_ROLES.find((r) => r.id === e.target.value)?.label}`);
-            }}
-            className="mt-1 w-full rounded-lg border border-white/20 bg-[#215387] px-2.5 py-1.5 text-xs font-semibold text-white focus:outline-none"
-          >
-            {CORPORATE_ROLES.map((r) => (
-              <option key={r.id} value={r.id}>
-                {r.label} ({r.headcount})
-              </option>
-            ))}
-          </select>
-        </div>
+        )}
         {onSignOut && (
           <button
             type="button"
@@ -556,17 +600,62 @@ export function SulavSCorporateDashboard({ onSignOut }: { onSignOut?: () => void
                 <NepalFlagIcon className="h-5 w-4" />
               </span>
 
-              <button
-                type="button"
-                onClick={() => notify(`${pendingKycCount} KYC verifications & 2 Maker-Checker payouts waiting.`)}
-                className="relative inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#E2E8F0] bg-white text-[#113358] hover:bg-[#F5F7FA]"
-                aria-label="Notifications"
-              >
-                <span>🔔</span>
-                <span className="absolute -right-1 -top-1 flex h-5 w-5 items-center justify-center rounded-full bg-[#E85022] text-[10px] font-bold text-white">
-                  5
-                </span>
-              </button>
+              <div className="relative">
+                <button
+                  type="button"
+                  onClick={() => setNotificationsOpen((prev) => !prev)}
+                  className="relative inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#E2E8F0] bg-white text-[#113358] hover:bg-[#F5F7FA]"
+                  aria-label="Notifications"
+                  aria-expanded={notificationsOpen}
+                >
+                  <span>🔔</span>
+                  {!notificationsRead && (
+                    <span className="absolute -right-1 -top-1 flex h-5 w-5 items-center justify-center rounded-full bg-[#E85022] text-[10px] font-bold text-white">
+                      4
+                    </span>
+                  )}
+                </button>
+
+                {notificationsOpen && (
+                  <div className="absolute right-0 top-12 z-40 w-80 max-w-[90vw] rounded-2xl border border-[#E2E8F0] bg-white p-3 shadow-xl">
+                    <div className="flex items-center justify-between border-b border-slate-100 pb-2 px-1">
+                      <span className="text-xs font-extrabold text-[#113358]">Notifications</span>
+                      <button
+                        type="button"
+                        onClick={() => setNotificationsRead(true)}
+                        className="text-[11px] font-bold text-[#215387] hover:underline"
+                      >
+                        Mark all read
+                      </button>
+                    </div>
+                    <ul className="mt-2 space-y-1.5 text-xs">
+                      {[
+                        { title: `${pendingKycCount} Vendors awaiting KYC verification`, sub: 'Tap to review in Sales CRM', nav: 'kyc' as NavKey },
+                        { title: '2 High-value payouts (> NPR 50,000)', sub: 'Maker-Checker CEO approval required', nav: 'payouts' as NavKey },
+                        { title: 'Order #ORD-4093 dispute escalated', sub: 'Quick Repair Services · Butwal', nav: 'orders' as NavKey },
+                        { title: 'EOD Staff Checklists pending', sub: 'Sales, Finance, IT & HR items open', nav: 'tasks' as NavKey },
+                      ].map((n) => (
+                        <li key={n.title}>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setActiveNav(n.nav);
+                              setNotificationsOpen(false);
+                              setNotificationsRead(true);
+                            }}
+                            className={`w-full rounded-xl p-2.5 text-left transition hover:bg-[#F5F7FA] ${
+                              notificationsRead ? 'opacity-70' : 'bg-[#F5F7FA]/70'
+                            }`}
+                          >
+                            <p className="font-bold text-[#113358]">{n.title}</p>
+                            <p className="mt-0.5 text-[11px] text-slate-500">{n.sub}</p>
+                          </button>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+              </div>
 
               <button
                 type="button"

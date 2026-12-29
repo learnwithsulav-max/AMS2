@@ -1,11 +1,11 @@
 import type { Metadata } from 'next';
-import { CorporateAdminGate } from '@/components/brand/CorporateAdminGate';
+import { SulavSAdminLogin } from '@/components/brand/SulavSAdminLogin';
 
 export const metadata: Metadata = {
-  title: 'SulavS Admin · Login & Operations Dashboard',
-  description: 'Sign in to access the SulavS Corporate Admin dashboard.',
+  title: 'SulavS Admin · Sign In',
+  description: 'Sign in to access the SulavS Corporate Administration Portal.',
 };
 
-export default function RootAdminPage() {
-  return <CorporateAdminGate />;
+export default function RootAdminLoginPage() {
+  return <SulavSAdminLogin />;
 }
