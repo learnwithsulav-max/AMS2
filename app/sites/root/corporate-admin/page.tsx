@@ -1,11 +1,11 @@
 import type { Metadata } from 'next';
-import { SulavSCorporateDashboard } from '@/components/brand/SulavSCorporateDashboard';
+import { CorporateAdminGate } from '@/components/brand/CorporateAdminGate';
 
 export const metadata: Metadata = {
   title: 'SulavS Corporate Admin · Operations Overview',
-  description: 'SulavS Corporate Admin dashboard for vendor KYC, sales CRM, staff tasks, and NPR payouts.',
+  description: 'Authenticated SulavS Corporate Admin dashboard for vendor KYC, sales CRM, staff tasks, HRIS, and NPR payouts.',
 };
 
 export default function CorporateAdminPage() {
-  return <SulavSCorporateDashboard />;
+  return <CorporateAdminGate />;
 }

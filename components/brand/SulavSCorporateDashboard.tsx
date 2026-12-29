@@ -1,7 +1,8 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { NepalFlagIcon } from '@/components/NepalFlagIcon';
+import { supabase } from '@/lib/supabase';
 import {
   CORPORATE_ROLES,
   INITIAL_CHECKLISTS,
@@ -66,7 +67,7 @@ function NavIcon({ k }: { k: NavKey }) {
   }
 }
 
-export function SulavSCorporateDashboard() {
+export function SulavSCorporateDashboard({ onSignOut }: { onSignOut?: () => void } = {}) {
   const [roleId, setRoleId] = useState<CorporateRoleId>('ops_manager');
   const [activeNav, setActiveNav] = useState<NavKey>('kyc');
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
@@ -80,6 +81,7 @@ export function SulavSCorporateDashboard() {
   const [checklists, setChecklists] = useState<TeamChecklist[]>(INITIAL_CHECKLISTS);
   const [expandedTeam, setExpandedTeam] = useState<string | null>(null);
   const [staff, setStaff] = useState<StaffMember[]>(INITIAL_STAFF);
+  const [dbMode, setDbMode] = useState<'loading' | 'live' | 'fallback'>('loading');
   const [showAddModal, setShowAddModal] = useState<PipelineStage | null>(null);
   const [receiptModal, setReceiptModal] = useState<PayoutRow | null>(null);
   const [toast, setToast] = useState<string>('');
@@ -93,6 +95,129 @@ export function SulavSCorporateDashboard() {
     panVat: '',
     bankDetails: '',
   });
+
+  const loadSupabaseData = useCallback(async () => {
+    try {
+      const [staffRes, vendorRes, taskRes, payoutRes, orderRes] = await Promise.all([
+        supabase.from('staff_members').select('*').order('id'),
+        supabase.from('vendors').select('*').order('created_at', { ascending: false }),
+        supabase.from('staff_tasks').select('*').order('id'),
+        supabase.from('vendor_payouts').select('*').order('created_at', { ascending: false }),
+        supabase.from('orders').select('*').order('created_at', { ascending: false }),
+      ]);
+
+      const anyErr = staffRes.error || vendorRes.error || taskRes.error || payoutRes.error || orderRes.error;
+      if (anyErr) {
+        setDbMode('fallback');
+        return;
+      }
+
+      if (staffRes.data?.length) {
+        setStaff(
+          staffRes.data.map((r: any) => ({
+            id: r.id,
+            name: r.name,
+            role: r.role_label,
+            department: r.department,
+            hasLogin: Boolean(r.has_login),
+            basicSalary: Number(r.basic_salary || 0),
+            attendance: r.attendance || 'Present',
+            city: r.city || 'Tilottama',
+          }))
+        );
+      }
+
+      if (vendorRes.data?.length) {
+        setVendors(
+          vendorRes.data.map((v: any) => ({
+            id: v.id,
+            name: v.name,
+            category: v.category,
+            city: v.city || 'Tilottama',
+            stage: v.pipeline_stage,
+            salesRep: v.sales_rep || undefined,
+            panVat: v.pan_vat || undefined,
+            bankDetails: v.bank_details || undefined,
+            note: v.note || undefined,
+          }))
+        );
+      }
+
+      if (taskRes.data?.length) {
+        const grouped = new Map<string, TeamChecklist>();
+        for (const t of taskRes.data as any[]) {
+          const cur = grouped.get(t.team_id) || {
+            id: t.team_id,
+            team: t.team_name,
+            subtitle: '',
+            items: [],
+          };
+          cur.items.push({
+            id: t.id,
+            label: t.label,
+            done: Boolean(t.is_completed),
+            updatedAt: t.updated_at_label || 'Pending',
+          });
+          grouped.set(t.team_id, cur);
+        }
+        const list = Array.from(grouped.values()).map((team) => {
+          const doneCount = team.items.filter((i) => i.done).length;
+          return { ...team, subtitle: `${doneCount}/${team.items.length} tasks completed` };
+        });
+        if (list.length) setChecklists(list);
+      }
+
+      if (payoutRes.data?.length) {
+        setPayouts(
+          payoutRes.data.map((p: any) => ({
+            id: p.id,
+            vendor: p.vendor_name,
+            method: p.payment_method,
+            amount: Number(p.amount_npr || 0),
+            taxType: p.tax_type || 'VAT (1.5%)',
+            status: p.status,
+            initiatedBy: p.initiated_by || 'Sita Poudel',
+            approvedBy: p.approved_by || undefined,
+            receiptNo: p.receipt_no || undefined,
+          }))
+        );
+      }
+
+      if (orderRes.data?.length) {
+        setOrders(
+          orderRes.data.map((o: any) => ({
+            id: o.order_code || o.id,
+            customer: o.customer_name,
+            service: o.service_title,
+            city: o.city || 'Kathmandu',
+            vendor: o.vendor_name,
+            amount: Number(o.amount_npr || 0),
+            status: o.status || 'In Progress',
+            eta: o.eta || '30 min',
+          }))
+        );
+      }
+
+      setDbMode('live');
+    } catch {
+      setDbMode('fallback');
+    }
+  }, []);
+
+  useEffect(() => {
+    void loadSupabaseData();
+    const channel = supabase
+      .channel('sulavs-corp-admin-live')
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'vendors' }, () => void loadSupabaseData())
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'staff_tasks' }, () => void loadSupabaseData())
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'vendor_payouts' }, () => void loadSupabaseData())
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'orders' }, () => void loadSupabaseData())
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'staff_members' }, () => void loadSupabaseData())
+      .subscribe();
+    return () => {
+      void supabase.removeChannel(channel);
+    };
+  }, [loadSupabaseData]);
 
   const currentRole = useMemo(
     () => CORPORATE_ROLES.find((r) => r.id === roleId) || CORPORATE_ROLES[1],
@@ -131,23 +256,25 @@ export function SulavSCorporateDashboard() {
     );
   }, [payouts, search]);
 
-  const moveVendorToStage = (id: string, targetStage: PipelineStage) => {
+  const moveVendorToStage = async (id: string, targetStage: PipelineStage) => {
     if (targetStage === 'live' && !currentRole.canApproveLiveVendor) {
       notify('RBAC: Only CEO, Operations Manager, or IT Admin can set a vendor LIVE.');
       return;
     }
+    const cur = vendors.find((v) => v.id === id);
+    const nextRep = targetStage === 'meeting_done' ? cur?.salesRep || 'Pradeep' : cur?.salesRep;
+    const nextNote = targetStage === 'kyc_collected' ? 'Verification Pending' : null;
     setVendors((prev) =>
       prev.map((v) =>
-        v.id === id
-          ? {
-              ...v,
-              stage: targetStage,
-              salesRep: targetStage === 'meeting_done' ? v.salesRep || 'Pradeep' : v.salesRep,
-              note: targetStage === 'kyc_collected' ? 'Verification Pending' : undefined,
-            }
-          : v
+        v.id === id ? { ...v, stage: targetStage, salesRep: nextRep, note: nextNote || undefined } : v
       )
     );
+    if (dbMode === 'live') {
+      await supabase
+        .from('vendors')
+        .update({ pipeline_stage: targetStage, sales_rep: nextRep || null, note: nextNote })
+        .eq('id', id);
+    }
     notify(`Moved vendor to ${STAGES.find((s) => s.key === targetStage)?.title}.`);
   };
 
@@ -160,12 +287,15 @@ export function SulavSCorporateDashboard() {
     moveVendorToStage(id, nextStage);
   };
 
-  const handlePayoutAction = (row: PayoutRow) => {
+  const handlePayoutAction = async (row: PayoutRow) => {
     const isHighValue = row.amount > 50000;
     if (row.status === 'Pending Approval' && currentRole.canInitiatePayout && !currentRole.canApproveHighValuePayout && isHighValue) {
       setPayouts((prev) =>
         prev.map((p) => (p.id === row.id ? { ...p, status: 'Maker Initiated' } : p))
       );
+      if (dbMode === 'live') {
+        await supabase.from('vendor_payouts').update({ status: 'Maker Initiated' }).eq('id', row.id);
+      }
       notify(`Maker check passed for ${row.vendor}. Awaiting CEO/MD dual approval (> NPR 50,000).`);
       return;
     }
@@ -177,28 +307,34 @@ export function SulavSCorporateDashboard() {
       notify('RBAC: Financial approval is restricted for this role.');
       return;
     }
+    const receiptNo = row.receiptNo || `SV-PAY-${Math.floor(8830 + Math.random() * 90)}`;
     setPayouts((prev) =>
       prev.map((p) =>
         p.id === row.id
-          ? {
-              ...p,
-              status: 'Completed',
-              approvedBy: currentRole.userName,
-              receiptNo: p.receiptNo || `SV-PAY-${Math.floor(8830 + Math.random() * 90)}`,
-            }
+          ? { ...p, status: 'Completed', approvedBy: currentRole.userName, receiptNo }
           : p
       )
     );
+    if (dbMode === 'live') {
+      await supabase
+        .from('vendor_payouts')
+        .update({ status: 'Completed', approved_by: currentRole.userName, receipt_no: receiptNo })
+        .eq('id', row.id);
+    }
     notify(`Payout approved for ${row.vendor} (NPR ${row.amount.toLocaleString('en-IN')}).`);
   };
 
-  const toggleChecklistItem = (teamId: string, itemId: string) => {
+  const toggleChecklistItem = async (teamId: string, itemId: string) => {
     const stamp = new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+    const team = checklists.find((t) => t.id === teamId);
+    const targetItem = team?.items.find((i) => i.id === itemId);
+    const nextDone = targetItem ? !targetItem.done : true;
+    const nextStamp = nextDone ? stamp : 'Pending';
     setChecklists((prev) =>
       prev.map((t) => {
         if (t.id !== teamId) return t;
         const nextItems = t.items.map((it) =>
-          it.id === itemId ? { ...it, done: !it.done, updatedAt: !it.done ? stamp : 'Pending' } : it
+          it.id === itemId ? { ...it, done: nextDone, updatedAt: nextStamp } : it
         );
         const doneCount = nextItems.filter((i) => i.done).length;
         return {
@@ -208,25 +344,43 @@ export function SulavSCorporateDashboard() {
         };
       })
     );
+    if (dbMode === 'live') {
+      await supabase
+        .from('staff_tasks')
+        .update({ is_completed: nextDone, updated_at_label: nextStamp })
+        .eq('id', itemId);
+    }
   };
 
-  const handleAddVendor = (e: React.FormEvent) => {
+  const handleAddVendor = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!newVendor.name.trim() || !showAddModal) return;
-    setVendors((prev) => [
-      {
-        id: `v-${Date.now()}`,
-        name: newVendor.name.trim(),
-        category: newVendor.category,
-        city: newVendor.city,
-        stage: showAddModal,
-        salesRep: currentRole.userName.split(' ')[0],
-        panVat: newVendor.panVat.trim() || 'Pending',
-        bankDetails: newVendor.bankDetails.trim() || 'Pending',
-        note: showAddModal === 'kyc_collected' ? 'Verification Pending' : undefined,
-      },
-      ...prev,
-    ]);
+    const id = `v-${Date.now()}`;
+    const created: VendorCard = {
+      id,
+      name: newVendor.name.trim(),
+      category: newVendor.category,
+      city: newVendor.city,
+      stage: showAddModal,
+      salesRep: currentRole.userName.split(' ')[0],
+      panVat: newVendor.panVat.trim() || 'Pending',
+      bankDetails: newVendor.bankDetails.trim() || 'Pending',
+      note: showAddModal === 'kyc_collected' ? 'Verification Pending' : undefined,
+    };
+    setVendors((prev) => [created, ...prev]);
+    if (dbMode === 'live') {
+      await supabase.from('vendors').insert({
+        id: created.id,
+        name: created.name,
+        category: created.category,
+        city: created.city,
+        pipeline_stage: created.stage,
+        sales_rep: created.salesRep || null,
+        pan_vat: created.panVat || null,
+        bank_details: created.bankDetails || null,
+        note: created.note || null,
+      });
+    }
     setNewVendor({ name: '', category: 'Plumbing', city: 'Tilottama', panVat: '', bankDetails: '' });
     setShowAddModal(null);
     notify('New vendor added to pipeline.');
@@ -340,6 +494,15 @@ export function SulavSCorporateDashboard() {
             ))}
           </select>
         </div>
+        {onSignOut && (
+          <button
+            type="button"
+            onClick={onSignOut}
+            className="w-full rounded-lg border border-white/20 bg-white/10 py-1.5 text-xs font-bold text-white hover:bg-white/20"
+          >
+            Log out
+          </button>
+        )}
       </div>
     </div>
   );
