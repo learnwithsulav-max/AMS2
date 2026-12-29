@@ -43,12 +43,11 @@ export const metadata: Metadata = {
   appleWebApp: { capable: true, statusBarStyle: 'default', title: 'SulavS' },
   icons: {
     icon: [
-      { url: '/sulavs-icon.svg', type: 'image/svg+xml' },
-      { url: '/icons/icon-16.png', sizes: '16x16', type: 'image/png' },
-      { url: '/icons/icon-32.png', sizes: '32x32', type: 'image/png' },
-      { url: '/icons/icon-48.png', sizes: '48x48', type: 'image/png' },
+      { url: '/brand/01_Logo/sulavs-app-icon.svg?v=20261229', sizes: '64x64', type: 'image/svg+xml' },
+      { url: '/brand/01_Logo/sulavs-icon-32.png?v=20261229', sizes: '32x32', type: 'image/png' },
+      { url: '/brand/01_Logo/sulavs-icon-16.png?v=20261229', sizes: '16x16', type: 'image/png' },
     ],
-    apple: [{ url: '/icons/icon-180.png', sizes: '180x180', type: 'image/png' }],
+    apple: [{ url: '/brand/01_Logo/sulavs-icon-180.png?v=20261229', sizes: '180x180', type: 'image/png' }],
   },
 };
 
@@ -71,7 +70,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       '@type': 'LocalBusiness',
       name: 'SulavS',
       url: 'https://www.sulavs.com.np',
-      image: 'https://www.sulavs.com.np/sulavs-icon.svg',
+      image: 'https://www.sulavs.com.np/brand/01_Logo/sulavs-app-icon-512.png?v=20261229',
       address: { '@type': 'PostalAddress', addressCountry: 'NP' },
       areaServed: 'Nepal',
     },

@@ -15,7 +15,7 @@ export type MarketplaceProfile = {
 export async function requireMarketplaceProfile(role?: MarketplaceRole) {
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
-  if (!user) redirect(`/login${role ? `?role=${role.toLowerCase()}` : ''}`);
+  if (!user) redirect(role === 'ADMIN' ? '/admin/login' : `/login${role ? `?role=${role.toLowerCase()}` : ''}`);
 
   const { data: profile, error } = await supabase
     .from('profiles')
@@ -23,13 +23,13 @@ export async function requireMarketplaceProfile(role?: MarketplaceRole) {
     .eq('id', user.id)
     .maybeSingle();
 
-  if (error || !profile) redirect('/login?error=profile');
+  if (error || !profile) redirect(role === 'ADMIN' ? '/admin/login?error=profile' : '/login?error=profile');
   const actualRole = String(profile.role || '').toUpperCase();
   if (role && actualRole !== role) {
     if (actualRole === 'CUSTOMER' || actualRole === 'VENDOR' || actualRole === 'ADMIN') {
       redirect(actualRole === 'ADMIN' ? '/admin' : `/${actualRole.toLowerCase()}`);
     }
-    redirect('/login?error=role');
+    redirect(role === 'ADMIN' ? '/admin/login?error=role' : '/login?error=role');
   }
   return { supabase, user, profile: profile as MarketplaceProfile };
 }

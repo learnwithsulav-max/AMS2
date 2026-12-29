@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { requireMarketplaceProfile } from '@/lib/sulavs-marketplace';
+import { MarketplaceBrand } from '@/components/marketplace/MarketplaceBrand';
 
 const statusLabel: Record<string, string> = {
   PENDING: 'Waiting for a service pro',
@@ -36,7 +37,7 @@ export default async function CustomerDashboardPage({ searchParams }: {
     <main className="min-h-screen bg-[#F4F7FA] px-4 py-8 text-[#113459]">
       <div className="mx-auto max-w-5xl">
         <header className="flex flex-wrap items-center justify-between gap-4">
-          <div><Link href="/" className="text-sm font-bold text-[#1B538D]">SulavS Home Maintenance</Link><h1 className="mt-1 text-3xl font-extrabold">Hi, {name}</h1></div>
+          <div><Link href="/" aria-label="SulavS home" className="inline-flex rounded-lg"><MarketplaceBrand size="compact" /></Link><h1 className="mt-1 text-3xl font-extrabold">Hi, {name}</h1></div>
           <Link href="/home-services" className="rounded-xl bg-[#E65124] px-4 py-3 text-sm font-bold text-white">Book a service</Link>
         </header>
         {params.booked && <p role="status" className="mt-5 rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm font-semibold text-emerald-900">Booking {params.booked} is in. We’ll show updates here.</p>}

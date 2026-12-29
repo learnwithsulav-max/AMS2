@@ -14,6 +14,18 @@
 - Soft Background: `#F4F7FA`
 - White: `#FFFFFF`
 
+## Home-services marketplace palette
+
+The SulavS Home Maintenance marketplace uses the product palette requested for its customer and technician flows:
+
+- Royal Blue: `#1E5AA8`
+- Deep Navy: `#0F2547`
+- Flame Orange: `#F05A28`
+- Surface Light Gray: `#EEF3FA`
+- White: `#FFFFFF`
+
+Keep the master logo artwork unchanged. For buttons with small white labels, use the accessible darker orange `#B23612` (white-text contrast: 6.12:1); reserve `#F05A28` for accents and large text.
+
 ## Folder structure
 
 - `01_Logo/` — master logo suite, icon, wordmark, lockups, colorways and logo-use rules.

@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import React from 'react';
 
 export type LogoVariant = 'horizontal' | 'stacked' | 'icon' | 'wordmark';
@@ -22,27 +23,18 @@ export function SulavSLogo({
     black: { body: '#000000', node: '#000000', text: '#000000', sub: '#000000' },
   }[color];
 
-  const mark = (
-    <svg viewBox="0 0 64 64" className="h-10 w-10 shrink-0" aria-hidden="true">
-      {/* Geometric S-hub / compass paths converging at center */}
-      <path
-        d="M44 14H24C17.4 14 12 19.4 12 26C12 31.6 16.2 35.8 22.5 36.8L41.5 39.8C45.2 40.4 47.5 42.6 47.5 45.5C47.5 49 44.6 51.5 40.5 51.5H18"
-        fill="none"
-        stroke={palette.body}
-        strokeWidth="7.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <line x1="16" y1="32" x2="24" y2="32" stroke={palette.body} strokeWidth="4" strokeLinecap="round" />
-      <line x1="40" y1="32" x2="48" y2="32" stroke={palette.body} strokeWidth="4" strokeLinecap="round" />
-      {/* Single Orange Hub Node */}
-      <circle cx="32" cy="32" r="5.5" fill={palette.node} />
-    </svg>
-  );
+  const markSrc = {
+    full: '/brand/01_Logo/sulavs-app-icon.svg',
+    navy: '/brand/01_Logo/sulavs-mark-navy.svg',
+    blue: '/brand/01_Logo/sulavs-mark-blue.svg',
+    white: '/brand/01_Logo/sulavs-knockout-mark.svg',
+    black: '/brand/01_Logo/sulavs-mark-black.svg',
+  }[color];
+  const mark = <Image src={markSrc} alt="SulavS" width={64} height={64} className="h-10 w-10 shrink-0" />;
 
   if (variant === 'icon') {
     return (
-      <span className={`inline-flex items-center ${className}`} aria-label="SulavS">
+      <span className={`inline-flex items-center ${className}`}>
         {mark}
       </span>
     );
@@ -61,27 +53,24 @@ export function SulavSLogo({
 
   if (variant === 'stacked') {
     return (
-      <div className={`inline-flex flex-col items-center gap-2 text-center ${className}`}>
-        {mark}
-        <span className="text-xl font-extrabold tracking-tight" style={{ color: palette.text }}>
-          Sulav<span style={{ color: palette.node }}>S</span>
-        </span>
-      </div>
+      <Image
+        src={color === 'full' ? '/brand/01_Logo/sulavs-stacked-uploaded.png' : `/brand/01_Logo/sulavs-stacked-${color}.svg`}
+        alt="SulavS"
+        width={180}
+        height={140}
+        className={`h-auto max-w-full ${className}`}
+      />
     );
   }
 
   return (
-    <div className={`inline-flex items-center gap-2.5 ${className}`}>
-      {mark}
-      <div className="leading-none">
-        <span className="block text-xl font-extrabold tracking-tight" style={{ color: palette.text }}>
-          Sulav<span style={{ color: palette.node }}>S</span>
-        </span>
-        <span className="mt-0.5 block text-[11px] font-semibold tracking-wide" style={{ color: palette.sub }}>
-          sulavs.com.np
-        </span>
-      </div>
-    </div>
+    <Image
+      src={color === 'full' ? '/brand/01_Logo/sulavs-horizontal-uploaded.png' : `/brand/01_Logo/sulavs-horizontal-${color}.svg`}
+      alt="SulavS — सबै सेवा, एउटै भरोसायोग्य साथी"
+      width={320}
+      height={80}
+      className={`h-auto max-w-full ${className}`}
+    />
   );
 }
 

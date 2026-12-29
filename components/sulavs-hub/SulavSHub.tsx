@@ -3,7 +3,14 @@
 import { FormEvent, useEffect, useMemo, useState } from 'react';
 import { SulavSLogo } from '@/components/brand/SulavSLogo';
 import { LearnWithSulavIcon } from '@/components/brand/SubBrandIcons';
-import { HUB_CATEGORIES, type HubLanguage } from '@/lib/sulavs-hub';
+import {
+  getHubCategoryAvailability,
+  getHubServiceAvailability,
+  HUB_CATEGORIES,
+  type HubAvailabilityStatus,
+  type HubLanguage,
+  type HubServiceStatusMap,
+} from '@/lib/sulavs-hub';
 import { track } from '@vercel/analytics';
 import Link from 'next/link';
 
@@ -32,6 +39,10 @@ const copy = {
     close: 'बन्द गर्नुहोस्',
     coming: 'छिट्टै / अनुरोध',
     live: 'उपलब्ध',
+    disabled: 'उपलब्ध छैन',
+    partial: 'आंशिक उपलब्ध / अनुरोध',
+    unconfirmed: 'उपलब्धता पुष्टि हुन बाँकी / अनुरोध',
+    unavailable: 'अवस्था उपलब्ध छैन',
   },
   en: {
     navRequest: 'Request a Service',
@@ -57,10 +68,38 @@ const copy = {
     close: 'Close',
     coming: 'Coming soon / Request',
     live: 'Live',
+    disabled: 'Unavailable',
+    partial: 'Partially available / Request',
+    unconfirmed: 'Availability unconfirmed / Request',
+    unavailable: 'Status unavailable',
   },
 } as const;
 
-export function SulavSHub() {
+const availabilityLabel = (
+  status: HubAvailabilityStatus,
+  labels: { live: string; coming: string; disabled: string; partial: string; unconfirmed: string; unavailable: string },
+) => {
+  switch (status) {
+    case 'ACTIVE': return labels.live;
+    case 'COMING_SOON': return labels.coming;
+    case 'DISABLED': return labels.disabled;
+    case 'PARTIAL': return labels.partial;
+    case 'UNAVAILABLE': return labels.unavailable;
+    default: return labels.unconfirmed;
+  }
+};
+
+const availabilityClass = (status: HubAvailabilityStatus) => {
+  switch (status) {
+    case 'ACTIVE': return 'text-[#1B538D]';
+    case 'COMING_SOON': return 'text-[#E65124]';
+    case 'DISABLED':
+    case 'UNAVAILABLE': return 'text-[#113459]/60';
+    default: return 'text-[#113459]/70';
+  }
+};
+
+export function SulavSHub({ availabilityBySlug }: { availabilityBySlug: HubServiceStatusMap }) {
   const [lang, setLang] = useState<HubLanguage>('ne');
   const [query, setQuery] = useState('');
   const [selected, setSelected] = useState<string | null>(null);
@@ -192,21 +231,27 @@ export function SulavSHub() {
           <span className="rounded-full bg-[#F4F7FA] px-3 py-1 text-sm font-bold text-[#113459]">{t.filter}</span>
         </div>
         <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-          {matches.map((category) => (
-            <button
-              key={category.id}
-              type="button"
-              onClick={() => {
-                setSelected(category.id);
-                track('sulavs_category_open', { category: category.id, language: lang });
-              }}
-              className="rounded-2xl border border-[#113459]/15 bg-white p-5 text-left shadow-sm hover:border-[#1B538D]"
-            >
-              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#F4F7FA] text-xl text-[#1B538D]">✦</span>
-              <h3 className="mt-4 font-bold">{category.name[lang]}</h3>
-              <p className="mt-2 text-sm text-[#113459]/70">{category.services.slice(0, 2).map((service) => service[lang]).join(' · ')}</p>
-            </button>
-          ))}
+          {matches.map((category) => {
+            const status = getHubCategoryAvailability(category, availabilityBySlug);
+            return (
+              <button
+                key={category.id}
+                type="button"
+                onClick={() => {
+                  setSelected(category.id);
+                  track('sulavs_category_open', { category: category.id, language: lang });
+                }}
+                className="rounded-2xl border border-[#113459]/15 bg-white p-5 text-left shadow-sm hover:border-[#1B538D]"
+              >
+                <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#F4F7FA] text-xl text-[#1B538D]">✦</span>
+                <h3 className="mt-4 font-bold">{category.name[lang]}</h3>
+                <p className="mt-2 text-sm text-[#113459]/70">{category.services.slice(0, 2).map((service) => service[lang]).join(' · ')}</p>
+                <span className={`mt-3 inline-block text-xs font-bold ${availabilityClass(status)}`}>
+                  {availabilityLabel(status, t)}
+                </span>
+              </button>
+            );
+          })}
         </div>
       </section>
 
@@ -221,7 +266,10 @@ export function SulavSHub() {
               {selectedCategory.services.map((service) => (
                 <li key={service[lang]} className="flex items-center justify-between gap-3 rounded-xl border border-[#113459]/15 p-3">
                   <span>{service[lang]}</span>
-                  <span className={`text-xs font-bold ${service.live ? 'text-[#1B538D]' : 'text-[#113459]/70'}`}>{service.live ? t.live : t.coming}</span>
+                  {(() => {
+                    const status = getHubServiceAvailability(service, availabilityBySlug);
+                    return <span className={`text-right text-xs font-bold ${availabilityClass(status)}`}>{availabilityLabel(status, t)}</span>;
+                  })()}
                 </li>
               ))}
             </ul>

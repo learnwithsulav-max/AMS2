@@ -1,27 +1,17 @@
-import type { SVGProps } from 'react';
+import Image from 'next/image';
 
 export type SulavSLogoVariant = 'horizontal' | 'stacked' | 'icon';
 export type SulavSLogoColor = 'full' | 'white';
 
-export function SulavSMark({ color = 'full', ...props }: SVGProps<SVGSVGElement> & { color?: SulavSLogoColor }) {
-  const white = color === 'white';
+export function SulavSMark({ color = 'full', className }: { color?: SulavSLogoColor; className?: string }) {
   return (
-    <svg viewBox="0 0 64 64" role="img" aria-label="SulavS Icon" {...props}>
-      {white ? (
-        <>
-          <path d="M46 18 C46 15.5 40 11 32 11 C23.5 11 17 16.5 17 24 C17 29.5 21 32.5 27 34.2 L29 34.8 C24.5 33 23 30 23 25.5 C23 20.5 27 17 32 17 C36.5 17 40 19 40 21 H46 Z" fill="#FFFFFF" />
-          <path d="M18 43 C18 48.5 24 53 32 53 C40.5 53 47 47.5 47 40 C47 34.5 43 31.5 37 29.8 L35 29.2 C39.5 31 41 34 41 38.5 C41 43.5 37 47 32 47 C27.5 47 24 45 24 43 H18 Z" fill="#FFFFFF" />
-          <circle cx="32" cy="32" r="6" fill="#E65124" />
-        </>
-      ) : (
-        <>
-          <rect width="64" height="64" rx="16" fill="#113459" />
-          <path d="M46 21 C46 15.5 40 11 32 11 C23.5 11 17 16.5 17 24 C17 29.5 21 32.5 27 34.2 L29 34.8 C24.5 33 23 30 23 25.5 C23 20.5 27 17 32 17 C36.5 17 40 19 40 21 H46 Z" fill="#FFFFFF" />
-          <path d="M18 43 C18 48.5 24 53 32 53 C40.5 53 47 47.5 47 40 C47 34.5 43 31.5 37 29.8 L35 29.2 C39.5 31 41 34 41 38.5 C41 43.5 37 47 32 47 C27.5 47 24 45 24 43 H18 Z" fill="#FFFFFF" />
-          <circle cx="32" cy="32" r="6" fill="#E65124" />
-        </>
-      )}
-    </svg>
+    <Image
+      src={color === 'white' ? '/brand/01_Logo/sulavs-knockout-mark.svg' : '/brand/01_Logo/sulavs-app-icon.svg'}
+      alt="SulavS icon"
+      width={64}
+      height={64}
+      className={className}
+    />
   );
 }
 
@@ -38,6 +28,18 @@ export function SulavSLogo({
 }) {
   const white = color === 'white';
   if (variant === 'icon') return <SulavSMark color={color} className={className} />;
+  if (color === 'full' && showTagline) {
+    const horizontal = variant === 'horizontal';
+    return (
+      <Image
+        src={horizontal ? '/brand/01_Logo/sulavs-horizontal-uploaded.png' : '/brand/01_Logo/sulavs-stacked-uploaded.png'}
+        alt={horizontal ? 'SulavS — सबै सेवा, एउटै भरपर्दो साथी' : 'SulavS'}
+        width={horizontal ? 320 : 180}
+        height={horizontal ? 80 : 140}
+        className={`h-auto max-w-full ${className ?? ''}`}
+      />
+    );
+  }
   if (variant === 'stacked') {
     return (
       <svg viewBox="0 0 180 140" role="img" aria-label="SulavS Stacked Logo" className={className}>

@@ -13,4 +13,8 @@ node_modules/
 *.tsbuildinfo
 .agents/
 .claude/
+
+# Keep private agreement drafts and the owner's signature out of source control.
+brand/03_Stationery/*DRAFT.docx
+brand/03_Stationery/sulavs-signature.png
 next-env.d.ts

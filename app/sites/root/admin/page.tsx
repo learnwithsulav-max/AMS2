@@ -1,5 +1,11 @@
+import type { Metadata } from 'next';
 import { AdminWorkspace } from '@/components/marketplace/AdminWorkspace';
 import { requireMarketplaceProfile } from '@/lib/sulavs-marketplace';
+
+export const metadata: Metadata = {
+  title: 'Marketplace Admin | SulavS',
+  description: 'Manage SulavS home-service categories, service areas, vendors and bookings.',
+};
 
 export default async function MarketplaceAdminPage() {
   const { supabase } = await requireMarketplaceProfile('ADMIN');

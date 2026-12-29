@@ -133,7 +133,7 @@ export function BookingForm({ categories, items, areas, initialCategoryId }: {
         <input id="booking-slot" required type="datetime-local" min={minDate} max={maxDate} value={slot} onChange={(event) => setSlot(event.target.value)} className="rounded-xl border border-[#113459]/20 px-3 py-3 font-normal" />
       </label>
       {message && <p role={hasError ? 'alert' : 'status'} className={`text-sm font-semibold ${hasError ? 'text-red-700' : 'text-[#1B538D]'}`}>{message}</p>}
-      <button type="submit" disabled={busy || categories.length === 0 || filteredItems.length === 0 || areas.length === 0} className={`rounded-xl bg-[#E65124] px-4 py-3 font-bold text-white disabled:opacity-60 ${language === 'ne' ? 'font-devanagari' : ''}`}>{busy ? t.placing : t.submit}</button>
+      <button type="submit" disabled={busy || categories.length === 0 || filteredItems.length === 0 || areas.length === 0} className={`rounded-xl bg-[#B23612] px-4 py-3 font-bold text-white hover:bg-[#962F11] disabled:opacity-60 ${language === 'ne' ? 'font-devanagari' : ''}`}>{busy ? t.placing : t.submit}</button>
       <p className={`text-xs leading-5 text-[#113459]/65 ${language === 'ne' ? 'font-devanagari' : ''}`}>{t.pending}</p>
     </form>
   );

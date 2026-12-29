@@ -4,14 +4,24 @@ export type HubCategory = {
   id: string;
   icon: string;
   name: { ne: string; en: string };
-  services: { ne: string; en: string; live?: boolean }[];
+  services: { ne: string; en: string; live?: boolean; statusSlugs?: readonly string[] }[];
 };
+
+export type HubAvailabilityStatus =
+  | 'ACTIVE'
+  | 'COMING_SOON'
+  | 'DISABLED'
+  | 'PARTIAL'
+  | 'UNCONFIRMED'
+  | 'UNAVAILABLE';
+
+export type HubServiceStatusMap = Record<string, string> | null;
 
 export const HUB_CATEGORIES: HubCategory[] = [
   { id: 'insurance', icon: 'shield', name: { ne: 'विमा, वित्त तथा सल्लाह', en: 'Insurance, Finance & Advisory' }, services: [
-    { ne: 'जीवन तथा गैर-जीवन बिमा', en: 'Life/non-life insurance' },
-    { ne: 'पोलिसी व्यवस्थापन', en: 'Policy management' },
-    { ne: 'दाबी सहयोग', en: 'Claims assistance' },
+    { ne: 'जीवन तथा गैर-जीवन बिमा', en: 'Life/non-life insurance', statusSlugs: ['insurance-financial'] },
+    { ne: 'पोलिसी व्यवस्थापन', en: 'Policy management', statusSlugs: ['insurance-financial'] },
+    { ne: 'दाबी सहयोग', en: 'Claims assistance', statusSlugs: ['insurance-financial'] },
     { ne: 'Learn With Sulav', en: 'Learn With Sulav', live: true },
     { ne: 'कर/PAN/VAT/लेखा परीक्षण', en: 'Tax/PAN/VAT/audit' },
     { ne: 'ऋण कागजात', en: 'Loan documentation' },
@@ -27,8 +37,8 @@ export const HUB_CATEGORIES: HubCategory[] = [
     { ne: 'थ्रीडी डिजाइन', en: '3D design' }, { ne: 'इंटेरियर तथा निर्माण', en: 'Interior and construction' },
   ] },
   { id: 'household', icon: 'tools', name: { ne: 'घरायसी सेवा तथा मर्मत', en: 'Household, Repair & Maintenance' }, services: [
-    { ne: 'विद्युत/प्लम्बिङ', en: 'Electrical/plumbing' }, { ne: 'उपकरण मर्मत', en: 'Appliance repair' },
-    { ne: 'रङरोगन/सुतार', en: 'Painting/carpentry' }, { ne: 'सफाई/कीरा नियन्त्रण', en: 'Cleaning/pest control' },
+    { ne: 'विद्युत/प्लम्बिङ', en: 'Electrical/plumbing', statusSlugs: ['electrician', 'plumber'] }, { ne: 'उपकरण मर्मत', en: 'Appliance repair', statusSlugs: ['ac-appliance-repair'] },
+    { ne: 'रङरोगन/सुतार', en: 'Painting/carpentry' }, { ne: 'सफाई/कीरा नियन्त्रण', en: 'Cleaning/pest control', statusSlugs: ['cleaning-pest-control'] },
     { ne: 'हेरचाहकर्ता', en: 'Caregivers' }, { ne: 'प्याकर्स एण्ड मूभर्स', en: 'Packers & movers' },
   ] },
   { id: 'grocery', icon: 'basket', name: { ne: 'किराना, जरूरी सामान तथा काम', en: 'Grocery, Essentials & Errands' }, services: [
@@ -37,13 +47,13 @@ export const HUB_CATEGORIES: HubCategory[] = [
     { ne: 'बिल भुक्तानी', en: 'Bill payment' }, { ne: 'उपहार', en: 'Gifts' },
   ] },
   { id: 'travel', icon: 'plane', name: { ne: 'यात्रा, आतिथ्य तथा इमिग्रेसन', en: 'Travel, Hospitality & Immigration' }, services: [
-    { ne: 'विमान/बस', en: 'Flights/bus' }, { ne: 'सवारी भाडा', en: 'Vehicle rental' },
-    { ne: 'होटेल', en: 'Hotels' }, { ne: 'भ्रमण', en: 'Tours' }, { ne: 'भिसा', en: 'Visa' }, { ne: 'दूतावास कागजात/NOC', en: 'Embassy docs/NOC' },
+    { ne: 'विमान/बस', en: 'Flights/bus', statusSlugs: ['travel-documentation'] }, { ne: 'सवारी भाडा', en: 'Vehicle rental', statusSlugs: ['travel-documentation'] },
+    { ne: 'होटेल', en: 'Hotels', statusSlugs: ['travel-documentation'] }, { ne: 'भ्रमण', en: 'Tours', statusSlugs: ['travel-documentation'] }, { ne: 'भिसा', en: 'Visa', statusSlugs: ['travel-documentation'] }, { ne: 'दूतावास कागजात/NOC', en: 'Embassy docs/NOC', statusSlugs: ['travel-documentation'] },
   ] },
   { id: 'technology', icon: 'chip', name: { ne: 'प्रविधि, IT तथा डिजिटल', en: 'Technology, IT & Digital' }, services: [
-    { ne: 'वेबसाइट/एप', en: 'Websites/apps' }, { ne: 'डिजिटल मार्केटिङ', en: 'Digital marketing' },
-    { ne: 'डिजाइन/भिडियो सम्पादन', en: 'Design/video editing' }, { ne: 'PC/प्रिन्टर मर्मत', en: 'PC/printer repair' },
-    { ne: 'CCTV', en: 'CCTV' }, { ne: 'Wi-Fi', en: 'Wi-Fi' },
+    { ne: 'वेबसाइट/एप', en: 'Websites/apps', statusSlugs: ['it-cctv-digital'] }, { ne: 'डिजिटल मार्केटिङ', en: 'Digital marketing', statusSlugs: ['it-cctv-digital'] },
+    { ne: 'डिजाइन/भिडियो सम्पादन', en: 'Design/video editing', statusSlugs: ['it-cctv-digital'] }, { ne: 'PC/प्रिन्टर मर्मत', en: 'PC/printer repair', statusSlugs: ['it-cctv-digital'] },
+    { ne: 'CCTV', en: 'CCTV', statusSlugs: ['it-cctv-digital'] }, { ne: 'Wi-Fi', en: 'Wi-Fi', statusSlugs: ['it-cctv-digital'] },
   ] },
   { id: 'education', icon: 'book', name: { ne: 'शिक्षा, स्वास्थ्य तथा जीवनशैली', en: 'Education, Health & Lifestyle' }, services: [
     { ne: 'लोक सेवा/बिमा/भाषा तयारी', en: 'Lok Sewa/insurance/language prep' }, { ne: 'ट्यूशन', en: 'Tuition' },
@@ -75,3 +85,36 @@ export const HUB_CATEGORIES: HubCategory[] = [
     { ne: 'घर अलार्म', en: 'Home alarms' }, { ne: 'सुरक्षा गार्ड', en: 'Guards' },
   ] },
 ];
+
+export const HUB_CATEGORY_SLUGS = [...new Set(
+  HUB_CATEGORIES.flatMap((category) => category.services.flatMap((service) => service.statusSlugs || [])),
+)];
+
+export function getHubServiceAvailability(
+  service: HubCategory['services'][number],
+  statusMap: HubServiceStatusMap,
+): HubAvailabilityStatus {
+  if (service.live) return 'ACTIVE';
+  if (!service.statusSlugs?.length) return 'UNCONFIRMED';
+  if (!statusMap) return 'UNAVAILABLE';
+
+  const statuses = service.statusSlugs.map((slug) => statusMap[slug]);
+  if (statuses.some((status) => status === undefined)) return 'UNCONFIRMED';
+  if (statuses.every((status) => status === 'ACTIVE')) return 'ACTIVE';
+  if (statuses.every((status) => status === 'COMING_SOON')) return 'COMING_SOON';
+  if (statuses.every((status) => status === 'DISABLED')) return 'DISABLED';
+  return 'PARTIAL';
+}
+
+export function getHubCategoryAvailability(
+  category: HubCategory,
+  statusMap: HubServiceStatusMap,
+): HubAvailabilityStatus {
+  const statuses = category.services.map((service) => getHubServiceAvailability(service, statusMap));
+  if (statuses.includes('UNAVAILABLE')) return 'UNAVAILABLE';
+  if (statuses.every((status) => status === 'ACTIVE')) return 'ACTIVE';
+  if (statuses.every((status) => status === 'COMING_SOON')) return 'COMING_SOON';
+  if (statuses.every((status) => status === 'DISABLED')) return 'DISABLED';
+  if (statuses.some((status) => status === 'ACTIVE' || status === 'PARTIAL' || status === 'DISABLED')) return 'PARTIAL';
+  return 'UNCONFIRMED';
+}

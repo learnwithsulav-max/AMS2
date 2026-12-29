@@ -17,9 +17,52 @@ import { CompanyBadge } from '@/components/CompanyBadge';
 import { PortalSidebar, type PortalNavGroup } from '@/components/PortalSidebar';
 import { DonutChart, TrendChart } from '@/components/DashboardCharts';
 import { BRAND } from '@/lib/brand';
+import { HUB_CATEGORIES, getHubCategoryAvailability } from '@/lib/sulavs-hub';
+import { CategoryIcon, type CategoryIconName } from '@/components/brand/CategoryIcon';
+import { AgentIcon, LearnWithSulavIcon, PortalIcon, StoreIcon } from '@/components/brand/SubBrandIcons';
 
 const TABLES = ['profiles', 'exam_attempts', 'exam_pass_settings', 'exam_pass_orders', 'billing_orders', 'question_reports', 'agency_feedback', 'leads', 'policies', 'schemes', 'scheme_status', 'activity_log', 'agency_subscriptions', 'company_rules', 'coupons', 'portfolio_leads', 'portfolio_reviews'];
 const PAGE_SIZE = 100;
+const CATEGORY_ICONS: Record<string, CategoryIconName> = {
+  insurance: 'insurance', government: 'government', 'real-estate': 'real-estate', household: 'household',
+  grocery: 'grocery', travel: 'travel', technology: 'technology', education: 'education',
+  automobile: 'automobile', agriculture: 'agriculture', nri: 'nri', b2b: 'b2b', printing: 'printing', security: 'security',
+};
+const DASHBOARD_SUBBRANDS = [
+  {
+    id: 'brand-learn-with-sulav',
+    name: 'Learn With Sulav',
+    icon: LearnWithSulavIcon,
+    coverage: 'Policies, exam attempts and billing are shared platform records, not isolated by sub-brand.',
+    rows: [['Policies', 'policies'], ['Exam attempts', 'exam_attempts'], ['Billing orders', 'billing_orders']],
+  },
+  {
+    id: 'brand-agent-hub',
+    name: 'Agent Hub',
+    icon: AgentIcon,
+    coverage: 'Agent profiles, leads and subscriptions are available; records are not tagged to a separate brand tenant.',
+    rows: [['Agent profiles', 'profiles'], ['Agent leads', 'leads'], ['Subscriptions', 'agency_subscriptions']],
+  },
+  {
+    id: 'brand-client-portal',
+    name: 'Client Portal',
+    icon: PortalIcon,
+    coverage: 'Shared policy and billing rows are visible; there is no client-portal-specific data partition.',
+    rows: [['Policies', 'policies'], ['Billing orders', 'billing_orders']],
+  },
+  {
+    id: 'brand-store',
+    name: 'SulavS Store',
+    icon: StoreIcon,
+    coverage: 'Billing and coupon rows are shared; a store-specific catalog and order attribution are not mapped.',
+    rows: [['Billing orders', 'billing_orders'], ['Coupons', 'coupons']],
+  },
+] as const;
+type MarketplaceOverview = {
+  sources: Record<string, { count: number | null; available: boolean }>;
+  categories: { slug: string; name_en: string; status: string; bookings: number | null }[] | null;
+  areas: { area_name: string; zone: string; is_active: boolean; bookings: number | null }[] | null;
+};
 const ADMIN_MENU: PortalNavGroup[] = [
   { label: 'Workspace', items: [{ id: 'Overview', label: 'Dashboard' }, { id: 'System health', label: 'System health' }] },
   { label: 'People & sales', items: [{ id: 'Agents', label: 'Agents' }, { id: 'Subscriptions', label: 'Subscriptions' }, { id: 'Leads', label: 'Agent leads' }, { id: 'Public leads', label: 'Public leads' }, { id: 'Reviews', label: 'Reviews' }] },
@@ -51,6 +94,12 @@ function Dashboard({ profile, email }: { profile: any; email?: string }) {
   const [loading, setLoading] = useState(true);
   const [from, setFrom] = useState(monthStart());
   const [to, setTo] = useState(monthEnd());
+  const [marketplace, setMarketplace] = useState<MarketplaceOverview | null>(null);
+  const [marketplaceError, setMarketplaceError] = useState('');
+  const [selectedCategory, setSelectedCategory] = useState('all');
+  const [selectedModule, setSelectedModule] = useState('executive');
+  const [lastUpdated, setLastUpdated] = useState<Date | null>(null);
+  const [realtimeState, setRealtimeState] = useState<'connecting' | 'connected' | 'unavailable'>('connecting');
 
   const loadPage = useCallback(async (table: string, page = 1, search = '') => {
     const params = new URLSearchParams({ table, page: String(page), pageSize: String(PAGE_SIZE) });
@@ -63,17 +112,30 @@ function Dashboard({ profile, email }: { profile: any; email?: string }) {
     setSearches((current) => ({ ...current, [table]: search }));
   }, []);
 
+  const refreshMarketplace = useCallback(async () => {
+    try {
+      const result = await adminGet<MarketplaceOverview>('/api/admin/overview');
+      setMarketplace(result);
+      setMarketplaceError('');
+      setLastUpdated(new Date());
+    } catch (err) {
+      setMarketplace(null);
+      setMarketplaceError(err instanceof Error ? err.message : 'Marketplace metrics are unavailable.');
+    }
+  }, []);
+
   const load = useCallback(async () => {
     setLoading(true);
     try {
-      await Promise.all(TABLES.map((table) => loadPage(table, 1)));
+      await Promise.all([Promise.all(TABLES.map((table) => loadPage(table, 1))), refreshMarketplace()]);
+      setLastUpdated(new Date());
       setError('');
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Could not load admin data.');
     } finally {
       setLoading(false);
     }
-  }, [loadPage]);
+  }, [loadPage, refreshMarketplace]);
 
   const changePage = useCallback((table: string, page: number, search = searches[table] || '') => {
     loadPage(table, page, search).catch((err) => setError(err instanceof Error ? err.message : 'Could not load this page.'));
@@ -98,18 +160,27 @@ function Dashboard({ profile, email }: { profile: any; email?: string }) {
   // Real-time: any change in these tables refreshes the dashboard.
   useEffect(() => {
     load();
+    setRealtimeState('connecting');
     const ch = supabase.channel('admin-live');
     TABLES.forEach((t) => ch.on('postgres_changes', { event: '*', schema: 'public', table: t }, () => load()));
-    ch.subscribe();
+    ch.subscribe((status) => {
+      if (status === 'SUBSCRIBED') setRealtimeState('connected');
+      else if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT' || status === 'CLOSED') setRealtimeState('unavailable');
+      else setRealtimeState('connecting');
+    });
     return () => { supabase.removeChannel(ch); };
   }, [load]);
+
+  useEffect(() => {
+    const interval = window.setInterval(() => { void refreshMarketplace(); }, 60_000);
+    return () => window.clearInterval(interval);
+  }, [refreshMarketplace]);
 
   const P = useMemo(() => d.profiles || [], [d.profiles]);
   const A = d.exam_attempts || [], L = d.leads || [];
   const POL = useMemo(() => d.policies || [], [d.policies]);
   const name = useMemo(() => Object.fromEntries(P.map((p) => [p.id, p.name || p.email])), [P]);
   const done = A.filter((a) => a.submitted_at);
-  const passRate = done.length ? Math.round((done.filter((a) => a.passed).length / done.length) * 100) : 0;
   const inRange = POL.filter((p) => p.issue_date >= from && p.issue_date <= to);
   const partialTables = TABLES.filter((table) => (counts[table] || 0) > (d[table] || []).length);
   const pendingApprovals = (d.billing_orders || []).filter((order) => order.status === 'pending' && order.product !== 'exam_pass');
@@ -144,24 +215,42 @@ function Dashboard({ profile, email }: { profile: any; email?: string }) {
       <div className="min-w-0 flex-1">
       {error && <div role="alert" className="mb-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800">{error}</div>}
       {partialTables.length > 0 && <p role="status" className="mb-4 rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
-        Showing the first {PAGE_SIZE} records for large datasets. Use search and pagination in the relevant tables; overview totals use the loaded records.
+        Detailed lists and chart previews show up to the first {PAGE_SIZE} records. Count cards use exact server-side row counts; use search and pagination for full records.
       </p>}
       {loading && !Object.keys(d).length && <p role="status" className="mb-4 text-sm text-slate-500">Loading admin data...</p>}
       {tab === 'Overview' && (
         <div className="grid gap-6">
-          <div className="flex flex-wrap items-end justify-between gap-3"><div><p className="text-xs font-bold uppercase tracking-[0.18em] text-[#D39A26]">Operations overview</p><h1 className="text-2xl font-extrabold text-[#0B4F8A]">System command center</h1><p className="mt-1 text-sm text-slate-600">Live records across agents, policies, exams, billing, and service queues.</p></div><Badge tone="blue">{from} → {to}</Badge></div>
+          <HubOverview
+            counts={counts}
+            marketplace={marketplace}
+            marketplaceError={marketplaceError}
+            selectedCategory={selectedCategory}
+            onSelectCategory={setSelectedCategory}
+            lastUpdated={lastUpdated}
+            realtimeState={realtimeState}
+            refreshing={loading}
+            onRefresh={() => { void load(); }}
+          />
+          <AdminModuleOverview
+            counts={counts}
+            marketplace={marketplace}
+            selectedModule={selectedModule}
+            onSelectModule={setSelectedModule}
+            onOpenTab={setTab}
+          />
+          <div className="flex flex-wrap items-end justify-between gap-3"><div><p className="text-xs font-bold uppercase tracking-[0.18em] text-[#D39A26]">Operations overview</p><h1 className="text-2xl font-extrabold text-[#0B4F8A]">Master admin workspace</h1><p className="mt-1 text-sm text-slate-600">Exact record counts from connected admin sources. Detailed charts and queues below are loaded-page previews.</p></div><Badge tone="blue">{from} → {to}</Badge></div>
           <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
             {[
-              ['Agents', counts.profiles || 0, 'Registered'], ['Policies', POL.length, 'Loaded records'], ['Premium collected', npr(POL.reduce((s, p) => s + Number(p.premium || 0), 0)), 'Portfolio value'], ['Pass rate', `${passRate}%`, `${done.length} submitted`],
+              ['Agents', counts.profiles ?? '—', 'Exact record count'], ['Policies', counts.policies ?? '—', 'Exact record count'], ['Exam attempts', counts.exam_attempts ?? '—', 'Exact record count'], ['Billing orders', counts.billing_orders ?? '—', 'Exact record count'],
             ].map(([k, v, hint]) => <Card key={String(k)} className="p-4"><p className="text-sm text-slate-500">{k}</p><p className="mt-1 text-2xl font-extrabold">{v}</p><p className="mt-1 text-xs text-slate-500">{hint}</p></Card>)}
           </div>
           <div className="grid gap-4 xl:grid-cols-[1.15fr_0.85fr]">
-            <Card className="p-5"><div className="flex items-center justify-between"><div><h2 className="font-bold">Agent performance</h2><p className="text-sm text-slate-500">Ranked by loaded policy premium.</p></div><Badge tone="gold">Top 5</Badge></div><div className="mt-4 grid gap-3">{leaderboard.map((agent, index) => <div key={agent.id} className="grid grid-cols-[24px_1fr_auto] items-center gap-3 text-sm"><span className="font-bold text-slate-400">0{index + 1}</span><div><div className="flex justify-between gap-2"><b>{agent.name || agent.email}</b><span>{npr(agent.premium)}</span></div><div className="mt-1 h-2 overflow-hidden rounded-full bg-slate-100"><div className="h-full rounded-full bg-[#0B4F8A]" style={{ width: `${leaderboard[0]?.premium ? Math.max(8, Math.round((agent.premium / leaderboard[0].premium) * 100)) : 0}%` }} /></div><p className="mt-1 text-xs text-slate-500">{agent.policyCount} policies</p></div></div>)}{!leaderboard.length && <p className="text-sm text-slate-500">Agent performance will appear as policy records are added.</p>}</div></Card>
-            <Card className="p-5"><div className="flex items-center justify-between"><h2 className="font-bold">Insight queue</h2><Badge tone={pendingApprovals.length + dueLeads.length ? 'amber' : 'green'}>{pendingApprovals.length + dueLeads.length}</Badge></div><div className="mt-3 grid gap-2 text-sm"><button className="flex justify-between rounded-lg bg-amber-50 p-3 text-left" onClick={() => setTab('Billing queue')}><span>Pending approvals</span><b>{pendingApprovals.length}</b></button><button className="flex justify-between rounded-lg bg-amber-50 p-3 text-left" onClick={() => setTab('Leads')}><span>Follow-ups due</span><b>{dueLeads.length}</b></button><button className="flex justify-between rounded-lg bg-slate-50 p-3 text-left" onClick={() => setTab('Agents')}><span>Inactive agents</span><b>{inactiveAgents.length}</b></button><div className="rounded-lg bg-emerald-50 p-3 text-emerald-800">{partialTables.length ? `${partialTables.length} large tables need review in their detailed tabs.` : 'All overview datasets are within the loaded page window.'}</div></div></Card>
+            <Card className="p-5"><div className="flex items-center justify-between"><div><h2 className="font-bold">Agent performance preview</h2><p className="text-sm text-slate-500">Ranked from the loaded policy page only.</p></div><Badge tone="gold">Preview</Badge></div><div className="mt-4 grid gap-3">{leaderboard.map((agent, index) => <div key={agent.id} className="grid grid-cols-[24px_1fr_auto] items-center gap-3 text-sm"><span className="font-bold text-slate-400">0{index + 1}</span><div><div className="flex justify-between gap-2"><b>{agent.name || agent.email}</b><span>{npr(agent.premium)}</span></div><div className="mt-1 h-2 overflow-hidden rounded-full bg-slate-100"><div className="h-full rounded-full bg-[#0B4F8A]" style={{ width: `${leaderboard[0]?.premium ? Math.max(8, Math.round((agent.premium / leaderboard[0].premium) * 100)) : 0}%` }} /></div><p className="mt-1 text-xs text-slate-500">{agent.policyCount} loaded policies</p></div></div>)}{!leaderboard.length && <p className="text-sm text-slate-500">Agent performance will appear as policy records are added.</p>}</div></Card>
+              <Card className="p-5"><div className="flex items-center justify-between"><div><h2 className="font-bold">Insight queue preview</h2><p className="text-xs text-slate-500">Counts below use currently loaded rows.</p></div><Badge tone={pendingApprovals.length + dueLeads.length ? 'amber' : 'green'}>{pendingApprovals.length + dueLeads.length}</Badge></div><div className="mt-3 grid gap-2 text-sm"><button className="flex justify-between rounded-lg bg-amber-50 p-3 text-left" onClick={() => setTab('Billing queue')}><span>Pending approvals</span><b>{pendingApprovals.length}</b></button><button className="flex justify-between rounded-lg bg-amber-50 p-3 text-left" onClick={() => setTab('Leads')}><span>Follow-ups due</span><b>{dueLeads.length}</b></button><button className="flex justify-between rounded-lg bg-slate-50 p-3 text-left" onClick={() => setTab('Agents')}><span>Inactive agents</span><b>{inactiveAgents.length}</b></button><div className="rounded-lg bg-emerald-50 p-3 text-emerald-800">{partialTables.length ? `${partialTables.length} large tables need review in their detailed tabs.` : 'All overview datasets are within the loaded page window.'}</div></div></Card>
           </div>
           <div className="grid gap-4 xl:grid-cols-2">
-            <TrendChart title="Premium by month" description="Policy premiums by issue month from loaded records." points={monthlyPolicies} formatValue={npr} />
-            <DonutChart title="Exam outcomes" description="Submitted attempts grouped by result." slices={[
+            <TrendChart title="Premium by month (loaded preview)" description="Policy premiums by issue month within the loaded policy page." points={monthlyPolicies} formatValue={npr} />
+            <DonutChart title="Exam outcomes (loaded preview)" description="Loaded exam attempts grouped by result; not a full-table rate." slices={[
               { label: 'Passed', value: done.filter((attempt) => attempt.passed).length, color: '#16a34a' },
               { label: 'Not passed', value: done.filter((attempt) => !attempt.passed).length, color: '#E8590C' },
               { label: 'In progress', value: A.length - done.length, color: '#0B4F8A' },
@@ -178,7 +267,7 @@ function Dashboard({ profile, email }: { profile: any; email?: string }) {
             onOpen={setTab}
           />
           <div>
-            <h2 className="mb-3 font-bold">Latest exam results</h2>
+            <h2 className="mb-1 font-bold">Latest exam results preview</h2><p className="mb-3 text-xs text-slate-500">From the currently loaded exam page.</p>
             <DataTable name="latest-exams" rows={A.slice(0, 8)} cols={examCols} />
           </div>
         </div>
@@ -277,6 +366,483 @@ function Dashboard({ profile, email }: { profile: any; email?: string }) {
   );
 }
 
+function HubOverview({
+  counts,
+  marketplace,
+  marketplaceError,
+  selectedCategory,
+  onSelectCategory,
+  lastUpdated,
+  realtimeState,
+  refreshing,
+  onRefresh,
+}: {
+  counts: Record<string, number>;
+  marketplace: MarketplaceOverview | null;
+  marketplaceError: string;
+  selectedCategory: string;
+  onSelectCategory: (id: string) => void;
+  lastUpdated: Date | null;
+  realtimeState: 'connecting' | 'connected' | 'unavailable';
+  refreshing: boolean;
+  onRefresh: () => void;
+}) {
+  const topic = HUB_CATEGORIES.find((category) => category.id === selectedCategory);
+  const subbrand = DASHBOARD_SUBBRANDS.find((brand) => brand.id === selectedCategory);
+  const FilterIcon = subbrand?.icon;
+  const statusMap = marketplace?.categories
+    ? Object.fromEntries(marketplace.categories.map((category) => [category.slug, category.status]))
+    : null;
+  const availability = topic ? getHubCategoryAvailability(topic, statusMap) : 'PARTIAL';
+  const linkedSlugs = topic?.services.flatMap((service) => service.statusSlugs || []) || [];
+  const linkedCategories = marketplace?.categories?.filter((category) => linkedSlugs.includes(category.slug)) || [];
+  const coreSources: Record<string, [string, string][]> = {
+    all: [
+      ['Agents', 'profiles'], ['Policies', 'policies'], ['Exam attempts', 'exam_attempts'],
+      ['Billing orders', 'billing_orders'], ['Agent leads', 'leads'], ['Agent feedback', 'agency_feedback'],
+    ],
+    insurance: [['Agents', 'profiles'], ['Policies', 'policies'], ['Agent leads', 'leads'], ['Subscriptions', 'agency_subscriptions']],
+    education: [['Exam attempts', 'exam_attempts'], ['Exam pass requests', 'exam_pass_orders'], ['Billing orders', 'billing_orders']],
+  };
+  const coreMetrics = coreSources[selectedCategory] || [];
+  const marketMetrics: [string, string][] = selectedCategory === 'all' || selectedCategory === 'household'
+    ? [
+      ['Marketplace-wide categories', 'service_categories'], ['Marketplace-wide listings', 'service_items'],
+      ['Marketplace-wide vendors', 'vendor_profiles'], ['Marketplace-wide bookings', 'bookings'], ['Marketplace-wide pending top-ups', 'pending_topups'],
+    ]
+    : [];
+  const marketplaceSources = marketplace?.sources || {};
+  const catalogAvailable = Boolean(marketplaceSources.service_categories?.available && marketplace?.categories);
+  const bookingCountsAvailable = Boolean(marketplaceSources.bookings?.available);
+  const catalogMetrics: { label: string; value: number | null; hint: string }[] = selectedCategory !== 'all' && linkedSlugs.length
+    ? [
+      {
+        label: 'Mapped catalog categories',
+        value: catalogAvailable ? linkedCategories.length : null,
+        hint: catalogAvailable ? 'Exact matching rows in marketplace catalog' : 'Catalog source unavailable or not confirmed',
+      },
+      {
+        label: 'Bookings in mapped categories',
+        value: catalogAvailable && bookingCountsAvailable && linkedCategories.every((category) => category.bookings !== null)
+          ? linkedCategories.reduce((total, category) => total + (category.bookings || 0), 0)
+          : null,
+        hint: catalogAvailable && bookingCountsAvailable ? 'Exact category-linked booking count' : 'Booking source unavailable or not confirmed',
+      },
+    ]
+    : [];
+  const subbrandMetrics = subbrand?.rows.map(([label, key]) => ({
+    label,
+    value: counts[key] ?? null,
+    hint: counts[key] === undefined
+      ? 'Count not loaded'
+      : 'Exact shared-table count; not attributed to this sub-brand',
+  })) || [];
+  const metrics = subbrand ? subbrandMetrics : [
+    ...coreMetrics.map(([label, key]) => ({
+      label,
+      value: counts[key] ?? null,
+      hint: counts[key] === undefined ? 'Count not loaded' : 'Exact server-side row count',
+    })),
+    ...marketMetrics.map(([label, key]) => {
+      const source = key === 'pending_topups'
+        ? marketplaceSources.pending_topups
+        : marketplaceSources[key];
+      return {
+        label,
+        value: source?.available ? source.count : null,
+        hint: source?.available ? 'Exact marketplace row count' : 'Source unavailable or not confirmed',
+      };
+    }),
+    ...catalogMetrics,
+  ];
+  const adminSourcesConnected = selectedCategory === 'insurance'
+    ? counts.profiles !== undefined && counts.policies !== undefined
+    : selectedCategory === 'education'
+      ? counts.exam_attempts !== undefined
+      : false;
+  const statusLabel = subbrand
+    ? 'Shared data only'
+    : selectedCategory === 'all'
+    ? 'Partial coverage'
+    : selectedCategory === 'insurance' || selectedCategory === 'education'
+      ? adminSourcesConnected ? 'Admin sources connected' : 'Admin source unavailable'
+      : ({
+        ACTIVE: 'Active catalog source',
+        COMING_SOON: 'Coming soon',
+        DISABLED: 'Disabled',
+        PARTIAL: 'Partial catalog coverage',
+        UNCONFIRMED: 'Not confirmed',
+        UNAVAILABLE: 'Catalog unavailable',
+      } as const)[availability];
+  const statusTone = Boolean(subbrand) || selectedCategory === 'all' || availability === 'UNCONFIRMED' || availability === 'UNAVAILABLE' || ((selectedCategory === 'insurance' || selectedCategory === 'education') && !adminSourcesConnected)
+    ? 'amber'
+    : selectedCategory === 'insurance' || selectedCategory === 'education' || availability === 'ACTIVE'
+      ? 'green'
+      : 'blue';
+
+  return (
+    <section aria-labelledby="hub-overview-title" className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+      <div className="bg-[#102B49] px-5 py-5 text-white md:px-7">
+        <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#E5B54A]">SulavS · Master operations</p>
+            <h1 id="hub-overview-title" className="mt-1 text-2xl font-extrabold">Portfolio command center</h1>
+            <p className="mt-1 max-w-2xl text-sm text-slate-200">A source-backed view of the SulavS hub. Unintegrated topics stay unconfirmed instead of showing invented zeroes.</p>
+          </div>
+          <div className="flex flex-wrap items-center gap-2 text-xs">
+            <span className={`rounded-full px-3 py-1.5 font-semibold ${realtimeState === 'connected' ? 'bg-emerald-400/15 text-emerald-100' : realtimeState === 'unavailable' ? 'bg-amber-300/15 text-amber-100' : 'bg-white/10 text-slate-100'}`}>
+              <span aria-hidden="true" className="mr-1.5">●</span>
+              Admin channel {realtimeState === 'connected' ? 'connected' : realtimeState === 'unavailable' ? 'unavailable' : 'connecting'}
+            </span>
+            <span className="rounded-full bg-white/10 px-3 py-1.5 text-slate-100">
+              Data refreshed {lastUpdated ? lastUpdated.toLocaleTimeString() : '—'}
+            </span>
+            <button type="button" disabled={refreshing} onClick={onRefresh} className="rounded-full border border-white/25 px-3 py-1.5 font-semibold text-white hover:bg-white/10 disabled:opacity-60">
+              {refreshing ? 'Refreshing…' : 'Refresh data'}
+            </button>
+          </div>
+        </div>
+        <div className="mt-5 grid gap-2 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center">
+          <label htmlFor="hub-topic-filter" className="text-xs font-semibold uppercase tracking-wide text-slate-300">Filter by topic</label>
+          <div className="flex items-center gap-2 rounded-xl border border-white/20 bg-white px-3 text-[#102B49] sm:min-w-[340px]">
+            {FilterIcon ? <FilterIcon className="h-5 w-5 shrink-0 text-[#0B4F8A]" /> : topic ? <CategoryIcon name={CATEGORY_ICONS[topic.id]} className="h-5 w-5 shrink-0 text-[#0B4F8A]" /> : <span aria-hidden="true" className="text-lg">◈</span>}
+            <select
+              id="hub-topic-filter"
+              value={selectedCategory}
+              onChange={(event) => onSelectCategory(event.target.value)}
+              className="min-w-0 flex-1 bg-transparent py-2.5 text-sm font-semibold outline-none"
+            >
+              <option value="all">All SulavS topics</option>
+              {HUB_CATEGORIES.map((category) => <option key={category.id} value={category.id}>{category.name.en}</option>)}
+              <optgroup label="SulavS sub-brands">
+                {DASHBOARD_SUBBRANDS.map((brand) => <option key={brand.id} value={brand.id}>{brand.name}</option>)}
+              </optgroup>
+            </select>
+          </div>
+        </div>
+        <p className="mt-2 text-xs text-slate-300">Topic selection filters this portfolio coverage panel. The operating-area cards below summarize their whole module.</p>
+      </div>
+
+      <div className="grid gap-5 p-4 md:p-6">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 className="font-bold text-slate-900">{topic?.name.en || subbrand?.name || 'Portfolio data coverage'}</h2>
+            <p className="mt-1 text-xs text-slate-600">
+              Admin-table changes refresh through Supabase Realtime when published. Marketplace aggregates auto-refresh every 60 seconds; they are not on the Realtime channel.
+            </p>
+          </div>
+          <Badge tone={statusTone}>{statusLabel}</Badge>
+        </div>
+
+        {marketplaceError && (selectedCategory === 'all' || selectedCategory === 'household' || linkedSlugs.length > 0) && (
+          <p role="status" className="rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-900">
+            Marketplace summary is unavailable for this refresh. Its metrics are shown as unavailable, not zero. {marketplaceError}
+          </p>
+        )}
+
+        {metrics.length > 0 ? (
+          <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+            {metrics.map((metric) => (
+              <article key={metric.label} className="rounded-xl border border-slate-200 bg-slate-50 p-4">
+                <p className="text-sm text-slate-500">{metric.label}</p>
+                <p className="mt-1 text-2xl font-extrabold text-[#102B49]">{metric.value === null ? '—' : metric.value.toLocaleString()}</p>
+                <p className="mt-1 text-xs text-slate-500">{metric.hint}</p>
+              </article>
+            ))}
+          </div>
+        ) : (
+          <div className="rounded-xl border border-dashed border-slate-300 bg-slate-50 px-4 py-5">
+            <p className="text-sm font-semibold text-slate-800">No operational source is mapped to this topic in the master-admin dashboard.</p>
+            <p className="mt-1 text-sm text-slate-600">This means the data is unconfirmed here—not that the service is inactive or has zero activity.</p>
+          </div>
+        )}
+        {subbrand && (
+          <p className="rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-900">
+            {subbrand.coverage} Counts above are shared source totals, not sub-brand-specific performance.
+          </p>
+        )}
+
+        <div className="grid gap-2 sm:grid-cols-2 xl:grid-cols-4">
+          {HUB_CATEGORIES.map((category) => {
+            const categoryStatus = getHubCategoryAvailability(category, statusMap);
+            const isSelected = selectedCategory === category.id;
+            return (
+              <button
+                type="button"
+                key={category.id}
+                onClick={() => onSelectCategory(category.id)}
+                aria-pressed={isSelected}
+                className={`flex min-w-0 items-center gap-3 rounded-xl border p-3 text-left transition hover:border-[#0B4F8A] ${isSelected ? 'border-[#0B4F8A] bg-blue-50 ring-1 ring-[#0B4F8A]/20' : 'border-slate-200 bg-white'}`}
+              >
+                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-slate-100 text-[#0B4F8A]">
+                  <CategoryIcon name={CATEGORY_ICONS[category.id]} className="h-5 w-5" />
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className="block truncate text-xs font-bold text-slate-800">{category.name.en}</span>
+                  <span className="mt-1 block text-[11px] text-slate-500">
+                    {categoryStatus === 'UNCONFIRMED' ? 'Not confirmed' : categoryStatus.replaceAll('_', ' ').toLowerCase()}
+                  </span>
+                </span>
+              </button>
+            );
+          })}
+        </div>
+        <div className="grid gap-2 sm:grid-cols-2 xl:grid-cols-4">
+          {DASHBOARD_SUBBRANDS.map((brand) => {
+            const BrandIcon = brand.icon;
+            const isSelected = selectedCategory === brand.id;
+            return (
+              <button
+                type="button"
+                key={brand.id}
+                onClick={() => onSelectCategory(brand.id)}
+                aria-pressed={isSelected}
+                className={`flex min-w-0 items-center gap-3 rounded-xl border p-3 text-left transition hover:border-[#0B4F8A] ${isSelected ? 'border-[#0B4F8A] bg-blue-50 ring-1 ring-[#0B4F8A]/20' : 'border-slate-200 bg-white'}`}
+              >
+                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-slate-100 text-[#0B4F8A]">
+                  <BrandIcon className="h-6 w-6" />
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className="block truncate text-xs font-bold text-slate-800">{brand.name}</span>
+                  <span className="mt-1 block text-[11px] text-slate-500">Shared source coverage</span>
+                </span>
+              </button>
+            );
+          })}
+        </div>
+        <p className="text-xs text-slate-500">The hub lists 14 topics plus 4 approved sub-brands. Sub-brand-specific reporting requires records tagged to a sub-brand; shared totals are labeled and are not presented as brand performance.</p>
+      </div>
+    </section>
+  );
+}
+
+function AdminModuleOverview({
+  counts,
+  marketplace,
+  selectedModule,
+  onSelectModule,
+  onOpenTab,
+}: {
+  counts: Record<string, number>;
+  marketplace: MarketplaceOverview | null;
+  selectedModule: string;
+  onSelectModule: (id: string) => void;
+  onOpenTab: (tab: string) => void;
+}) {
+  const modules = [
+    { id: 'executive', label: 'CEO analytics', icon: '▥' },
+    { id: 'dispatch', label: 'Live dispatch', icon: '⇄' },
+    { id: 'vendors', label: 'Vendor operations', icon: '♙' },
+    { id: 'sales', label: 'Sales CRM', icon: '◎' },
+    { id: 'finance', label: 'Finance', icon: '◉' },
+    { id: 'people', label: 'HR & operations', icon: '♧' },
+    { id: 'security', label: 'Security & platform', icon: '⬡' },
+  ];
+  const market = marketplace?.sources || {};
+  const fromAdmin = (label: string, key: string) => ({
+    label,
+    value: counts[key] ?? null,
+    hint: counts[key] === undefined ? 'Admin count not loaded' : 'Exact server-side row count',
+  });
+  const fromMarket = (label: string, key: string) => ({
+    label,
+    value: market[key]?.available ? market[key].count : null,
+    hint: market[key]?.available ? 'Exact marketplace row count' : 'Unavailable / not confirmed',
+  });
+  const moduleContent: Record<string, {
+    summary: string;
+    metrics: { label: string; value: number | null; hint: string }[];
+    supported: string[];
+    unavailable: string[];
+    tab?: string;
+  }> = {
+    executive: {
+      summary: 'Exact counts from connected admin tables and the read-only marketplace overview.',
+      metrics: [
+        fromAdmin('Agents', 'profiles'), fromAdmin('Policies', 'policies'), fromAdmin('Exam attempts', 'exam_attempts'),
+        fromAdmin('Billing orders', 'billing_orders'), fromMarket('Completed bookings', 'completed_bookings'),
+        fromMarket('Online vendors', 'online_vendors'),
+      ],
+      supported: ['Exact row counts for existing master-admin datasets and marketplace booking/vendor tables where the source is available.'],
+      unavailable: ['GMV and net commission are unconfirmed until accounting definitions (including reversals/adjustments) are approved; “active vendor” is not defined by the current source (online count is shown instead); export files.'],
+    },
+    dispatch: {
+      summary: 'Marketplace booking status counts only; no dispatch mutations are introduced.',
+      metrics: [
+        fromMarket('Pending bookings', 'pending_bookings'), fromMarket('Assigned bookings', 'assigned_bookings'),
+        fromMarket('In-progress bookings', 'in_progress_bookings'), fromMarket('Completed bookings', 'completed_bookings'),
+      ],
+      supported: ['Read-only booking counts by the status values defined in the existing marketplace schema.'],
+      unavailable: ['Booking detail board, manual vendor reassignment, SLA timers/escalations, and dispute intake/resolution.'],
+    },
+    vendors: {
+      summary: 'Catalog and basic vendor state counts from existing marketplace tables.',
+      metrics: [
+        fromMarket('Vendors', 'vendor_profiles'), fromMarket('Online vendors', 'online_vendors'),
+        fromMarket('Pending KYC', 'pending_kyc'), fromMarket('Service categories', 'service_categories'),
+        fromMarket('Service listings', 'service_items'), fromMarket('Pending top-ups', 'pending_topups'),
+      ],
+      supported: ['Catalog status and exact vendor, online, pending-KYC, listing, and pending top-up counts when those tables are available.'],
+      unavailable: ['KYC review actions, vendor profile editing, rating history/moderation, and wallet credit/debit controls.'],
+    },
+    sales: {
+      summary: 'Existing agent lead records are available in the master-admin CRM area.',
+      metrics: [fromAdmin('Agent leads', 'leads'), fromAdmin('Agent subscriptions', 'agency_subscriptions')],
+      supported: ['Lead records and subscription rows; the existing Agent leads tab is available for the loaded/paginated list.'],
+      unavailable: ['Visit logging, target-setting/reporting, B2B AMC pipeline, and complete stage analytics.'],
+      tab: 'Leads',
+    },
+    finance: {
+      summary: 'Operational payment-request counts, not a financial ledger or reconciliation report.',
+      metrics: [
+        fromAdmin('Billing orders', 'billing_orders'), fromAdmin('Exam pass requests', 'exam_pass_orders'),
+        fromMarket('Wallet transactions', 'wallet_transactions'), fromMarket('Pending top-ups', 'pending_topups'),
+      ],
+      supported: ['Existing master-admin billing and exam-pass review screens; marketplace wallet top-up count is read-only here.'],
+      unavailable: ['Gateway reconciliation, maker-checker payouts, TDS deductions/remittance, promo settlement, invoices, and net revenue.'],
+      tab: 'Billing queue',
+    },
+    people: {
+      summary: 'The current admin portal has feedback queues, but no workforce-management source.',
+      metrics: [fromAdmin('Agency feedback', 'agency_feedback'), fromAdmin('Question reports', 'question_reports')],
+      supported: ['Existing feedback and exam-question issue records in the admin inbox.'],
+      unavailable: ['Employee directory, HR task management, attendance, leave, payroll, HR helpdesk, and visitor logs. Feedback counts are not HR records.'],
+      tab: 'Feedback inbox',
+    },
+    security: {
+      summary: 'Existing admin protections and system tooling, without implying a full security operations suite.',
+      metrics: [fromAdmin('Activity log records', 'activity_log'), fromAdmin('Registered profiles', 'profiles')],
+      supported: ['Admin routes enforce the current admin role and MFA checks; activity-log records are countable; the existing System health and Broadcast screens remain available.'],
+      unavailable: ['Granular RBAC management, notification controls beyond the existing Broadcast screen, delivery/audience analytics, backup inventory/restore status, and a full security-event console.'],
+      tab: 'System health',
+    },
+  };
+  const content = moduleContent[selectedModule] || moduleContent.executive;
+  const currentLabel = modules.find((module) => module.id === selectedModule)?.label || 'CEO analytics';
+
+  return (
+    <section aria-labelledby="admin-modules-title" className="grid gap-4">
+      <div>
+        <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#D39A26]">Operating areas</p>
+        <h2 id="admin-modules-title" className="mt-1 text-xl font-extrabold text-[#102B49]">Admin module coverage</h2>
+        <p className="mt-1 text-sm text-slate-600">Choose an area to see what the current data sources support and what still needs an approved product/data design.</p>
+      </div>
+      <div className="grid gap-2 sm:grid-cols-2 xl:grid-cols-4">
+        {modules.map((module) => (
+          <button
+            type="button"
+            key={module.id}
+            onClick={() => onSelectModule(module.id)}
+            aria-pressed={selectedModule === module.id}
+            className={`flex items-center gap-3 rounded-xl border p-3 text-left transition hover:border-[#0B4F8A] ${selectedModule === module.id ? 'border-[#0B4F8A] bg-blue-50 ring-1 ring-[#0B4F8A]/20' : 'border-slate-200 bg-white'}`}
+          >
+            <span aria-hidden="true" className={`grid h-9 w-9 shrink-0 place-items-center rounded-lg text-lg font-bold ${selectedModule === module.id ? 'bg-[#0B4F8A] text-white' : 'bg-slate-100 text-[#0B4F8A]'}`}>{module.icon}</span>
+            <span className="text-sm font-bold text-slate-800">{module.label}</span>
+          </button>
+        ))}
+      </div>
+      <Card className="grid gap-4 p-4 md:p-5">
+        <div>
+          <h3 className="font-bold text-slate-900">{currentLabel}</h3>
+          <p className="mt-1 text-sm text-slate-600">{content.summary}</p>
+        </div>
+        <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+          {content.metrics.map((metric) => (
+            <div key={metric.label} className="rounded-xl border border-slate-200 bg-slate-50 p-3">
+              <p className="text-xs text-slate-500">{metric.label}</p>
+              <p className="mt-1 text-xl font-extrabold text-[#102B49]">{metric.value === null ? '—' : metric.value.toLocaleString()}</p>
+              <p className="mt-1 text-[11px] text-slate-500">{metric.hint}</p>
+            </div>
+          ))}
+        </div>
+        <div className="grid gap-4 lg:grid-cols-2">
+          <div className="rounded-xl bg-emerald-50 p-3">
+            <h4 className="text-xs font-bold uppercase tracking-wide text-emerald-900">Available now</h4>
+            <ul className="mt-2 grid gap-1 text-sm text-emerald-950">{content.supported.map((item) => <li key={item}>• {item}</li>)}</ul>
+          </div>
+          <div className="rounded-xl bg-amber-50 p-3">
+            <h4 className="text-xs font-bold uppercase tracking-wide text-amber-900">Not connected / not implemented</h4>
+            <ul className="mt-2 grid gap-1 text-sm text-amber-950">{content.unavailable.map((item) => <li key={item}>• {item}</li>)}</ul>
+          </div>
+        </div>
+        {content.tab && (
+          <div>
+            <Btn variant="ghost" onClick={() => onOpenTab(content.tab!)}>Open existing {content.tab} screen</Btn>
+          </div>
+        )}
+        {!marketplace && ['executive', 'dispatch', 'vendors', 'finance'].includes(selectedModule) && (
+          <p role="status" className="text-xs text-amber-800">Marketplace sources did not return data for this refresh; unavailable values are not interpreted as zero.</p>
+        )}
+        {selectedModule === 'executive' && <SourceCoverage marketplace={marketplace} />}
+      </Card>
+    </section>
+  );
+}
+
+function SourceCoverage({ marketplace }: { marketplace: MarketplaceOverview | null }) {
+  if (!marketplace) {
+    return <p role="status" className="rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-900">Category and area coverage is unavailable for this refresh.</p>;
+  }
+  const categories = marketplace.categories;
+  const areas = marketplace.areas;
+  return (
+    <section aria-labelledby="marketplace-coverage-title" className="grid gap-3 border-t border-slate-200 pt-4">
+      <div>
+        <h4 id="marketplace-coverage-title" className="font-bold text-slate-900">Marketplace coverage by category and service area</h4>
+        <p className="mt-1 text-xs text-slate-600">Counts are exact booking rows grouped by the category/area IDs on the booking table; this is coverage, not GMV or commission reporting.</p>
+      </div>
+      <div className="grid gap-4 xl:grid-cols-2">
+        <CoverageBars
+          title="Categories"
+          rows={categories?.map((row) => ({ label: row.name_en, count: row.bookings, detail: row.status })) || null}
+          unavailable={!marketplace.sources.service_categories?.available || !marketplace.sources.bookings?.available}
+        />
+        <CoverageBars
+          title="Service areas"
+          rows={areas?.map((row) => ({ label: row.area_name, count: row.bookings, detail: `${row.zone} · ${row.is_active ? 'Active' : 'Inactive'}` })) || null}
+          unavailable={!marketplace.sources.service_areas?.available || !marketplace.sources.bookings?.available}
+        />
+      </div>
+    </section>
+  );
+}
+
+function CoverageBars({
+  title,
+  rows,
+  unavailable,
+}: {
+  title: string;
+  rows: { label: string; count: number | null; detail: string }[] | null;
+  unavailable: boolean;
+}) {
+  const ranked = [...(rows || [])].sort((a, b) => (b.count ?? -1) - (a.count ?? -1)).slice(0, 8);
+  const max = Math.max(...ranked.map((row) => row.count ?? 0), 0);
+  return (
+    <div className="rounded-xl border border-slate-200 p-3">
+      <h5 className="text-sm font-bold text-slate-800">{title}</h5>
+      {unavailable || !rows ? (
+        <p className="mt-3 text-sm text-slate-500">Source unavailable or not confirmed.</p>
+      ) : !ranked.length ? (
+        <p className="mt-3 text-sm text-slate-500">No catalog rows are currently present in this source.</p>
+      ) : (
+        <div className="mt-3 grid gap-2">
+          {ranked.map((row) => (
+            <div key={row.label} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1">
+              <span className="truncate text-xs font-medium text-slate-700" title={row.label}>{row.label}</span>
+              <span className="text-xs font-bold text-slate-800">{row.count === null ? '—' : row.count.toLocaleString()}</span>
+              <div className="h-1.5 overflow-hidden rounded-full bg-slate-100">
+                <div className="h-full rounded-full bg-[#0B4F8A]" style={{ width: `${row.count === null || !max ? 0 : Math.max(2, (row.count / max) * 100)}%` }} />
+              </div>
+              <span className="text-[10px] text-slate-500">{row.detail}</span>
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
 function WorkflowBoard({ policies, approvals, leads, vouchers, examPassOrders, tasks, agents, onOpen }: {
   policies: any[]; approvals: any[]; leads: any[]; vouchers: any[]; examPassOrders: any[];
   tasks: any[]; agents: Record<string, string>; onOpen: (tab: string) => void;
@@ -297,7 +863,7 @@ function WorkflowBoard({ policies, approvals, leads, vouchers, examPassOrders, t
   ];
 
   return <section aria-label="Admin workflow board" className="grid gap-3">
-    <div><h2 className="text-lg font-bold">Workflow board</h2><p className="text-sm text-slate-600">Review approvals, follow-ups and candidate vouchers from the command center.</p></div>
+    <div><h2 className="text-lg font-bold">Workflow board preview</h2><p className="text-sm text-slate-600">Loaded-page preview of approvals, follow-ups and candidate vouchers; large-table totals can be incomplete.</p></div>
     <div className="grid gap-4 xl:grid-cols-4">
       {columns.map((column) => <Card key={column.title} className="grid content-start gap-3 bg-slate-50 p-4">
         <button type="button" className="flex items-center justify-between text-left" onClick={() => onOpen(column.tab)}><h3 className="font-bold">{column.title}</h3><Badge tone={column.count ? 'amber' : 'slate'}>{column.count}</Badge></button>

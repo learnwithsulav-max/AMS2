@@ -4,6 +4,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { createClient } from '@/utils/supabase/client';
+import { MarketplaceBrand } from './MarketplaceBrand';
 
 type Category = { id: string; name_en: string; name_np: string; status: string };
 type Area = { id: string; area_name: string; zone: string; is_active: boolean };
@@ -38,7 +39,7 @@ export function AdminWorkspace({ categories, areas, vendors, bookings, topups }:
     <main className="min-h-screen bg-[#F4F7FA] px-4 py-8 text-[#113459]">
       <div className="mx-auto max-w-6xl">
         <header className="flex flex-wrap items-center justify-between gap-4">
-          <div><p className="text-sm font-bold text-[#1B538D]">SulavS Home Maintenance</p><h1 className="mt-1 text-3xl font-extrabold">Marketplace admin</h1></div>
+          <div><MarketplaceBrand size="compact" /><h1 className="mt-1 text-3xl font-extrabold">Marketplace admin</h1></div>
           <Link href="/" className="text-sm font-bold text-[#1B538D] underline">Marketplace home</Link>
         </header>
         {message && <p role={failed ? 'alert' : 'status'} className={`mt-4 rounded-xl p-3 text-sm font-semibold ${failed ? 'bg-red-50 text-red-800' : 'bg-blue-50 text-[#113459]'}`}>{message}</p>}

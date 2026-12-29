@@ -4,13 +4,13 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { createClient } from '@/utils/supabase/client';
+import { MarketplaceBrand } from './MarketplaceBrand';
 
 type Role = 'CUSTOMER' | 'VENDOR' | 'ADMIN';
 
 const roles: { id: Role; label: string; np: string }[] = [
   { id: 'CUSTOMER', label: 'Customer', np: 'ग्राहक' },
   { id: 'VENDOR', label: 'Service pro', np: 'प्राविधिक' },
-  { id: 'ADMIN', label: 'Admin', np: 'व्यवस्थापक' },
 ];
 
 function normalizePhone(value: string) {
@@ -19,14 +19,15 @@ function normalizePhone(value: string) {
   return /^9\d{9}$/.test(local) ? `+977${local}` : '';
 }
 
-export function MarketplaceLogin({ initialRole = 'CUSTOMER', initialError = '', initialAction = 'sign-in' }: {
+export function MarketplaceLogin({ initialRole = 'CUSTOMER', initialError = '', initialAction = 'sign-in', adminPortal = false }: {
   initialRole?: Role;
   initialError?: string;
   initialAction?: 'sign-in' | 'register';
+  adminPortal?: boolean;
 }) {
   const router = useRouter();
-  const [role, setRole] = useState<Role>(initialRole);
-  const [action, setAction] = useState<'sign-in' | 'register'>(initialAction);
+  const [role, setRole] = useState<Role>(adminPortal ? 'ADMIN' : initialRole);
+  const [action, setAction] = useState<'sign-in' | 'register'>(adminPortal ? 'sign-in' : initialAction);
   const [fullName, setFullName] = useState('');
   const [identity, setIdentity] = useState('');
   const [password, setPassword] = useState('');
@@ -37,7 +38,7 @@ export function MarketplaceLogin({ initialRole = 'CUSTOMER', initialError = '', 
   const [message, setMessage] = useState(initialError === 'profile'
     ? 'Your account profile could not be loaded. Please contact support.'
     : initialError === 'role'
-      ? 'This account does not have a marketplace role.'
+      ? adminPortal ? 'This account does not have administrator access.' : 'This account does not have a marketplace role.'
       : '');
   const [error, setError] = useState(Boolean(initialError));
   const supabase = createClient();
@@ -125,35 +126,40 @@ export function MarketplaceLogin({ initialRole = 'CUSTOMER', initialError = '', 
   }
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-[#F4F7FA] px-4 py-10 text-[#113459]">
-      <section className="w-full max-w-md rounded-3xl border border-[#113459]/10 bg-white p-6 shadow-xl sm:p-8">
-        <Link href="/" className="text-xl font-extrabold">Sulav<span className="text-[#E65124]">S</span></Link>
-        <p className="mt-6 text-sm font-bold uppercase tracking-wide text-[#1B538D]">Home maintenance marketplace</p>
-        <h1 className="mt-2 text-3xl font-extrabold">Welcome back</h1>
-        <p className="mt-2 text-sm text-[#113459]/70">Sign in to book a home service or manage your jobs.</p>
-        <div className="mt-6 grid grid-cols-3 gap-1 rounded-xl bg-[#F4F7FA] p-1" role="tablist" aria-label="Account type">
-          {roles.map((item) => <button key={item.id} type="button" role="tab" aria-selected={role === item.id} onClick={() => { setRole(item.id); setOtpPhone(''); setMessage(''); setError(false); if (item.id === 'ADMIN') setAction('sign-in'); }} className={`rounded-lg px-2 py-2 text-sm font-bold ${role === item.id ? 'bg-[#1B538D] text-white shadow-sm' : 'text-[#113459]/70'}`}>{item.label}</button>)}
-        </div>
-        <p className="mt-2 text-right text-xs text-[#113459]/60">{roles.find((item) => item.id === role)?.np}</p>
+    <main className="flex min-h-screen items-center justify-center bg-[#EEF3FA] px-4 py-10 text-[#0F2547]">
+      <section className="w-full max-w-md rounded-3xl border border-[#0F2547]/10 bg-white p-6 shadow-xl sm:p-8">
+        <Link href="/" aria-label="SulavS home" className="inline-flex rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E5AA8] focus-visible:ring-offset-2">
+          <MarketplaceBrand />
+        </Link>
+        <p className="mt-6 text-sm font-bold uppercase tracking-wide text-[#1E5AA8]">{adminPortal ? 'SulavS administration' : 'Home maintenance marketplace'}</p>
+        <h1 className="mt-2 text-3xl font-extrabold">{adminPortal ? 'Admin portal' : 'Welcome back'}</h1>
+        <p className="mt-2 text-sm text-[#0F2547]/70">{adminPortal ? 'Sign in with the email or mobile number and password for your authorized administrator account.' : 'Sign in to book a home service or manage your jobs.'}</p>
+        {!adminPortal && <div className="mt-6 grid grid-cols-2 gap-1 rounded-xl bg-[#EEF3FA] p-1" role="tablist" aria-label="Account type">
+          {roles.map((item) => <button key={item.id} type="button" role="tab" aria-selected={role === item.id} onClick={() => { setRole(item.id); setOtpPhone(''); setMessage(''); setError(false); }} className={`rounded-lg px-2 py-2 text-sm font-bold ${role === item.id ? 'bg-[#1E5AA8] text-white shadow-sm' : 'text-[#0F2547]/70'}`}>{item.label}</button>)}
+        </div>}
+        {!adminPortal && <p className="mt-2 text-right text-xs text-[#0F2547]/60">{roles.find((item) => item.id === role)?.np}</p>}
         <form onSubmit={submit} className="mt-5 grid gap-4">
           {action === 'register' && <label className="grid gap-1.5 text-sm font-bold" htmlFor="marketplace-name">Full name
-            <input id="marketplace-name" required minLength={2} maxLength={120} autoComplete="name" value={fullName} onChange={(event) => setFullName(event.target.value)} className="rounded-xl border border-[#113459]/20 px-3 py-3 font-normal outline-none focus:border-[#1B538D] focus:ring-2 focus:ring-[#1B538D]/20" />
+            <input id="marketplace-name" required minLength={2} maxLength={120} autoComplete="name" value={fullName} onChange={(event) => setFullName(event.target.value)} className="rounded-xl border border-[#0F2547]/20 px-3 py-3 font-normal outline-none focus:border-[#1E5AA8] focus:ring-2 focus:ring-[#1E5AA8]/20" />
           </label>}
           <label className="grid gap-1.5 text-sm font-bold" htmlFor="marketplace-identity">{mode === 'otp' ? 'Nepali mobile number' : 'Email or mobile number'}
-            <input id="marketplace-identity" required autoComplete={mode === 'password' ? 'username' : 'tel'} inputMode="email" type="text" value={identity} onChange={(event) => setIdentity(event.target.value)} className="rounded-xl border border-[#113459]/20 px-3 py-3 font-normal outline-none focus:border-[#1B538D] focus:ring-2 focus:ring-[#1B538D]/20" placeholder={mode === 'otp' ? '98XXXXXXXX' : 'you@example.com or 98XXXXXXXX'} />
+            <input id="marketplace-identity" required autoComplete={mode === 'password' ? 'username' : 'tel'} inputMode="email" type="text" value={identity} onChange={(event) => setIdentity(event.target.value)} className="rounded-xl border border-[#0F2547]/20 px-3 py-3 font-normal outline-none focus:border-[#1E5AA8] focus:ring-2 focus:ring-[#1E5AA8]/20" placeholder={adminPortal ? 'Authorized email or mobile number' : mode === 'otp' ? '98XXXXXXXX' : 'you@example.com or 98XXXXXXXX'} />
           </label>
           {mode === 'password' ? <label className="grid gap-1.5 text-sm font-bold" htmlFor="marketplace-password">Password
-            <input id="marketplace-password" required type="password" autoComplete={action === 'register' ? 'new-password' : 'current-password'} minLength={action === 'register' ? 8 : undefined} value={password} onChange={(event) => setPassword(event.target.value)} className="rounded-xl border border-[#113459]/20 px-3 py-3 font-normal outline-none focus:border-[#1B538D] focus:ring-2 focus:ring-[#1B538D]/20" />
+            <input id="marketplace-password" required type="password" autoComplete={action === 'register' ? 'new-password' : 'current-password'} minLength={action === 'register' ? 8 : undefined} value={password} onChange={(event) => setPassword(event.target.value)} className="rounded-xl border border-[#0F2547]/20 px-3 py-3 font-normal outline-none focus:border-[#1E5AA8] focus:ring-2 focus:ring-[#1E5AA8]/20" />
           </label> : otpPhone ? <label className="grid gap-1.5 text-sm font-bold" htmlFor="marketplace-otp">6-digit verification code
-            <input id="marketplace-otp" required inputMode="numeric" autoComplete="one-time-code" maxLength={6} value={otp} onChange={(event) => setOtp(event.target.value.replace(/\D/g, '').slice(0, 6))} className="rounded-xl border border-[#113459]/20 px-3 py-3 tracking-[.3em] outline-none focus:border-[#1B538D] focus:ring-2 focus:ring-[#1B538D]/20" />
+            <input id="marketplace-otp" required inputMode="numeric" autoComplete="one-time-code" maxLength={6} value={otp} onChange={(event) => setOtp(event.target.value.replace(/\D/g, '').slice(0, 6))} className="rounded-xl border border-[#0F2547]/20 px-3 py-3 tracking-[.3em] outline-none focus:border-[#1E5AA8] focus:ring-2 focus:ring-[#1E5AA8]/20" />
           </label> : null}
-          {message && <p role={error ? 'alert' : 'status'} className={`text-sm ${error ? 'text-red-700' : 'text-[#1B538D]'}`}>{message}</p>}
-          <button type="submit" disabled={busy} className="rounded-xl bg-[#E65124] px-4 py-3 font-bold text-white disabled:opacity-60">{busy ? 'Please wait…' : action === 'register' ? 'Create account' : mode === 'otp' ? otpPhone ? 'Verify and sign in' : 'Send sign-in code' : 'Sign in'}</button>
+          {message && <p role={error ? 'alert' : 'status'} className={`text-sm ${error ? 'text-red-700' : 'text-[#1E5AA8]'}`}>{message}</p>}
+          <button type="submit" disabled={busy} className="rounded-xl bg-[#B23612] px-4 py-3 font-bold text-white hover:bg-[#962F11] disabled:opacity-60">{busy ? 'Please wait…' : action === 'register' ? 'Create account' : mode === 'otp' ? otpPhone ? 'Verify and sign in' : 'Send sign-in code' : 'Sign in'}</button>
         </form>
-        {action === 'sign-in' && <button type="button" onClick={() => { setMode(mode === 'password' ? 'otp' : 'password'); setOtpPhone(''); setMessage(''); setError(false); }} className="mt-4 w-full text-sm font-bold text-[#1B538D] underline underline-offset-4">{mode === 'password' ? 'Sign in with a one-time code instead' : 'Use a password instead'}</button>}
-        {role !== 'ADMIN' && <button type="button" onClick={() => { setAction(action === 'sign-in' ? 'register' : 'sign-in'); setMode('password'); setOtpPhone(''); setOtp(''); setMessage(''); setError(false); }} className="mt-4 w-full text-sm font-bold text-[#1B538D] underline underline-offset-4">{action === 'sign-in' ? role === 'VENDOR' ? 'Register as a technician' : 'Create a customer account' : 'Already registered? Sign in'}</button>}
-        {otpPhone && <button type="button" onClick={() => { setOtpPhone(''); setOtp(''); setMessage(''); }} className="mt-3 w-full text-sm text-[#113459]/70 underline">Change number</button>}
-        <p className="mt-6 border-t border-[#113459]/10 pt-4 text-xs leading-5 text-[#113459]/65">Marketplace access is based on your verified profile role. Existing Learn With Sulav agent accounts remain separate.</p>
+        {action === 'sign-in' && !adminPortal && <button type="button" onClick={() => { setMode(mode === 'password' ? 'otp' : 'password'); setOtpPhone(''); setMessage(''); setError(false); }} className="mt-4 w-full text-sm font-bold text-[#1E5AA8] underline underline-offset-4">{mode === 'password' ? 'Sign in with a one-time code instead' : 'Use a password instead'}</button>}
+        {role !== 'ADMIN' && <button type="button" onClick={() => { setAction(action === 'sign-in' ? 'register' : 'sign-in'); setMode('password'); setOtpPhone(''); setOtp(''); setMessage(''); setError(false); }} className="mt-4 w-full text-sm font-bold text-[#1E5AA8] underline underline-offset-4">{action === 'sign-in' ? role === 'VENDOR' ? 'Register as a technician' : 'Create a customer account' : 'Already registered? Sign in'}</button>}
+        {otpPhone && <button type="button" onClick={() => { setOtpPhone(''); setOtp(''); setMessage(''); }} className="mt-3 w-full text-sm text-[#0F2547]/70 underline">Change number</button>}
+        {adminPortal
+          ? <p className="mt-6 border-t border-[#0F2547]/10 pt-4 text-xs leading-5 text-[#0F2547]/65">Use only an administrator account provisioned for SulavS. There is no self-registration here. If you need an account or have forgotten your password, contact the SulavS account owner for access or recovery instructions.</p>
+          : <p className="mt-6 border-t border-[#0F2547]/10 pt-4 text-xs leading-5 text-[#0F2547]/65">Marketplace access is based on your verified profile role. Existing Learn With Sulav agent accounts remain separate.</p>}
+        {!adminPortal && <Link href="/admin/login" className="mt-4 block text-center text-xs font-bold text-[#1E5AA8] underline underline-offset-4">Admin portal</Link>}
       </section>
     </main>
   );

@@ -1,0 +1,7 @@
+# Private owner-signed materials are not part of the application deployment.
+brand/03_Stationery/*DRAFT.docx
+brand/03_Stationery/sulavs-signature.png
+
+# Local agent and planning files are not needed by the deployed application.
+AGENTS.md
+PROJECT_BRIEF.md

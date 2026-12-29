@@ -4,6 +4,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { createClient } from '@/utils/supabase/client';
+import { MarketplaceBrand } from './MarketplaceBrand';
 
 type Job = {
   id: string;
@@ -125,14 +126,14 @@ export function VendorWorkspace({ vendor, categories, areas, pendingJobs, assign
     <p className="mt-3 text-sm text-[#113459]/75">{job.area_name} · {job.preferred_slot ? new Date(job.preferred_slot).toLocaleString('en-NP', { dateStyle: 'medium', timeStyle: 'short' }) : 'Time to be confirmed'}</p>
     <p className="mt-2 text-sm">{job.landmark_address}</p>
     <p className="mt-2 text-sm font-bold">Estimated labor: Rs. {Number(job.estimated_labor_cost).toLocaleString('en-IN')}</p>
-    {canAccept && <button type="button" disabled={busy !== '' || !online} onClick={() => accept(job.id)} className="mt-4 rounded-xl bg-[#E65124] px-4 py-2.5 text-sm font-bold text-white disabled:opacity-60">{busy === job.id ? 'Accepting…' : 'Accept job'}</button>}
+    {canAccept && <button type="button" disabled={busy !== '' || !online} onClick={() => accept(job.id)} className="mt-4 rounded-xl bg-[#B23612] px-4 py-2.5 text-sm font-bold text-white hover:bg-[#962F11] disabled:opacity-60">{busy === job.id ? 'Accepting…' : 'Accept job'}</button>}
   </article>;
 
   return (
     <main className="min-h-screen bg-[#F4F7FA] px-4 py-8 text-[#113459]">
       <div className="mx-auto max-w-5xl">
         <header className="flex flex-wrap items-center justify-between gap-4">
-          <div><p className="text-sm font-bold text-[#1B538D]">SulavS Home Maintenance</p><h1 className="mt-1 text-3xl font-extrabold">Service pro dashboard</h1></div>
+          <div><MarketplaceBrand size="compact" /><h1 className="mt-1 text-3xl font-extrabold">Service pro dashboard</h1></div>
           <LinkHome />
         </header>
         <section className="mt-6 rounded-2xl border border-[#113459]/10 bg-white p-5">

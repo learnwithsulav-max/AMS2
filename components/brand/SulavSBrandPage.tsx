@@ -115,7 +115,30 @@ export function SulavSBrandPage() {
         <div className="mt-5 grid gap-4 md:grid-cols-3">
           <article className="rounded-2xl bg-white p-5"><h3 className="font-bold">Hub/node pattern</h3><p className="mt-2 text-sm leading-6">Use thin navy node lines, small white hubs and one vermilion accent; keep 24px icon geometry and 12–16px card radii.</p></article>
           <article className="rounded-2xl bg-white p-5"><h3 className="font-bold">Photography</h3><p className="mt-2 text-sm leading-6">Real Nepali people, homes and offices; warm natural light; candid interaction; no generic stock or cold corporate poses.</p></article>
-          <article className="rounded-2xl bg-white p-5"><h3 className="font-bold">Downloads</h3><p className="mt-3 flex flex-col gap-2 text-sm"><a className="font-bold text-[#1B538D] underline" href="/sulavs-icon.svg" download>Master icon SVG</a><a className="font-bold text-[#1B538D] underline" href="/icons/icon-192.png" download>192px PNG</a></p></article>
+          <article className="rounded-2xl bg-white p-5">
+            <h3 className="font-bold">Downloads</h3>
+            <p className="mt-3 flex flex-col gap-2 text-sm">
+              {[
+                ['Horizontal logo (PNG)', 'sulavs-horizontal-uploaded.png'],
+                ['Stacked logo (PNG)', 'sulavs-stacked-uploaded.png'],
+                ['App icon (512px PNG)', 'sulavs-app-icon-512.png'],
+                ['Favicon (16px PNG)', 'sulavs-icon-16.png'],
+                ['Favicon (32px PNG)', 'sulavs-icon-32.png'],
+                ['Apple touch icon (180px PNG)', 'sulavs-icon-180.png'],
+                ['PWA icon (192px PNG)', 'sulavs-icon-192.png'],
+                ['Horizontal logo (blue SVG)', 'sulavs-horizontal-blue.svg'],
+                ['Horizontal logo (white SVG)', 'sulavs-horizontal-white.svg'],
+                ['Horizontal logo (navy SVG)', 'sulavs-horizontal-navy.svg'],
+                ['Horizontal logo (black SVG)', 'sulavs-horizontal-black.svg'],
+                ['Stacked logo (blue SVG)', 'sulavs-stacked-blue.svg'],
+                ['Stacked logo (white SVG)', 'sulavs-stacked-white.svg'],
+                ['Stacked logo (navy SVG)', 'sulavs-stacked-navy.svg'],
+                ['Stacked logo (black SVG)', 'sulavs-stacked-black.svg'],
+              ].map(([label, file]) => (
+                <a key={file} className="font-bold text-[#1B538D] underline" href={`/brand/01_Logo/${file}`} download>{label}</a>
+              ))}
+            </p>
+          </article>
         </div>
       </section>
     </main>
