@@ -16,8 +16,13 @@ type Job = {
   estimated_labor_cost: number;
 };
 
-export function VendorWorkspace({ vendor, pendingJobs, assignedJobs }: {
-  vendor: { kyc_status: string; is_online: boolean; wallet_balance: number; rating_avg: number } | null;
+type ServiceCategory = { id: string; name_en: string; name_np: string };
+type ServiceArea = { id: string; area_name: string; zone: string };
+
+export function VendorWorkspace({ vendor, categories, areas, pendingJobs, assignedJobs }: {
+  vendor: { kyc_status: string; is_online: boolean; wallet_balance: number; rating_avg: number; category_ids: string[]; covered_area_ids: string[] } | null;
+  categories: ServiceCategory[];
+  areas: ServiceArea[];
   pendingJobs: Job[];
   assignedJobs: Job[];
 }) {
@@ -28,8 +33,36 @@ export function VendorWorkspace({ vendor, pendingJobs, assignedJobs }: {
   const [error, setError] = useState(false);
   const [topupAmount, setTopupAmount] = useState('1000');
   const [paymentMethod, setPaymentMethod] = useState<'ESEWA' | 'KHALTI' | 'FONEPAY'>('ESEWA');
+  const [categoryIds, setCategoryIds] = useState<string[]>(vendor?.category_ids || []);
+  const [areaIds, setAreaIds] = useState<string[]>(vendor?.covered_area_ids || []);
   const approved = vendor?.kyc_status === 'APPROVED';
   const client = createClient();
+
+  function toggleSelection(id: string, selected: string[], update: (next: string[]) => void) {
+    update(selected.includes(id) ? selected.filter((item) => item !== id) : [...selected, id]);
+  }
+
+  async function saveCoverage() {
+    if (!vendor) return;
+    setBusy('coverage');
+    setMessage('');
+    setError(false);
+    const { data: { user } } = await client.auth.getUser();
+    if (!user) {
+      setBusy('');
+      setError(true);
+      setMessage('Sign in again before updating your service coverage.');
+      return;
+    }
+    const { error: saveError } = await client
+      .from('vendor_profiles')
+      .update({ category_ids: categoryIds, covered_area_ids: areaIds })
+      .eq('user_id', user.id);
+    setBusy('');
+    setError(Boolean(saveError));
+    setMessage(saveError ? 'Service coverage could not be saved.' : 'Your service categories and areas were saved.');
+    if (!saveError) router.refresh();
+  }
 
   async function toggleOnline() {
     if (!vendor || !approved) return;
@@ -121,6 +154,31 @@ export function VendorWorkspace({ vendor, pendingJobs, assignedJobs }: {
             </form>}
           </>}
         </section>
+        {vendor && <section className="mt-5 rounded-2xl border border-[#113459]/10 bg-white p-5">
+          <h2 className="text-xl font-extrabold">Your service coverage</h2>
+          <p className="mt-1 text-sm text-[#113459]/70">Choose the work and neighborhoods you can serve. Matching pending jobs appear when you are approved and online.</p>
+          <fieldset className="mt-4">
+            <legend className="text-sm font-bold">Service categories</legend>
+            <div className="mt-2 grid gap-2 sm:grid-cols-2">
+              {categories.map((category) => <label key={category.id} className="flex items-start gap-2 rounded-lg border border-[#113459]/10 p-3 text-sm">
+                <input type="checkbox" checked={categoryIds.includes(category.id)} onChange={() => toggleSelection(category.id, categoryIds, setCategoryIds)} className="mt-1 accent-[#1B538D]" />
+                <span>{category.name_en} <span className="text-xs text-[#113459]/65">{category.name_np}</span></span>
+              </label>)}
+              {categories.length === 0 && <p className="text-sm text-[#113459]/65">No active categories are available yet.</p>}
+            </div>
+          </fieldset>
+          <fieldset className="mt-4">
+            <legend className="text-sm font-bold">Covered areas</legend>
+            <div className="mt-2 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+              {areas.map((area) => <label key={area.id} className="flex items-start gap-2 rounded-lg border border-[#113459]/10 p-3 text-sm">
+                <input type="checkbox" checked={areaIds.includes(area.id)} onChange={() => toggleSelection(area.id, areaIds, setAreaIds)} className="mt-1 accent-[#1B538D]" />
+                <span>{area.area_name} <span className="text-xs text-[#113459]/65">{area.zone.replace('_', ' ')}</span></span>
+              </label>)}
+              {areas.length === 0 && <p className="text-sm text-[#113459]/65">No active service areas are available yet.</p>}
+            </div>
+          </fieldset>
+          <button type="button" disabled={busy !== '' || !categories.length || !areas.length} onClick={saveCoverage} className="mt-4 rounded-xl bg-[#1B538D] px-4 py-2.5 text-sm font-bold text-white disabled:opacity-60">{busy === 'coverage' ? 'Saving…' : 'Save service coverage'}</button>
+        </section>}
         {message && <p role={error ? 'alert' : 'status'} className={`mt-4 rounded-xl p-3 text-sm font-semibold ${error ? 'bg-red-50 text-red-800' : 'bg-blue-50 text-[#113459]'}`}>{message}</p>}
         <section className="mt-8"><h2 className="text-xl font-extrabold">Assigned jobs</h2>{assignedJobs.length ? <div className="mt-4 grid gap-4 md:grid-cols-2">{assignedJobs.map((job) => renderJob(job, false))}</div> : <p className="mt-3 text-sm text-[#113459]/65">No active jobs assigned.</p>}</section>
         <section className="mt-8"><h2 className="text-xl font-extrabold">Available jobs</h2>{!approved ? <p className="mt-3 rounded-xl bg-orange-50 p-4 text-sm text-orange-950">Complete KYC review before accepting customer requests.</p> : !online ? <p className="mt-3 text-sm text-[#113459]/65">Go online to see matching pending jobs in your covered areas.</p> : pendingJobs.length ? <div className="mt-4 grid gap-4 md:grid-cols-2">{pendingJobs.map((job) => renderJob(job, true))}</div> : <p className="mt-3 text-sm text-[#113459]/65">There are no matching jobs right now.</p>}</section>

@@ -3,12 +3,19 @@ import { requireMarketplaceProfile } from '@/lib/sulavs-marketplace';
 
 export default async function VendorDashboardPage() {
   const { supabase, profile } = await requireMarketplaceProfile('VENDOR');
-  const { data: vendor } = await supabase.from('vendor_profiles').select('kyc_status,is_online,wallet_balance,rating_avg').eq('user_id', profile.id).maybeSingle();
+  const { data: vendor } = await supabase.from('vendor_profiles')
+    .select('kyc_status,is_online,wallet_balance,rating_avg,category_ids,covered_area_ids')
+    .eq('user_id', profile.id)
+    .maybeSingle();
   const [{ data: pending }, { data: assigned }] = await Promise.all([
     vendor?.kyc_status === 'APPROVED' && vendor.is_online
       ? supabase.from('bookings').select('*').eq('status', 'PENDING').order('created_at', { ascending: false })
       : Promise.resolve({ data: [] }),
     supabase.from('bookings').select('*').eq('vendor_id', profile.id).in('status', ['ASSIGNED', 'IN_PROGRESS']).order('created_at', { ascending: false }),
+  ]);
+  const [{ data: serviceCategories }, { data: serviceAreas }] = await Promise.all([
+    supabase.from('service_categories').select('id,name_en,name_np').eq('status', 'ACTIVE').order('sort_order'),
+    supabase.from('service_areas').select('id,area_name,zone').eq('is_active', true).order('sort_order'),
   ]);
   const jobs = [...(pending || []), ...(assigned || [])];
   const categoryIds = [...new Set(jobs.map((job) => job.category_id))];
@@ -33,5 +40,13 @@ export default async function VendorDashboardPage() {
     estimated_labor_cost: job.estimated_labor_cost,
   });
 
-  return <VendorWorkspace vendor={vendor} pendingJobs={(pending || []).map(normalizeJob)} assignedJobs={(assigned || []).map(normalizeJob)} />;
+  return (
+    <VendorWorkspace
+      vendor={vendor}
+      categories={serviceCategories || []}
+      areas={serviceAreas || []}
+      pendingJobs={(pending || []).map(normalizeJob)}
+      assignedJobs={(assigned || []).map(normalizeJob)}
+    />
+  );
 }
