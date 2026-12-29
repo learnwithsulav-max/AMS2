@@ -5,6 +5,7 @@ import { SulavSLogo } from '@/components/brand/SulavSLogo';
 import { LearnWithSulavIcon } from '@/components/brand/SubBrandIcons';
 import { HUB_CATEGORIES, type HubLanguage } from '@/lib/sulavs-hub';
 import { track } from '@vercel/analytics';
+import Link from 'next/link';
 
 const copy = {
   ne: {
@@ -160,6 +161,17 @@ export function SulavSHub() {
             <a href="https://wa.me/9779857053594" className="rounded-xl border border-white/40 px-5 py-3 font-bold">{t.whatsapp}</a>
           </div>
         </div>
+      </section>
+
+      <section className="mx-auto max-w-7xl px-4 pt-8">
+        <article className="flex flex-col gap-5 rounded-2xl border border-[#1B538D]/20 bg-white p-6 shadow-sm sm:flex-row sm:items-center sm:justify-between sm:p-8">
+          <div>
+            <p className="text-sm font-bold uppercase tracking-wide text-[#1B538D]">{lang === 'ne' ? 'नयाँ सेवा' : 'New service'}</p>
+            <h2 className={`mt-2 text-2xl font-extrabold ${lang === 'ne' ? 'font-devanagari' : ''}`}>{lang === 'ne' ? 'घर मर्मत सेवा, एउटै ठाउँमा।' : 'Home maintenance, all in one place.'}</h2>
+            <p className={`mt-2 max-w-2xl text-sm text-[#113459]/75 ${lang === 'ne' ? 'font-devanagari' : ''}`}>{lang === 'ne' ? 'विद्युत, प्लम्बिङ र उपकरण मर्मतका लागि स्थानीय प्राविधिक बुक गर्नुहोस्।' : 'Book local electricians, plumbers and appliance repair professionals across the Bhairahawa–Butwal corridor.'}</p>
+          </div>
+          <Link href="/home-services" className="shrink-0 rounded-xl bg-[#E65124] px-5 py-3 text-center font-bold text-white">{lang === 'ne' ? 'घर सेवा हेर्नुहोस् →' : 'Explore home services →'}</Link>
+        </article>
       </section>
 
       <section className="mx-auto max-w-7xl px-4 py-10">
