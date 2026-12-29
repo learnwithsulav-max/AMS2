@@ -1,35 +1,17 @@
 -- SulavS marketplace schema
 -- Run in Supabase SQL Editor against the target project.
--- This script is additive and also upgrades an existing public.profiles table
--- when it is compatible (it adds the SulavS columns and normalizes role values).
+-- Safe alongside the existing LearnWithSulav profiles and auth trigger.
 
+begin;
 create extension if not exists pgcrypto;
-
--- Existing LearnWithSulav-style profiles tables may use lower-case roles.
--- Remove profile role checks so the SulavS role vocabulary can be applied.
-do $$
-declare
-  constraint_record record;
-begin
-  if to_regclass('public.profiles') is not null then
-    for constraint_record in
-      select conname
-      from pg_constraint
-      where conrelid = 'public.profiles'::regclass
-        and contype = 'c'
-        and pg_get_constraintdef(oid) ilike '%role%'
-    loop
-      execute format('alter table public.profiles drop constraint %I', constraint_record.conname);
-    end loop;
-  end if;
-end $$;
 
 create table if not exists public.profiles (
   id uuid primary key references auth.users(id) on delete cascade,
   full_name text,
   phone text,
   email text,
-  role text not null default 'CUSTOMER',
+  role text not null default 'CUSTOMER'
+    check (role in ('agent', 'admin', 'CUSTOMER', 'VENDOR', 'ADMIN')),
   created_at timestamptz not null default now()
 );
 
@@ -39,39 +21,28 @@ alter table public.profiles add column if not exists email text;
 alter table public.profiles add column if not exists role text;
 alter table public.profiles add column if not exists created_at timestamptz not null default now();
 
--- Preserve/normalize legacy profiles while adding SulavS roles.
-update public.profiles
-set role = case upper(coalesce(role, ''))
-  when 'ADMIN' then 'ADMIN'
-  when 'VENDOR' then 'VENDOR'
-  when 'CUSTOMER' then 'CUSTOMER'
-  when 'AGENT' then 'CUSTOMER'
-  else 'CUSTOMER'
-end
-where role is distinct from case upper(coalesce(role, ''))
-  when 'ADMIN' then 'ADMIN'
-  when 'VENDOR' then 'VENDOR'
-  when 'CUSTOMER' then 'CUSTOMER'
-  when 'AGENT' then 'CUSTOMER'
-  else 'CUSTOMER'
-end;
-
-alter table public.profiles alter column role set default 'CUSTOMER';
-alter table public.profiles alter column role set not null;
 do $$
+declare
+  constraint_record record;
 begin
-  if not exists (
-    select 1 from pg_constraint
+  for constraint_record in
+    select conname
+    from pg_constraint
     where conrelid = 'public.profiles'::regclass
-      and conname = 'profiles_role_check'
-  ) then
-    alter table public.profiles
-      add constraint profiles_role_check check (role in ('CUSTOMER', 'VENDOR', 'ADMIN'));
-  end if;
+      and contype = 'c'
+      and pg_get_constraintdef(oid) ilike '%role%'
+  loop
+    execute format('alter table public.profiles drop constraint %I', constraint_record.conname);
+  end loop;
+  alter table public.profiles
+    add constraint profiles_role_check
+    check (role in ('agent', 'admin', 'CUSTOMER', 'VENDOR', 'ADMIN'));
 end $$;
 
-create unique index if not exists profiles_phone_unique
-  on public.profiles(phone) where phone is not null;
+-- Legacy records may share a phone; enforce uniqueness for marketplace accounts only.
+create unique index if not exists profiles_marketplace_phone_unique
+  on public.profiles(phone)
+  where phone is not null and role in ('CUSTOMER', 'VENDOR', 'ADMIN');
 
 create table if not exists public.service_categories (
   id uuid primary key default gen_random_uuid(),
@@ -155,31 +126,42 @@ create index if not exists bookings_customer_idx on public.bookings(customer_id)
 create index if not exists bookings_vendor_idx on public.bookings(vendor_id);
 create index if not exists wallet_vendor_idx on public.wallet_transactions(vendor_id);
 
--- Auth -> profiles trigger
-create or replace function public.handle_new_user()
+-- Add marketplace role handling without replacing the existing AMS auth trigger.
+create or replace function public.handle_sulavs_marketplace_user()
 returns trigger
 language plpgsql
 security definer
 set search_path = public
 as $$
+declare
+  v_role text;
 begin
-  insert into public.profiles (id, full_name, phone, email, role)
-  values (
-    new.id,
-    coalesce(new.raw_user_meta_data->>'full_name', new.raw_user_meta_data->>'name'),
-    coalesce(new.phone, new.raw_user_meta_data->>'phone'),
-    coalesce(new.email, new.raw_user_meta_data->>'email'),
-    case
-      when upper(coalesce(new.raw_user_meta_data->>'role', 'CUSTOMER')) = 'VENDOR' then 'VENDOR'
-      else 'CUSTOMER'
-    end
-  )
-  on conflict (id) do update set
-    full_name = coalesce(excluded.full_name, public.profiles.full_name),
-    phone = coalesce(excluded.phone, public.profiles.phone),
-    email = coalesce(excluded.email, public.profiles.email);
+  v_role := upper(coalesce(
+    new.raw_user_meta_data->>'marketplace_role',
+    new.raw_user_meta_data->>'role',
+    ''
+  ));
 
-  if upper(coalesce(new.raw_user_meta_data->>'role', 'CUSTOMER')) = 'VENDOR' then
+  if v_role not in ('CUSTOMER', 'VENDOR') then
+    return new;
+  end if;
+
+  update public.profiles
+  set full_name = coalesce(
+        new.raw_user_meta_data->>'full_name',
+        new.raw_user_meta_data->>'name',
+        full_name
+      ),
+      phone = coalesce(new.phone, new.raw_user_meta_data->>'phone', phone),
+      email = coalesce(new.email, email),
+      role = v_role
+  where id = new.id;
+
+  if not found then
+    raise exception 'Profile missing for newly created marketplace user %', new.id;
+  end if;
+
+  if v_role = 'VENDOR' then
     insert into public.vendor_profiles(user_id)
     values (new.id)
     on conflict (user_id) do nothing;
@@ -188,10 +170,13 @@ begin
 end;
 $$;
 
-drop trigger if exists on_auth_user_created on auth.users;
-create trigger on_auth_user_created
+revoke execute on function public.handle_sulavs_marketplace_user() from public, anon, authenticated;
+grant execute on function public.handle_sulavs_marketplace_user() to supabase_auth_admin;
+
+drop trigger if exists sulavs_marketplace_user_created on auth.users;
+create trigger sulavs_marketplace_user_created
   after insert on auth.users
-  for each row execute function public.handle_new_user();
+  for each row execute function public.handle_sulavs_marketplace_user();
 
 -- Completion trigger implements the 7-day digital warranty.
 create or replace function public.set_booking_warranty()
@@ -320,7 +305,7 @@ set search_path = public
 as $$
   select exists (
     select 1 from public.profiles
-    where id = auth.uid() and role = 'ADMIN'
+    where id = auth.uid() and upper(role) = 'ADMIN'
   );
 $$;
 
@@ -335,7 +320,9 @@ security invoker
 set search_path = public
 as $$
 begin
-  if new.role is distinct from old.role and not public.is_admin() then
+  if auth.uid() is not null
+     and new.role is distinct from old.role
+     and not public.is_admin() then
     raise exception 'Only administrators may change profiles.role';
   end if;
   return new;
@@ -346,6 +333,32 @@ drop trigger if exists protect_profile_role_trigger on public.profiles;
 create trigger protect_profile_role_trigger
   before update of role on public.profiles
   for each row execute function public.protect_profile_role();
+
+create or replace function public.protect_vendor_financial_state()
+returns trigger
+language plpgsql
+security invoker
+set search_path = public
+as $$
+begin
+  if auth.uid() is not null
+     and auth.uid() = old.user_id
+     and not public.is_admin()
+     and (
+       new.wallet_balance is distinct from old.wallet_balance
+       or new.kyc_status is distinct from old.kyc_status
+       or new.rating_avg is distinct from old.rating_avg
+     ) then
+    raise exception 'Only administrators may change vendor wallet, KYC status, or rating';
+  end if;
+  return new;
+end;
+$$;
+
+drop trigger if exists protect_vendor_financial_state_trigger on public.vendor_profiles;
+create trigger protect_vendor_financial_state_trigger
+  before update on public.vendor_profiles
+  for each row execute function public.protect_vendor_financial_state();
 
 -- RLS
 alter table public.profiles enable row level security;
@@ -425,9 +438,33 @@ drop policy if exists "bookings customer read" on public.bookings;
 create policy "bookings customer read" on public.bookings
   for select using (customer_id = auth.uid() or vendor_id = auth.uid() or public.is_admin());
 
+drop policy if exists "vendors read eligible pending bookings" on public.bookings;
+create policy "vendors read eligible pending bookings" on public.bookings
+  for select using (
+    status = 'PENDING'
+    and exists (
+      select 1
+      from public.vendor_profiles vp
+      join public.profiles p on p.id = vp.user_id
+      where vp.user_id = auth.uid()
+        and upper(p.role) = 'VENDOR'
+        and vp.kyc_status = 'APPROVED'
+        and vp.is_online
+        and vp.category_ids @> array[bookings.category_id]
+        and vp.covered_area_ids @> array[bookings.area_id]
+    )
+  );
+
 drop policy if exists "bookings customer create" on public.bookings;
 create policy "bookings customer create" on public.bookings
-  for insert with check (customer_id = auth.uid());
+  for insert with check (
+    customer_id = auth.uid()
+    and status = 'PENDING'
+    and vendor_id is null
+    and final_labor_cost is null
+    and commission_amount is null
+    and warranty_expires_at is null
+  );
 
 drop policy if exists "bookings customer update" on public.bookings;
 create policy "bookings customer update" on public.bookings
@@ -440,11 +477,20 @@ create policy "wallet own or admin read" on public.wallet_transactions
 
 drop policy if exists "wallet own insert" on public.wallet_transactions;
 create policy "wallet own insert" on public.wallet_transactions
-  for insert with check (vendor_id = auth.uid());
+  for insert with check (
+    vendor_id = auth.uid()
+    and type = 'CREDIT_TOPUP'
+    and status = 'PENDING'
+    and payment_method in ('ESEWA', 'KHALTI', 'FONEPAY')
+  );
 
 drop policy if exists "wallet admin update" on public.wallet_transactions;
 create policy "wallet admin update" on public.wallet_transactions
   for update using (public.is_admin()) with check (public.is_admin());
+
+drop policy if exists "wallet admin insert" on public.wallet_transactions;
+create policy "wallet admin insert" on public.wallet_transactions
+  for insert with check (public.is_admin());
 
 -- Seed categories (idempotent).
 insert into public.service_categories
@@ -515,3 +561,5 @@ on conflict (category_id, title) do update set
   price_display = excluded.price_display,
   warranty_days = excluded.warranty_days,
   is_active = excluded.is_active;
+
+commit;
