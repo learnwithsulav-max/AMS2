@@ -43,8 +43,8 @@ export function SulavSAdminLogin() {
         .maybeSingle();
 
       if (!staffErr && staffRow) {
-        const isActive = staffRow.is_active !== false;
-        const hasAccess = staffRow.has_dashboard_access !== false && staffRow.has_login !== false;
+        const isActive = staffRow.has_login !== false;
+        const hasAccess = staffRow.has_login !== false;
         if (!isActive || !hasAccess) {
           await supabase.auth.signOut();
           setError('Unauthorized: Not provisioned for SulavS Admin.');
